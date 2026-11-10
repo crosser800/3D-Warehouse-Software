@@ -139,8 +139,8 @@
   background: #e3bb45;
 }
 .search {
-  height: 42px;
-  min-width: 270px;
+  height: 36px;
+  min-width: 240px;
   border: 1px solid #d7ddda;
   background: #fff;
   border-radius: 7px;
@@ -158,6 +158,10 @@
   color: #454d4d;
   font-size: 11px;
   background: transparent;
+}
+.search input::placeholder {
+  color: #7f8987;
+  opacity: 1;
 }
 .search button {
   border: 0;
@@ -495,6 +499,13 @@
   background: #2e2e2b;
   color: #f5f5f2;
   border-color: #504e43;
+}
+:global(:root[data-theme="dark"]) .search input {
+  color: #f2c744;
+  caret-color: #d7ad35;
+}
+:global(:root[data-theme="dark"]) .search input::placeholder {
+  color: #a88d3c;
 }
 :global(:root[data-theme="dark"]) .catalog h2,
 :global(:root[data-theme="dark"]) .filters h3,
