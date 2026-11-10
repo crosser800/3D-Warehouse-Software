@@ -1,0 +1,84 @@
+import "./sidebar.css";
+import Icon from "./Icon";
+
+const items = [
+  "Home",
+  "Inventory",
+  "Racks",
+  "Information",
+  "History",
+  "Accounts",
+  "Settings",
+];
+const icons: Record<
+  string,
+  "home" | "inventory" | "racks" | "info" | "history" | "accounts" | "settings"
+> = {
+  Home: "home",
+  Inventory: "inventory",
+  Racks: "racks",
+  Information: "info",
+  History: "history",
+  Accounts: "accounts",
+  Settings: "settings",
+};
+
+export default function Sidebar({
+  active,
+  onSelect,
+  collapsed,
+  onToggle,
+}: {
+  active: string;
+  onSelect: (item: string) => void;
+  collapsed: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+      <button
+        className="brand"
+        onClick={collapsed ? onToggle : undefined}
+        aria-label={collapsed ? "Open sidebar" : "WMS logo"}
+        title={collapsed ? "Open sidebar" : undefined}
+      >
+        <div className="brand-mark">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div>
+          <b>WMS</b>
+          <small>Warehouse OS</small>
+        </div>
+      </button>
+      <div className="workspace-label">WORKSPACE</div>
+      <nav>
+        {items.map((item) => (
+          <button
+            key={item}
+            title={collapsed ? item : undefined}
+            className={active === item ? "active" : ""}
+            onClick={() => onSelect(item)}
+          >
+            <span className="nav-icon">
+              <Icon name={icons[item]} />
+            </span>
+            <span className="nav-label">{item}</span>
+            {item === "Inventory" && <em>3</em>}
+          </button>
+        ))}
+      </nav>
+      {!collapsed && (
+        <button
+          className="collapse-button"
+          onClick={onToggle}
+          aria-label="Collapse sidebar"
+          title="Collapse sidebar"
+        >
+          <Icon name="arrow" size={18} />
+        </button>
+      )}
+    </aside>
+  );
+}

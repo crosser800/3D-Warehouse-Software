@@ -1,0 +1,316 @@
+.accounts {
+  width: 100%;
+  color: #242424;
+}
+.status,
+.error {
+  padding: 12px 0;
+  color: #7b8582;
+  font-size: 12px;
+}
+.error {
+  color: #a43e32;
+}
+.header {
+  margin-bottom: 22px;
+}
+.header > p,
+.sectionTitle p {
+  margin: 0 0 7px;
+  color: #b78d1c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.header h1 {
+  margin: 0;
+  font:
+    700 30px Manrope,
+    sans-serif;
+}
+.header > span {
+  display: block;
+  margin-top: 7px;
+  color: #7b8582;
+  font-size: 13px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.summaryCard,
+.accountList,
+.details {
+  border: 1px solid #e8e1cf;
+  border-radius: 10px;
+  background: #fff;
+}
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+}
+.summaryIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff3c8;
+  color: #8b6810;
+}
+.summaryIcon svg {
+  width: 26px;
+  height: 26px;
+}
+.summaryCard span {
+  display: block;
+  color: #7b8582;
+  font-size: 11px;
+}
+.summaryCard strong {
+  display: block;
+  margin-top: 4px;
+  font: 700 27px Manrope;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.5fr);
+  gap: 18px;
+}
+.accountList,
+.details {
+  padding: 21px;
+}
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sectionTitle h2 {
+  margin: 0;
+  font: 700 20px Manrope;
+}
+.primary,
+.secondary,
+.danger,
+.iconButton {
+  border: 0;
+  border-radius: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary {
+  background: #d7ad35;
+  color: #242424;
+}
+.secondary,
+.iconButton {
+  background: #fff;
+  border: 1px solid #e8e1cf;
+  color: #242424;
+}
+.danger {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff0ee;
+  color: #a43e32;
+}
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  padding: 0;
+}
+.search,
+.formGrid input,
+.formGrid select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  border: 1px solid #e8e1cf;
+  border-radius: 7px;
+  background: #fff;
+  color: #242424;
+  padding: 0 11px;
+  outline: 0;
+}
+.search {
+  margin-bottom: 12px;
+}
+.accountRow {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  gap: 11px;
+  align-items: center;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  color: #242424;
+  cursor: pointer;
+}
+.accountRow:hover,
+.accountRow.selected {
+  border-color: #d7ad35;
+  background: #fffaf0;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #d7ad35;
+  font-weight: 800;
+}
+.accountRow strong,
+.accountRow small {
+  display: block;
+}
+.accountRow strong {
+  font-size: 12px;
+}
+.accountRow small {
+  margin-top: 3px;
+  color: #7b8582;
+  font-size: 10px;
+}
+.accountRow em {
+  font-style: normal;
+  color: #8b6810;
+  font-size: 10px;
+  font-weight: 700;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.formGrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #5f6b68;
+  font-size: 11px;
+  font-weight: 700;
+}
+.accessGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid #eee8da;
+  border-bottom: 1px solid #eee8da;
+  padding: 18px 0;
+}
+.accessGrid h3 {
+  margin: 0 0 12px;
+  font: 700 14px Manrope;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 11px 0;
+  color: #4a5653;
+  font-size: 12px;
+}
+.check input {
+  accent-color: #d7ad35;
+  width: 16px;
+  height: 16px;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.saveToast {
+  position: fixed;
+  top: 84px;
+  right: 24px;
+  z-index: 50;
+  display: grid;
+  gap: 3px;
+  width: min(320px, calc(100vw - 48px));
+  padding: 11px 14px;
+  border: 1px solid;
+  border-radius: 8px;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 12px 30px #1116;
+  cursor: pointer;
+}
+.saveToast strong { font-size: 12px; }
+.saveToast span { font-size: 10px; opacity: .9; }
+.saveToastSuccess { border-color: #65c98b; background: #237447; }
+.saveToastError { border-color: #ef8a84; background: #a43d38; }
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .formGrid,
+  .accessGrid {
+    grid-template-columns: 1fr;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+}
+:global(:root[data-theme="dark"]) .accounts {
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .summaryCard,
+:global(:root[data-theme="dark"]) .accountList,
+:global(:root[data-theme="dark"]) .details {
+  background: #242524;
+  border-color: #45443c;
+}
+:global(:root[data-theme="dark"]) .summaryCard span,
+:global(:root[data-theme="dark"]) .header > span,
+:global(:root[data-theme="dark"]) .accountRow small,
+:global(:root[data-theme="dark"]) .formGrid label,
+:global(:root[data-theme="dark"]) .check {
+  color: #b5bbb7;
+}
+:global(:root[data-theme="dark"]) .search,
+:global(:root[data-theme="dark"]) .formGrid input,
+:global(:root[data-theme="dark"]) .formGrid select,
+:global(:root[data-theme="dark"]) .accountRow,
+:global(:root[data-theme="dark"]) .secondary,
+:global(:root[data-theme="dark"]) .iconButton {
+  background: #2e2e2b;
+  border-color: #504e43;
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .accountRow:hover,
+:global(:root[data-theme="dark"]) .accountRow.selected {
+  background: #3a3628;
+  border-color: #d7ad35;
+}
+:global(:root[data-theme="dark"]) .accessGrid {
+  border-color: #45443c;
+}

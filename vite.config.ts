@@ -1,0 +1,33 @@
+import react, { reactCompilerPreset } from '@vitejs/plugin-react'
+import babel from '@rolldown/plugin-babel'
+import { defineConfig, loadEnv } from 'vite'
+import type { IncomingMessage, ServerResponse } from 'node:http'
+
+// https://vite.dev/config/
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), '')
+  return {
+    plugins: [
+    react(),
+    babel({ presets: [reactCompilerPreset()] }),
+    {
+      name: 'storage-capacity-proxy',
+      configureServer(server) {
+        server.middlewares.use('/api/storage-capacity', async (req: IncomingMessage, res: ServerResponse) => {
+          if (req.method !== 'GET') { res.statusCode = 405; res.end('Method not allowed'); return; }
+          const token = req.headers.authorization;
+          if (!token) { res.statusCode = 401; res.end(JSON.stringify({ error: 'Sign in required' })); return; }
+          try {
+            const response = await fetch(`${env.VITE_SUPABASE_URL}/functions/v1/storage-capacity`, {
+              headers: { apikey: env.VITE_SUPABASE_ANON_KEY, Authorization: token },
+            });
+            res.statusCode = response.status;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(await response.text());
+          } catch { res.statusCode = 502; res.end(JSON.stringify({ error: 'Could not reach Supabase Storage service' })); }
+        });
+      },
+    }
+    ],
+  };
+})

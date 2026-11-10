@@ -1,0 +1,141 @@
+.screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #1b1f20;
+  padding: 24px;
+}
+.card {
+  width: min(410px, 100%);
+  padding: 34px;
+  border: 1px solid #45443c;
+  border-radius: 14px;
+  background: #242524;
+  color: #f5f5f2;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: #d7ad35;
+  color: #242424;
+}
+.eyebrow {
+  margin: 0 0 8px;
+  color: #e4bb42;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+.card h1 {
+  margin: 0;
+  font: 700 28px Manrope;
+}
+.sub {
+  margin: 8px 0 25px;
+  color: #b5bbb7;
+  font-size: 13px;
+}
+.card label {
+  display: block;
+  margin-top: 15px;
+  color: #d9d8d0;
+  font-size: 11px;
+  font-weight: 700;
+}
+.card input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 43px;
+  margin-top: 7px;
+  padding: 0 12px;
+  border: 1px solid #504e43;
+  border-radius: 7px;
+  background: #2e2e2b;
+  color: #f5f5f2;
+  outline: 0;
+}
+.passwordField {
+  position: relative;
+  display: block;
+}
+.passwordField input {
+  padding-right: 45px;
+}
+.passwordToggle {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #b5bbb7;
+  cursor: pointer;
+}
+.passwordToggle:hover {
+  background: #d7ad35;
+  color: #242424;
+}
+.primary,
+.master {
+  width: 100%;
+  height: 43px;
+  margin-top: 22px;
+  border: 0;
+  border-radius: 7px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary {
+  background: #d7ad35;
+  color: #242424;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 0;
+  color: #8e8f85;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #45443c;
+}
+.master {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 13px;
+  border: 1px solid #d7ad35;
+  background: transparent;
+  color: #e4bb42;
+}
+.note {
+  display: block;
+  margin-top: 10px;
+  color: #8e8f85;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+}
+.error {
+  padding: 10px;
+  border-radius: 6px;
+  background: #522b28;
+  color: #ffd6cf;
+  font-size: 11px;
+}

@@ -1,0 +1,324 @@
+.settings {
+  width: 100%;
+  color: #242424;
+}
+.settingsSelect {
+  box-sizing: border-box;
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #e8e1cf;
+  border-radius: 7px;
+  background: #fff;
+  color: #242424;
+  font-size: 11px;
+  outline: 0;
+}
+.selectionNote {
+  margin-top: 10px;
+  color: #8b6810;
+  font-size: 11px;
+}
+.danger {
+  margin-top: 10px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #9b4c48;
+  border-radius: 7px;
+  background: #402b2a;
+  color: #ffaaa3;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.danger:hover { background: #663331; }
+:global(:root[data-theme="dark"]) .settingsSelect {
+  background: #2e2e2b;
+  border-color: #504e43;
+  color: #f5f5f2;
+}
+.header {
+  margin-bottom: 22px;
+}
+.header > p {
+  margin: 0 0 8px;
+  color: #b78d1c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+.header h1 {
+  margin: 0;
+  font: 700 30px Manrope;
+}
+.header > span {
+  display: block;
+  margin-top: 7px;
+  color: #7b8582;
+  font-size: 13px;
+}
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.card {
+  padding: 24px;
+  border: 1px solid #e8e1cf;
+  border-radius: 10px;
+  background: #fff;
+}
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+.titleIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #fff3c8;
+  color: #8b6810;
+}
+.cardTitle h2 {
+  margin: 0;
+  font: 700 17px Manrope;
+}
+.cardTitle p {
+  margin: 4px 0 0;
+  color: #7b8582;
+  font-size: 11px;
+}
+.colorPickerList { display: grid; }
+.colorActions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.colorActions span { color: #7b8582; font-size: 10px; }
+.addRow {
+  display: flex;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.addRow + .settingsSelect {
+  margin-top: 2px;
+}
+.addRow input {
+  flex: 1;
+  min-width: 0;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid #e8e1cf;
+  border-radius: 7px;
+  background: #fff;
+  color: #242424;
+  outline: 0;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: #d7ad35;
+  color: #242424;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.primary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 9px;
+  border: 1px solid #e8d99d;
+  border-radius: 6px;
+  background: #fffaf0;
+  color: #6e5410;
+  font-size: 11px;
+}
+.tag button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #9a7620;
+  cursor: pointer;
+}
+.warehouseList {
+  max-height: 225px;
+  overflow: auto;
+  border: 1px solid #eee8da;
+  border-radius: 7px;
+  margin-top: 16px;
+}
+.warehouseRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-bottom: 1px solid #eee8da;
+  font-size: 12px;
+}
+.warehouseRow:last-child {
+  border: 0;
+}
+.warehouseRow small {
+  color: #8b6810;
+  font-size: 10px;
+}
+.syncCard {
+  grid-column: 1/-1;
+}
+.syncBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #eee8da;
+  border-radius: 8px;
+  background: #fffaf0;
+}
+.syncBody strong,
+.syncBody small {
+  display: block;
+}
+.syncBody strong {
+  font-size: 12px;
+}
+.syncBody small {
+  margin-top: 4px;
+  color: #7b8582;
+  font-size: 10px;
+}
+.syncNote {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #7b8582;
+  font-size: 11px;
+}
+.autoSyncRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: #7b8582;
+  font-size: 11px;
+}
+.autoSyncRow span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.autoSyncRow button {
+  padding: 7px 10px;
+  font-size: 10px;
+}
+.spin {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.metric {
+  margin-top: 18px;
+}
+.metric > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.metric span {
+  color: #5f6b68;
+  font-size: 11px;
+}
+.metric strong {
+  color: #8b6810;
+  font: 700 18px Manrope;
+}
+.metric small {
+  display: block;
+  margin-top: 6px;
+  color: #8b9692;
+  font-size: 10px;
+}
+.bar {
+  height: 8px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #edf0ed;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #d7ad35;
+}
+.bar.free i {
+  background: #8b6810;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .syncCard {
+    grid-column: auto;
+  }
+}
+:global(:root[data-theme="dark"]) .settings {
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .card {
+  background: #242524;
+  border-color: #45443c;
+}
+:global(:root[data-theme="dark"]) .header > span,
+:global(:root[data-theme="dark"]) .cardTitle p,
+:global(:root[data-theme="dark"]) .syncBody small,
+:global(:root[data-theme="dark"]) .syncNote,
+:global(:root[data-theme="dark"]) .metric span,
+:global(:root[data-theme="dark"]) .metric small {
+  color: #b5bbb7;
+}
+:global(:root[data-theme="dark"]) .addRow input {
+  background: #2e2e2b;
+  border-color: #504e43;
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .warehouseList,
+:global(:root[data-theme="dark"]) .warehouseRow {
+  border-color: #45443c;
+}
+:global(:root[data-theme="dark"]) .syncBody {
+  background: #2e2e2b;
+  border-color: #504e43;
+}
+:global(:root[data-theme="dark"]) .tag {
+  background: #3a3628;
+  border-color: #d7ad35;
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .bar {
+  background: #45443c;
+}
