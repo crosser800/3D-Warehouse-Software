@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Eye,
+  EyeOff,
   KeyRound,
   ShieldCheck,
   Trash2,
@@ -59,6 +60,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
   const [loadError, setLoadError] = useState("");
   const [warehouses, setWarehouses] = useState<string[]>([]);
   const [savingAccess, setSavingAccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [saveNotice, setSaveNotice] = useState<{ type: "success" | "error"; message: string } | null>(null);
   useEffect(() => {
     if (!saveNotice) return;
@@ -70,6 +72,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
   const [draft, setDraft] = useState({
     username: selected.username,
     displayName: selected.displayName,
+    email: "",
     role: selected.role,
     password: "",
   });
@@ -125,6 +128,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
             setDraft({
               username: mapped[0].username,
               displayName: mapped[0].displayName,
+              email: "",
               role: mapped[0].role,
               password: "",
             });
@@ -151,15 +155,59 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     setDraft({
       username: account.username,
       displayName: account.displayName,
+      email: "",
       role: account.role,
       password: "",
     });
   };
   const edit = (
-    field: "username" | "displayName" | "role" | "password",
+    field: "username" | "displayName" | "email" | "role" | "password",
     value: string,
   ) => setDraft((current) => ({ ...current, [field]: value }));
   const save = async () => {
+    if (selected.id.startsWith("local-")) {
+      if (!session?.access_token) {
+        setSaveNotice({ type: "error", message: "Sign in as a super admin to create accounts." });
+        return;
+      }
+      const url = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
+      const key = import.meta.env.VITE_HISTORY_SUPABASE_KEY as string | undefined;
+      if (!url || !key) {
+        setSaveNotice({ type: "error", message: "Warehouse Supabase is not configured." });
+        return;
+      }
+      setSavingAccess(true);
+      setLoadError("");
+      try {
+        const response = await fetch(`${url}/functions/v1/create-account`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ ...draft, warehouses: selected.warehouses }),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || `Could not create account (${response.status}).`);
+        const profile = result.profile;
+        const created: Account = {
+          id: profile.id,
+          username: profile.username,
+          displayName: profile.display_name || profile.username,
+          role: profile.role === "super_admin" ? "Super Admin" : profile.role === "admin" ? "Admin" : profile.role === "viewer" ? "Viewer" : "Member",
+          warehouses: profile.warehouse_names || [],
+          permissions: profile.role === "super_admin" ? permissions : ["Home"],
+        };
+        setAccounts((current) => current.map((account) => account.id === selected.id ? created : account));
+        setSelectedId(created.id);
+        setDraft({ username: created.username, displayName: created.displayName, email: "", role: created.role, password: "" });
+        setSaveNotice({ type: "success", message: "Account created in the warehouse Supabase project." });
+      } catch (reason) {
+        const message = reason instanceof Error ? reason.message : "Could not create account.";
+        setLoadError(message);
+        setSaveNotice({ type: "error", message });
+      } finally {
+        setSavingAccess(false);
+      }
+      return;
+    }
     setAccounts((current) =>
       current.map((account) =>
         account.id === selected.id
@@ -223,14 +271,15 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     const id = `local-${Date.now()}`;
     const account: Account = {
       id,
-      username: `newuser${id}`,
+      username: "",
       displayName: "New account",
       role: "Member",
       warehouses: [],
       permissions: ["Home"],
     };
     setAccounts((current) => [...current, account]);
-    choose(account);
+    setSelectedId(account.id);
+    setDraft({ username: "", displayName: "", email: "", role: "Member", password: "" });
   };
   const deleteAccount = async () => {
     if (!await confirmDelete({ title: "Delete account?", message: `Delete the account “${selected.username}”? This action cannot be undone.`, confirmLabel: "Delete account" })) return;
@@ -326,31 +375,50 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
           </div>
           <div className={styles.formGrid}>
             <label>
-              Username
+              <span>Username <span className={styles.requiredMark} aria-label="required">*</span></span>
               <input
+                required
                 value={draft.username}
                 onChange={(event) => edit("username", event.target.value)}
               />
             </label>
             <label>
-              Display name
+              <span>Display name <span className={styles.requiredMark} aria-label="required">*</span></span>
               <input
+                required
                 value={draft.displayName}
                 onChange={(event) => edit("displayName", event.target.value)}
               />
             </label>
+            {selected.id.startsWith("local-") && <label>
+              Email
+              <input type="email" value={draft.email} onChange={(event) => edit("email", event.target.value)} placeholder="name@company.com" />
+            </label>}
             <label>
-              Password
-              <input
-                type="password"
-                value={draft.password}
-                onChange={(event) => edit("password", event.target.value)}
-                placeholder="Enter new password"
-              />
+              <span>Password {selected.id.startsWith("local-") && <span className={styles.requiredMark} aria-label="required">*</span>}</span>
+              <span className={styles.passwordField}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  value={draft.password}
+                  required={selected.id.startsWith("local-")}
+                  onChange={(event) => edit("password", event.target.value)}
+                  placeholder={selected.id.startsWith("local-") ? "At least 8 characters" : "Enter new password"}
+                />
+                <button
+                  className={styles.passwordToggle}
+                  type="button"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((visible) => !visible)}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </span>
             </label>
             <label>
-              Role
+              <span>Role <span className={styles.requiredMark} aria-label="required">*</span></span>
               <select
+                required
                 value={draft.role}
                 onChange={(event) => edit("role", event.target.value)}
               >

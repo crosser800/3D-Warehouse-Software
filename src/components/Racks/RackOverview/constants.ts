@@ -26,6 +26,8 @@ export type RackConfig = {
   width: number;
   height: number;
   separators: number;
+  showRoof?: boolean;
+  showFloor?: boolean;
   shelves: ShelfConfig[];
   x: number;
   y: number;

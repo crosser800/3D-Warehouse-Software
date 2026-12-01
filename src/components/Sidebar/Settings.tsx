@@ -23,6 +23,15 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
   const { colors, saving: savingSlotColors, error: slotColorError, saveColors } = useSlotColors();
   const [slotColorDraft, setSlotColorDraft] = useState(colors);
   const [slotColorsSaved, setSlotColorsSaved] = useState(false);
+  const [rackHoverHighlight, setRackHoverHighlight] = useState(() => localStorage.getItem("wms-rack-hover-highlight") !== "false");
+  const [rackHoverColor, setRackHoverColor] = useState(() => localStorage.getItem("wms-rack-hover-color") || "#f28c28");
+  const updateRackHoverHighlight = (enabled: boolean, color = rackHoverColor) => {
+    setRackHoverHighlight(enabled);
+    setRackHoverColor(color);
+    localStorage.setItem("wms-rack-hover-highlight", String(enabled));
+    localStorage.setItem("wms-rack-hover-color", color);
+    window.dispatchEvent(new CustomEvent("wms-rack-hover-highlight", { detail: { enabled, color } }));
+  };
   useEffect(() => setSlotColorDraft(colors), [colors]);
   const updateSlotColor = (role: SlotColorRole, value: string) =>
     setSlotColorDraft((current) => ({ ...current, [role]: value }));
@@ -270,6 +279,11 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <h2>Rack slot colors</h2>
               <p>Colors used for each slot state in the rack overview.</p>
             </div>
+          </div>
+          <div className={styles.rackHoverSetting}>
+            <input type="checkbox" aria-label="Enable rack hover highlight" checked={rackHoverHighlight} onChange={(event) => updateRackHoverHighlight(event.target.checked)} />
+            <label><strong>Highlight rack on hover</strong><small>Show a colored outline around the rack under the pointer in Rack overview.</small></label>
+            <input className={styles.rackHoverColor} type="color" aria-label="Rack hover highlight color" value={rackHoverColor} disabled={!rackHoverHighlight} onChange={(event) => updateRackHoverHighlight(rackHoverHighlight, event.target.value)} />
           </div>
           <div className={styles.colorPickerList}>
             <ColorPicker label="Empty slot" description="Available storage location" value={slotColorDraft.empty} onChange={(value) => updateSlotColor("empty", value)} />

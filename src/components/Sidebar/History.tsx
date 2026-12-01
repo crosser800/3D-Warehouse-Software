@@ -15,7 +15,7 @@ const historyKey = import.meta.env.VITE_HISTORY_SUPABASE_KEY as
   string | undefined;
 
 export default function History({ onHome: _onHome }: { onHome: () => void }) {
-  const { session, demoMode } = useAuth();
+  const { session } = useAuth();
   const [rows, setRows] = useState<HistoryRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -59,9 +59,7 @@ export default function History({ onHome: _onHome }: { onHome: () => void }) {
         if (!response.ok)
           throw new Error(
             response.status === 401 || response.status === 403
-              ? demoMode
-                ? "Master testing mode is local only. Sign in with a Supabase account to load History."
-                : "History access requires an authenticated Supabase session."
+              ? "History access requires an authenticated Supabase session."
               : `History request failed (${response.status}).`,
           );
         const range = response.headers.get("content-range");
@@ -82,7 +80,7 @@ export default function History({ onHome: _onHome }: { onHome: () => void }) {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [demoMode, endDate, page, session?.access_token, startDate, userSearch]);
+  }, [endDate, page, session?.access_token, startDate, userSearch]);
   return (
     <div className={styles.history}>
       <div className={styles.header}>

@@ -17,6 +17,25 @@ export type InventoryGlobalSettings = {
 };
 export type WarehouseQuantity = { item_code: string; quantity: number };
 export type InventoryAdjustment = { warehouse_id: string; item_code: string; amount: number };
+export type RecordedStockAddition = { at: string; units: number };
+const STOCK_ADDITIONS_KEY = "wms-stock-additions";
+
+export const loadRecordedStockAdditions = (): RecordedStockAddition[] => {
+  try {
+    const rows = JSON.parse(localStorage.getItem(STOCK_ADDITIONS_KEY) || "[]");
+    return Array.isArray(rows) ? rows.filter((row) => Number.isFinite(row?.units) && typeof row?.at === "string") : [];
+  } catch {
+    return [];
+  }
+};
+
+const recordStockAdditions = (adjustments: InventoryAdjustment[]) => {
+  const units = adjustments.reduce((total, row) => total + Math.max(0, row.amount), 0);
+  if (!units) return;
+  const records = loadRecordedStockAdditions();
+  records.push({ at: new Date().toISOString(), units });
+  localStorage.setItem(STOCK_ADDITIONS_KEY, JSON.stringify(records.slice(-5000)));
+};
 
 const headers = (token: string, extra?: Record<string, string>) => ({
   apikey: apiKey as string,
@@ -131,6 +150,7 @@ export const adjustWarehouseInventory = async (
     const body = await response.json().catch(() => null);
     throw new Error(body?.message || `Could not adjust inventory (${response.status}).`);
   }
+  recordStockAdditions(adjustments);
 };
 
 export const saveWarehouseItemQuantity = async (

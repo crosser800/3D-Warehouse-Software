@@ -1,5 +1,6 @@
 import "./sidebar.css";
 import Icon from "./Icon";
+import warehouseLogo from "../../assets/Logo-Yellow.png";
 
 const items = [
   "Home",
@@ -28,27 +29,26 @@ export default function Sidebar({
   onSelect,
   collapsed,
   onToggle,
+  onClose,
 }: {
   active: string;
   onSelect: (item: string) => void;
   collapsed: boolean;
   onToggle: () => void;
+  onClose: () => void;
 }) {
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
+      <button className="mobile-close-button" onClick={onClose} aria-label="Close navigation">&times;</button>
       <button
         className="brand"
         onClick={collapsed ? onToggle : undefined}
         aria-label={collapsed ? "Open sidebar" : "WMS logo"}
         title={collapsed ? "Open sidebar" : undefined}
       >
-        <div className="brand-mark">
-          <i />
-          <i />
-          <i />
-        </div>
+        <img className="brand-logo" src={warehouseLogo} alt="" />
         <div>
-          <b>WMS</b>
+          <b>2B WMS</b>
           <small>Warehouse OS</small>
         </div>
       </button>
@@ -65,7 +65,6 @@ export default function Sidebar({
               <Icon name={icons[item]} />
             </span>
             <span className="nav-label">{item}</span>
-            {item === "Inventory" && <em>3</em>}
           </button>
         ))}
       </nav>

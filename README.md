@@ -27,5 +27,11 @@ Warehouse stock counts and rack assignments are still local demo data. The catal
 
 The desktop app uses the same React/Three.js interface and connects to the configured Supabase projects. Install Rust, Microsoft C++ Build Tools, and WebView2 as described in the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Set the four `VITE_` Supabase variables in `.env.local` before building; only use publishable client keys.
 
-Run `npm install --legacy-peer-deps`, then `npm run desktop:dev` to launch the desktop app. Run `npm run desktop:build` to produce an NSIS installer in `src-tauri/target/release/bundle/nsis/`. A network connection is required for live Supabase data.
+Run `npm install --legacy-peer-deps`, then `npm run desktop:dev` to launch the desktop app. Install NSIS on the build PC, then run `npm run desktop:build` to produce an installer in `src-tauri/target/release/bundle/nsis/`. This command builds through Tauri with the production frontend embedded and checks the generated binary before packaging it. Do not package the output of a standalone `cargo build --release`; that can open the local development server on other PCs. A network connection is required for live Supabase data.
+
+## Android smartphone and tablet build
+
+The shared interface includes a touch-friendly navigation drawer, responsive content, safe-area handling, and mobile 3D controls. Install Android Studio with its SDK, NDK, platform tools, and an emulator or connected device, then configure `ANDROID_HOME` and `NDK_HOME`.
+
+Run `npm run android:init` once to generate the Android project. Use `npm run android:dev` for device testing and `npm run android:build` to create a debug APK. The generated APK is placed under `src-tauri/gen/android/app/build/outputs/apk/`. A distributable release requires an Android signing key.
 

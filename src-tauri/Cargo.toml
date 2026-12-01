@@ -1,12 +1,20 @@
 [package]
 name = "warehouse_desktop"
-version = "0.1.0"
+version = "1.1.4"
 description = "3D Warehouse desktop application"
 authors = ["3D Warehouse"]
 edition = "2021"
 
+[[bin]]
+name = "3D-Web-Warehouse"
+path = "src/main.rs"
+
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
 
 [dependencies]
 tauri = { version = "2", features = [] }

@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
+import warehouseLogo from "./assets/Logo-Yellow.png";
 import Sidebar from "./components/Sidebar/Sidebar";
 import MainContent from "./components/MainContent/MainContent";
 import { CatalogProvider } from "./data/CatalogContext";
@@ -9,10 +10,12 @@ import { DeletionConfirmationProvider } from "./components/common/DeletionConfir
 import type { RackLocationFocus } from "./data/rackStorage";
 
 export default function App() {
-  const { session, demoMode } = useAuth();
-  if (!session && !demoMode) return <Login />;
+  const { session } = useAuth();
+  const [showLoginIntro, setShowLoginIntro] = useState(false);
+  const [introLeaving, setIntroLeaving] = useState(false);
   const [active, setActive] = useState("Home");
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileNavigationOpen, setMobileNavigationOpen] = useState(false);
   const [selectedProductCode, setSelectedProductCode] = useState<string | null>(
     null,
   );
@@ -20,6 +23,22 @@ export default function App() {
     string | null
   >(null);
   const [rackLocationFocus, setRackLocationFocus] = useState<RackLocationFocus | null>(null);
+
+  useEffect(() => {
+    const startLoader = () => {
+      setIntroLeaving(false);
+      setShowLoginIntro(true);
+    };
+    window.addEventListener("wms-login-loader-start", startLoader);
+    return () => window.removeEventListener("wms-login-loader-start", startLoader);
+  }, []);
+
+  useEffect(() => {
+    if (!session || !showLoginIntro) return;
+    setIntroLeaving(true);
+    const timer = window.setTimeout(() => setShowLoginIntro(false), 420);
+    return () => window.clearTimeout(timer);
+  }, [session, showLoginIntro]);
 
   const openProductInformation = (code: string, groupId: string) => {
     setSelectedProductCode(code);
@@ -32,21 +51,32 @@ export default function App() {
     setActive("Racks");
   };
 
+  const selectSection = (section: string) => {
+    setActive(section);
+    setMobileNavigationOpen(false);
+  };
+
   return (
+    <>
+    {!session && <Login />}
+    {session && (
     <DeletionConfirmationProvider>
       <CatalogProvider>
       <div
-        className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""}`}
+        className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${mobileNavigationOpen ? "mobile-navigation-open" : ""} ${showLoginIntro ? "app-entering" : ""}`}
       >
+        <button className="navigation-scrim" aria-label="Close navigation" onClick={() => setMobileNavigationOpen(false)} />
         <Sidebar
           active={active}
-          onSelect={setActive}
+          onSelect={selectSection}
           collapsed={sidebarCollapsed}
           onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
+          onClose={() => setMobileNavigationOpen(false)}
         />
         <MainContent
           active={active}
-          onSection={setActive}
+          onSection={selectSection}
+          onOpenNavigation={() => setMobileNavigationOpen(true)}
           selectedProductCode={selectedProductCode}
           selectedVariationGroupId={selectedVariationGroupId}
           onOpenProductInformation={openProductInformation}
@@ -57,5 +87,16 @@ export default function App() {
       </div>
       </CatalogProvider>
     </DeletionConfirmationProvider>
+    )}
+    {showLoginIntro && (
+      <div className={`login-intro ${introLeaving ? "is-leaving" : "is-visible"}`} aria-live="polite" aria-label={session ? "Opening warehouse" : "Signing you in"}>
+        <div className="login-intro-content">
+          <img src={warehouseLogo} alt="3D Warehouse" />
+          <span>{session ? "Opening your warehouse" : "Signing you in"}</span>
+          <div className="login-intro-loader"><i /></div>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

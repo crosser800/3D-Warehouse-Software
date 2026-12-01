@@ -1,14 +1,17 @@
 {
   "name": "3d-web-warehouse",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.1.4",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc -b && vite build",
     "tauri": "tauri",
     "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build",
+    "desktop:build": "powershell -ExecutionPolicy Bypass -File scripts/build-windows-release.ps1",
+    "android:init": "tauri android init",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build --apk",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -147,6 +147,36 @@
 .search {
   margin-bottom: 12px;
 }
+.search::placeholder,
+.formGrid input::placeholder {
+  color: #75807b;
+  opacity: 1;
+}
+.passwordField {
+  position: relative;
+  display: block;
+}
+.passwordField input {
+  padding-right: 40px;
+}
+.passwordToggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #75807b;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.passwordToggle:focus-visible {
+  outline: 2px solid #d7ad35;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
 .accountRow {
   display: grid;
   grid-template-columns: 38px 1fr auto;
@@ -207,6 +237,10 @@
   color: #5f6b68;
   font-size: 11px;
   font-weight: 700;
+}
+.requiredMark {
+  color: #e55345;
+  font-weight: 800;
 }
 .accessGrid {
   display: grid;
@@ -305,6 +339,14 @@
   background: #2e2e2b;
   border-color: #504e43;
   color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .search::placeholder,
+:global(:root[data-theme="dark"]) .formGrid input::placeholder {
+  color: #aeb7b2;
+  opacity: 1;
+}
+:global(:root[data-theme="dark"]) .passwordToggle {
+  color: #aeb7b2;
 }
 :global(:root[data-theme="dark"]) .accountRow:hover,
 :global(:root[data-theme="dark"]) .accountRow.selected {

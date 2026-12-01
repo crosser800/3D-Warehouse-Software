@@ -83,20 +83,25 @@ export default function ItemAssignment({
                 type="button"
                 key={sku}
                 className={assignedSku === sku ? styles.chosenItem : ""}
+                title={`${name} · ${category}`}
+                aria-label={`${assignedSku === sku ? "Assigned" : "Assign"} ${sku}: ${name}`}
                 onClick={() => onAssign(sku)}
                 aria-pressed={assignedSku === sku}
               >
                 <Package size={18} aria-hidden="true" />
                 <span>
                   <strong>{sku}</strong>
-                  <small>
-                    {name} · {category}
-                  </small>
                 </span>
                 <b>{assignedSku === sku ? "Assigned" : "Assign"}</b>
               </button>
             ))}
-            {loading && <p>Loading item codes…</p>}
+            {loading && (
+              <div className={styles.inventorySkeletonList} aria-busy="true" aria-label="Loading item codes">
+                {Array.from({ length: 4 }, (_, index) => (
+                  <div className={styles.inventorySkeletonRow} key={index} />
+                ))}
+              </div>
+            )}
             {error && <p>{error}</p>}
             {matches.length === 0 && !loading && !error && (
               <p>No items match your search.</p>

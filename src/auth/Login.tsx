@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { Eye, EyeOff, KeyRound, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import styles from "./Login.module.css";
+import warehouseLogo from "../assets/Logo-Yellow.png";
 
 export default function Login() {
-  const { login, masterLogin, loading } = useAuth();
+  const { login, loading } = useAuth();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -13,7 +14,10 @@ export default function Login() {
     event.preventDefault();
     setError("");
     try {
-      await login(username, password);
+      await login(username, password, () => new Promise((resolve) => {
+        window.dispatchEvent(new Event("wms-login-loader-start"));
+        window.setTimeout(resolve, 1500);
+      }));
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Login failed.");
     }
@@ -21,9 +25,7 @@ export default function Login() {
   return (
     <main className={styles.screen}>
       <form className={styles.card} onSubmit={submit}>
-        <div className={styles.logo}>
-          <KeyRound size={23} />
-        </div>
+        <div className={styles.logo}><img src={warehouseLogo} alt="3D Warehouse" /></div>
         <p className={styles.eyebrow}>WMS ACCESS</p>
         <h1>Welcome back</h1>
         <p className={styles.sub}>
@@ -64,13 +66,6 @@ export default function Login() {
         <button className={styles.primary} disabled={loading}>
           {loading ? "Signing in…" : "Sign in"}
         </button>
-        <div className={styles.divider}>TESTING ONLY</div>
-        <button type="button" className={styles.master} onClick={masterLogin}>
-          <ShieldCheck size={17} /> Enter master testing mode
-        </button>
-        <small className={styles.note}>
-          Testing mode does not bypass Supabase database permissions.
-        </small>
       </form>
     </main>
   );

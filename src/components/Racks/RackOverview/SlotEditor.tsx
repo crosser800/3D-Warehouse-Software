@@ -107,7 +107,7 @@ export default function SlotEditor({
             getSideSlotCount(selectedShelf, selectedSide) >= 24
           }
         >
-          <Plus size={15} /> Add{" "}
+          <Plus size={15} aria-hidden="true" /> Add{" "}
           {selectedShelf?.depthSplit ? `${selectedSide} ` : ""}slot
         </button>
       </div>
@@ -191,7 +191,7 @@ export default function SlotEditor({
                   aria-label={`Remove slot ${index + 1}`}
                   title={`Remove slot ${index + 1}`}
                 >
-                  <Trash2 size={14} />
+                  <Trash2 size={14} aria-hidden="true" />
                 </button>
               </div>
             ),
@@ -244,6 +244,11 @@ export default function SlotEditor({
                     )
                   }
                   aria-pressed={splitAxis === option.axis}
+                  aria-describedby={
+                    option.axis === null && splitAxis !== null && bothPartsOccupied
+                      ? "slot-split-warning"
+                      : undefined
+                  }
                   disabled={
                     option.axis === null &&
                     splitAxis !== null &&
@@ -263,7 +268,7 @@ export default function SlotEditor({
               ))}
           </div>
           {bothPartsOccupied && splitAxis && (
-            <p className={styles.slotSplitWarning}>
+            <p id="slot-split-warning" className={styles.slotSplitWarning}>
               Clear one assigned item before changing this slot back to Whole.
             </p>
           )}

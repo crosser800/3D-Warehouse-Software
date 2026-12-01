@@ -1,0 +1,8 @@
+{
+  "manifestUrl": "https://raw.githubusercontent.com/crosser800/3D-Warehouse-Software/main/latest.json",
+  "installDirectory": "Programs/3D Warehouse",
+  "executableName": "3D-Web-Warehouse.exe",
+  "title": "3D Warehouse",
+  "backgroundImage": "Assets/Basic Panel 1.png",
+  "fontFile": "Assets/Montserrat-SemiBold.ttf"
+}

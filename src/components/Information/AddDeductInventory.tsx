@@ -68,6 +68,7 @@ export default function AddDeductInventory({ items, initialWarehouseName, onClos
     setError("");
     try {
       await adjustWarehouseInventory(adjustments, session.access_token);
+      window.dispatchEvent(new Event("wms-stock-additions-updated"));
       onSaved();
       onClose();
     } catch (reason) {

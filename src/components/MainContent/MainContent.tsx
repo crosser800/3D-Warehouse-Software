@@ -58,6 +58,7 @@ export default function MainContent({
   rackLocationFocus,
   onOpenRackLocation,
   onClearRackLocation,
+  onOpenNavigation,
 }: {
   active: string;
   onSection: (name: string) => void;
@@ -67,8 +68,9 @@ export default function MainContent({
   rackLocationFocus: RackLocationFocus | null;
   onOpenRackLocation: (target: RackLocationFocus) => void;
   onClearRackLocation: () => void;
+  onOpenNavigation: () => void;
 }) {
-  const { session, demoMode, logout } = useAuth();
+  const { session, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() =>
@@ -93,6 +95,9 @@ export default function MainContent({
   return (
     <main className={`${styles.mainContent} main-content`}>
       <header className="topbar">
+        <button className="mobile-menu-button" onClick={onOpenNavigation} aria-label="Open navigation">
+          <span /><span /><span />
+        </button>
         <div className="crumb">
           Workspace <b>/</b> <strong>{active}</strong>
         </div>
@@ -112,12 +117,12 @@ export default function MainContent({
           <div className="top-profile" ref={profileRef}>
             <button className="top-avatar" onClick={() => setProfileOpen((open) => !open)}
               aria-label="Open account menu" aria-expanded={profileOpen}>
-              {demoMode ? "MT" : (session?.user.email?.slice(0, 2).toUpperCase() ?? "AC")}
+              {session?.user.email?.slice(0, 2).toUpperCase() ?? "AC"}
             </button>
             {profileOpen && (
               <div className="profile-dropdown">
                 <span>Signed in as</span>
-                <strong>{demoMode ? "Master testing" : (session?.user.email ?? "Account")}</strong>
+                <strong>{session?.user.email ?? "Account"}</strong>
                 <button onClick={logout}>Sign out</button>
               </div>
             )}

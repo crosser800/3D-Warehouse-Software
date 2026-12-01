@@ -1,14 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap");
 :root {
   color-scheme: light;
-  --page: #ffffff;
+  --page: #f3f4f5;
   --surface: #ffffff;
-  --surface-soft: #fffaf0;
+  --surface-soft: #f8f8f5;
+  --surface-glass: rgba(255, 255, 255, 0.78);
   --text: #242424;
   --muted: #747474;
-  --border: #e8e1cf;
+  --border: #e3e2dc;
   --accent: #d7ad35;
-  --accent-hover: #e5bd4b;
+  --accent-hover: #efc744;
+  --accent-strong: #f6cf4b;
+  --accent-soft: #fff3c8;
+  --shadow: 0 12px 34px rgba(28, 30, 32, 0.07);
+  --glass-blur: 18px;
   font-family: "DM Sans", sans-serif;
   color: #3f4648;
   background: #eef0f1;
@@ -18,14 +23,18 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #191a19;
-  --surface: #242524;
-  --surface-soft: #2e2e2b;
+  --page: #171819;
+  --surface: #202223;
+  --surface-soft: #282a2a;
+  --surface-glass: rgba(31, 33, 33, 0.78);
   --text: #f5f5f2;
-  --muted: #b7b7b0;
-  --border: #45443c;
-  --accent: #d7ad35;
-  --accent-hover: #e5bd4b;
+  --muted: #a9aaa5;
+  --border: rgba(235, 225, 180, 0.13);
+  --accent: #e8bd3f;
+  --accent-hover: #f6cf4b;
+  --accent-strong: #ffdb58;
+  --accent-soft: rgba(232, 189, 63, 0.14);
+  --shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
 }
 * {
   box-sizing: border-box;
@@ -33,17 +42,23 @@
 body {
   margin: 0;
   min-width: 320px;
-  background: #eef0f1;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  background: var(--page);
+  color: var(--text);
+  transition: background-color 180ms ease, color 180ms ease;
 }
+#root { min-height: 100dvh; }
 :root[data-theme="light"],
 :root[data-theme="light"] body {
-  background: #ffffff;
-  color: #242424;
+  background: var(--page);
+  color: var(--text);
 }
 :root[data-theme="dark"],
 :root[data-theme="dark"] body {
-  background: #191a19;
-  color: #f5f5f2;
+  background: var(--page);
+  color: var(--text);
 }
 button,
 input,
@@ -70,4 +85,11 @@ select:disabled {
 }
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+::selection { background: var(--accent); color: #202020; }
+@media (pointer: coarse) {
+  button, input, select { min-height: 44px; }
 }

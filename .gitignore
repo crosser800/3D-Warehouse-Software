@@ -13,6 +13,14 @@ dist-ssr
 src-tauri/target
 *.local
 .env.local
+supabase/.temp/
+
+# Build releases
+release/
+WarehouseLauncher/dist-installer*/
+WarehouseLauncher/bin/
+WarehouseLauncher/obj/
+WarehouseLauncher/publish/
 
 # Editor directories and files
 .vscode/*

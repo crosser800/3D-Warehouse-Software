@@ -4,6 +4,7 @@ import {
   type ShelfConfig,
   type ShelfSide,
 } from "../components/Racks/RackOverview/constants";
+import type { WarehouseSceneObject } from "../components/Racks/RackOverview/warehouseSceneObjects";
 
 const supabaseUrl = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
 const supabaseKey = import.meta.env.VITE_HISTORY_SUPABASE_KEY as string | undefined;
@@ -23,6 +24,8 @@ type RackRow = {
   configuration: {
     shelves?: ShelfConfig[];
     assignments?: Record<string, string>;
+    showRoof?: boolean;
+    showFloor?: boolean;
   };
 };
 
@@ -69,11 +72,52 @@ const fromRow = (row: RackRow): RackConfig => ({
   width: row.width,
   height: row.height,
   separators: row.separators,
+  showRoof: row.configuration?.showRoof ?? true,
+  showFloor: row.configuration?.showFloor ?? true,
   shelves: row.configuration?.shelves ?? [],
   assignments: row.configuration?.assignments ?? {},
 });
 
 export type WarehouseOption = { id: string; name: string };
+
+type WarehouseSceneObjectRow = {
+  id: string; warehouse_id: string; object_name: string; object_type: "wall" | "stairs" | "stillage";
+  position_x: number; position_y: number; position_z: number; rotation_y: number;
+  configuration: Pick<WarehouseSceneObject, "width" | "height" | "depth" | "runGap" | "riseGap" | "steps" | "stackSlots" | "assignments">;
+};
+const fromSceneObjectRow = (row: WarehouseSceneObjectRow): WarehouseSceneObject => ({
+  id: row.id, name: row.object_name, kind: row.object_type,
+  x: row.position_x, y: row.position_y, z: row.position_z, rotationY: row.rotation_y,
+  ...row.configuration,
+});
+
+export const loadWarehouseSceneObjects = async (accessToken: string, warehouseId: string) => {
+  const rows = await request<WarehouseSceneObjectRow[]>(
+    `warehouse_scene_objects?select=*&warehouse_id=eq.${encodeURIComponent(warehouseId)}&order=created_at.asc`, accessToken,
+  );
+  return rows.map(fromSceneObjectRow);
+};
+
+export const saveWarehouseSceneObject = async (object: WarehouseSceneObject, warehouseId: string, accessToken: string) => {
+  const userId = getUserId(accessToken);
+  if (!userId) throw new Error("The signed-in account could not be identified.");
+  const body = {
+    id: object.id, warehouse_id: warehouseId, object_name: object.name, object_type: object.kind,
+    position_x: object.x, position_y: object.y, position_z: object.z, rotation_y: object.rotationY,
+    configuration: { width: object.width, height: object.height, depth: object.depth, runGap: object.runGap, riseGap: object.riseGap, steps: object.steps, stackSlots: object.stackSlots ?? 0, assignments: object.assignments ?? {} },
+    created_by: userId, updated_by: userId,
+  };
+  const rows = await request<WarehouseSceneObjectRow[]>("warehouse_scene_objects?on_conflict=id&select=*", accessToken, {
+    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify(body),
+  });
+  if (!rows[0]) throw new Error("Supabase did not return the saved scene object.");
+  return fromSceneObjectRow(rows[0]);
+};
+
+export const deleteWarehouseSceneObjects = (warehouseId: string, exceptIds: string[], accessToken: string) => {
+  const keep = exceptIds.length ? `&id=not.in.(${exceptIds.map(encodeURIComponent).join(",")})` : "";
+  return request<void>(`warehouse_scene_objects?warehouse_id=eq.${encodeURIComponent(warehouseId)}${keep}`, accessToken, { method: "DELETE" });
+};
 
 export const loadWarehouses = (accessToken: string) =>
   request<WarehouseOption[]>("warehouses?select=id,name&order=name.asc", accessToken);
@@ -181,7 +225,12 @@ export const saveRackRecord = async (rack: RackConfig, accessToken: string) => {
     width: rack.width,
     height: rack.height,
     separators: rack.separators ?? 0,
-    configuration: { shelves: rack.shelves, assignments: rack.assignments },
+  configuration: {
+    shelves: rack.shelves,
+    assignments: rack.assignments,
+    showRoof: rack.showRoof !== false,
+    showFloor: rack.showFloor !== false,
+  },
     updated_by: userId,
     ...(!rack.databaseId ? { created_by: userId } : {}),
   };

@@ -8,11 +8,17 @@ export const createSlotSticker = (text: string, slotWidth: number, slotHeight: n
   if (!context) return new THREE.Mesh();
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = "#ffd43b";
-  context.font = "800 92px Arial, sans-serif";
   context.textAlign = "center";
   context.textBaseline = "middle";
-  const displayed = text.length > 25 ? `${text.slice(0, 23)}…` : text;
-  context.fillText(displayed, canvas.width / 2, canvas.height / 2, canvas.width - 24);
+  const displayed = text.length > 32 ? `${text.slice(0, 30)}…` : text;
+  const maxTextWidth = canvas.width - 40;
+  let fontSize = 92;
+  context.font = `800 ${fontSize}px Arial, sans-serif`;
+  while (fontSize > 26 && context.measureText(displayed).width > maxTextWidth) {
+    fontSize -= 2;
+    context.font = `800 ${fontSize}px Arial, sans-serif`;
+  }
+  context.fillText(displayed, canvas.width / 2, canvas.height / 2);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   const stickerWidth = Math.max(0.18, Math.min(slotWidth * 0.94, slotHeight * 3.4));

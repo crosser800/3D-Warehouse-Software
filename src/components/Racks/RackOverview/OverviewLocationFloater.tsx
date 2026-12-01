@@ -10,7 +10,7 @@ const OverviewLocationFloater = forwardRef<HTMLDivElement, {
 }>(({ itemCode, itemName, location, onClose }, ref) => (
   <div className={styles.locationFocusCard} ref={ref}>
     <button type="button" onClick={onClose} aria-label="Close item location" title="Close location">
-      <X size={15} />
+      <X size={15} aria-hidden="true" />
     </button>
     <span>ITEM FOUND</span>
     <strong>{itemCode}</strong>
