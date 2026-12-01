@@ -11,18 +11,17 @@
     "build": "npm run build:web && electron-builder --win nsis",
     "pack": "npm run build:web && electron-builder --win dir"
   },
-  "dependencies": {},
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
     "concurrently": "^9.2.1",
-    "electron": "^38.2.2",
+    "electron": "^45.5.0",
     "electron-builder": "^26.0.12",
     "vite": "^7.1.7",
     "wait-on": "^9.0.1"
   },
   "build": {
     "appId": "com.2binventory.warehouselauncher",
-  "productName": "3D Warehouse Launcher",
+    "productName": "3D Warehouse Launcher",
     "directories": {
       "output": "dist-installer"
     },
