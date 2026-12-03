@@ -5,6 +5,10 @@ description = "3D Warehouse desktop application"
 authors = ["3D Warehouse"]
 edition = "2021"
 
+[lib]
+name = "warehouse_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
 [[bin]]
 name = "3D-Web-Warehouse"
 path = "src/main.rs"

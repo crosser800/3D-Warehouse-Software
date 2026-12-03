@@ -58,9 +58,11 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
   const [autoSync, setAutoSync] = useState(true);
   const [syncCountdown, setSyncCountdown] = useState(300);
   const autoSyncSeconds = 300;
-  const [storage, setStorage] = useState<{ usedBytes: number; remainingBytes: number; quotaBytes: number } | null>(null);
+  const [storage, setStorage] = useState<{ usedBytes: number; objectCount: number } | null>(null);
   const [storageError, setStorageError] = useState("");
   const [storageLoading, setStorageLoading] = useState(false);
+  // Supabase Free plan includes 1 GB of Storage for the organization.
+  const storageQuotaBytes = 1_000_000_000;
   const loadStorage = async () => {
     if (!session?.access_token) { setStorageError("Sign in to view Storage usage."); return; }
     const url = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
@@ -70,26 +72,31 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
     try {
       const headers = { apikey: key, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" };
       let usedBytes = 0;
-      for (const bucket of ["item-images", "category-images"]) {
+      let objectCount = 0;
+      for (const bucket of ["item-images", "category-images", "warehouse-releases"]) {
         let offset = 0;
         while (true) {
           const response = await fetch(`${url}/storage/v1/object/list/${encodeURIComponent(bucket)}`, { method: "POST", headers, body: JSON.stringify({ prefix: "", limit: 1000, offset }) });
           const data = await response.json();
           if (!response.ok) throw new Error(data.message || data.error || `Could not read ${bucket} Storage.`);
-          for (const object of data as Array<{ metadata?: { size?: number } | null }>) usedBytes += Number(object.metadata?.size) || 0;
+          for (const object of data as Array<{ metadata?: { size?: number } | null }>) {
+            usedBytes += Number(object.metadata?.size) || 0;
+            objectCount += 1;
+          }
           if (data.length < 1000) break;
           offset += data.length;
         }
       }
-      const quotaBytes = 1_000_000_000;
-      setStorage({ usedBytes, remainingBytes: Math.max(0, quotaBytes - usedBytes), quotaBytes });
+      setStorage({ usedBytes, objectCount });
     } catch (error) { setStorageError(error instanceof Error ? error.message : "Could not load Storage usage."); }
     finally { setStorageLoading(false); }
   };
   useEffect(() => { void loadStorage(); }, [session?.access_token]);
-  const usedPercent = storage?.quotaBytes ? Math.min(100, storage.usedBytes / storage.quotaBytes * 100) : 0;
-  const freePercent = Math.max(0, 100 - usedPercent);
-  const formatMb = (bytes: number) => `${(bytes / 1_000_000).toLocaleString(undefined, { maximumFractionDigits: 0 })} MB`;
+  const storagePercent = storage ? Math.min(100, storage.usedBytes / storageQuotaBytes * 100) : 0;
+  const formatBytes = (bytes: number) => {
+    if (bytes < 1_000_000) return `${(bytes / 1_000).toLocaleString(undefined, { maximumFractionDigits: 1 })} KB`;
+    return `${(bytes / 1_000_000).toLocaleString(undefined, { maximumFractionDigits: 2 })} MB`;
+  };
   const addCategory = () => {
     const value = categoryName.trim();
     if (value && !categoryList.includes(value))
@@ -305,29 +312,20 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
             </span>
             <div>
               <h2>Storage usage</h2>
-              <p>Supabase storage capacity and estimated free space.</p>
+              <p>Files stored in the racks and accounts Supabase project.</p>
             </div>
           </div>
           <div className={styles.metric}>
             <div>
-              <span>Supabase storage capacity</span>
-              <strong>{storage ? `${usedPercent.toFixed(1)}%` : "—"}</strong>
+              <span>Storage used</span>
+              <strong>{storage ? `${storagePercent.toFixed(1)}%` : "—"}</strong>
             </div>
-            <div className={styles.bar}>
-              <i style={{ width: `${usedPercent}%` }} />
+            <div className={styles.bar} role="progressbar" aria-label="Supabase Storage quota used" aria-valuemin={0} aria-valuemax={100} aria-valuenow={storagePercent}>
+              <i style={{ width: `${storagePercent}%` }} />
             </div>
-            <small>{storage ? `${formatMb(storage.usedBytes)} used of ${formatMb(storage.quotaBytes)}` : storageLoading ? "Loading Storage usage…" : storageError || "Storage usage unavailable"}</small>
+            <small>{storage ? `${formatBytes(storage.usedBytes)} of 1 GB included · ${storage.objectCount.toLocaleString()} files` : storageLoading ? "Loading Storage usage…" : storageError || "Storage usage unavailable"}</small>
           </div>
-          <div className={styles.metric}>
-            <div>
-              <span>Estimated free storage</span>
-              <strong>{storage ? `${freePercent.toFixed(1)}%` : "—"}</strong>
-            </div>
-            <div className={`${styles.bar} ${styles.free}`}>
-              <i style={{ width: `${freePercent}%` }} />
-            </div>
-            <small>{storage ? `${formatMb(storage.remainingBytes)} estimated available` : "Updated from Supabase Storage"}</small>
-          </div>
+          <a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noreferrer">View plan quota and billing usage in Supabase</a>
         </section>
       </div>
     </div>

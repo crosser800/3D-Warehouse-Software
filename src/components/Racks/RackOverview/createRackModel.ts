@@ -143,13 +143,13 @@ export function createRackModel(
           slotMat.color.set(isSelected ? slotColors.selected : location.userData.assignedCode ? slotColors.occupied : slotColors.empty);
           slotMat.opacity = location.userData.assignedCode ? 0.88 : preview ? 0.24 : 0.28;
           slotMat.depthWrite = Boolean(location.userData.assignedCode);
-          const sticker = createSlotSticker(rack.assignments[slotKey] || "Blank", cellWidth, cellHeight);
+          const sticker = createSlotSticker(rack.assignments[slotKey] || "Blank", cellWidth, cellHeight, "#ffffff");
           const outward = side === "front" ? 1 : -1;
           sticker.position.set(0, 0, outward * (cellDepth / 2 + 0.006));
           if (side === "back") sticker.rotation.y = Math.PI;
           location.add(sticker);
           if (!shelfConfig.depthSplit) {
-            const rearSticker = createSlotSticker(rack.assignments[slotKey] || "Blank", cellWidth, cellHeight);
+            const rearSticker = createSlotSticker(rack.assignments[slotKey] || "Blank", cellWidth, cellHeight, "#ffffff");
             rearSticker.position.set(0, 0, -cellDepth / 2 - 0.006);
             rearSticker.rotation.y = Math.PI;
             location.add(rearSticker);

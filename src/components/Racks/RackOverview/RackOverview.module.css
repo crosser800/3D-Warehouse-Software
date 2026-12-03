@@ -650,6 +650,36 @@
 .preview3d canvas:active {
   cursor: grabbing;
 }
+.previewViews { position: absolute; z-index: 3; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 7px; background: #202322ed; }
+.previewViews button, .selectionActions button, .editStatus button, .quickSlotEditor button, .shelfQuickControls button { min-height: 30px; padding: 4px 9px; border: 1px solid #5a605d; border-radius: 5px; background: #303432; color: #f0f2ef; font: inherit; cursor: pointer; }
+.previewViews button:hover, .previewViews button[aria-pressed="true"], .selectionActions button:hover, .shelfQuickControls button:hover, .shelfQuickControls button[aria-pressed="true"] { border-color: #d7ad35; color: #f2c744; }
+.previewViews button:focus-visible, .selectionActions button:focus-visible, .editStatus button:focus-visible, .quickSlotEditor button:focus-visible, .shelfQuickControls button:focus-visible { outline: 2px solid #f2c744; outline-offset: 2px; }
+.previewViews button:disabled, .selectionActions button:disabled, .editStatus button:disabled, .quickSlotEditor button:disabled, .shelfQuickControls button:disabled { opacity: .45; cursor: not-allowed; }
+.editStatus { position: absolute; z-index: var(--z-canvas-ui); right: 16px; top: 112px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 7px; border-radius: 7px; background: #202322f2; color: #f0f2ef; font-size: 12px; }
+.editStatus strong { color: #f2c744; }
+.editStatus span { color: #c5cbc7; }
+.editStatus button:nth-last-child(2) { background: #d7ad35; border-color: #d7ad35; color: #202322; font-weight: 700; }
+.selectionActions { position: absolute; z-index: var(--z-floater); display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 330px; padding: 6px; border: 1px solid #5a605d; border-radius: 8px; background: #202322f2; color: #f0f2ef; box-shadow: 0 6px 18px #0005; font-size: 11px; }
+.selectionActions strong { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selectionActions button:last-child { color: #ffaaa6; }
+.quickSlotEditor { position: absolute; z-index: var(--z-floater); right: 16px; top: 170px; width: min(300px, calc(100% - 32px)); max-height: min(440px, 65vh); padding: 12px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
+.quickSlotHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.quickSlotEditor p { margin: 8px 0; }
+.quickSlotEditor label { display: grid; gap: 5px; }
+.quickSlotEditor input { width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid #5a605d; border-radius: 5px; background: #343836; color: #f0f2ef; }
+.quickSlotResults { display: grid; gap: 4px; max-height: 180px; overflow: auto; margin: 8px 0; }
+.quickSlotResults button { display: flex; justify-content: space-between; gap: 8px; text-align: left; }
+.quickSlotResults span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quickSlotChooser { position: absolute; z-index: var(--z-floater); right: 16px; top: 170px; width: min(300px, calc(100% - 32px)); max-height: min(360px, 55vh); padding: 10px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
+.quickSlotChooser > button { float: right; border: 0; background: none; color: inherit; font-size: 18px; }
+.quickSlotChooser > div { display: grid; gap: 4px; margin-top: 8px; }
+.quickSlotChooser > div button { display: flex; justify-content: space-between; gap: 6px; min-height: 30px; padding: 5px; border: 1px solid #5a605d; border-radius: 5px; background: #303432; color: inherit; text-align: left; }
+.quickSlotChooser > div button:hover { border-color: #d7ad35; }
+.quickSlotChooser > div span { color: #f2c744; }
+.shelfQuickControls { grid-area: actions; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
+.shelfQuickControls span { flex-basis: 100%; color: #d7dcd9; font-size: 11px; }
+.shelfQuickControls button { font-size: 11px; white-space: normal; }
+@media (max-width: 640px) { .editStatus { top: 112px; left: 12px; right: 12px; } .selectionActions { left: 12px !important; top: 192px !important; max-width: calc(100% - 24px); } .quickSlotEditor, .quickSlotChooser { top: 280px; } .previewViews { width: max-content; max-width: calc(100% - 12px); } }
 .previewTransparency {
   position: absolute;
   top: 10px;
@@ -998,6 +1028,9 @@
   text-align: center;
 }
 .shelfList {
+  flex: 1 1 0;
+  min-width: 0;
+  container: shelf-list / inline-size;
   max-height: 260px;
   overflow-x: hidden;
   overflow-y: auto;
@@ -1009,15 +1042,17 @@
 }
 .shelfRow {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1.35fr) minmax(0, 0.95fr) 30px;
-  gap: 6px 8px;
-  align-items: end;
+  grid-template-columns: 24px minmax(0, 1fr) minmax(96px, .65fr) 30px;
+  grid-template-areas: "number name height remove" ". actions actions actions" ". depth depth depth";
+  gap: 8px;
+  align-items: center;
   padding: 8px 9px;
   border: 1px solid #444947;
   border-radius: 6px;
   background: var(--ro-surface-elevated);
 }
 .shelfRow > b {
+  grid-area: number;
   align-self: center;
   width: 24px;
   height: 24px;
@@ -1031,9 +1066,12 @@
 }
 .shelfRow input {
   height: 30px;
+  width: 100%;
 }
+.shelfRow > label:first-of-type { grid-area: name; }
+.shelfRow > label:nth-of-type(2) { grid-area: height; }
 .shelfDepthControl {
-  grid-column: 2 / -1;
+  grid-area: depth;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1075,6 +1113,7 @@
   min-width: 0;
 }
 .removeShelf {
+  grid-area: remove;
   align-self: end;
   width: 30px;
   height: 30px;
@@ -1362,9 +1401,13 @@
   .editorGrid {
     grid-template-columns: 1fr 1fr;
   }
+}
+@container shelf-list (max-width: 390px) {
   .shelfRow {
-    grid-template-columns: 26px 1fr 1fr;
+    grid-template-columns: 24px minmax(0, 1fr) 30px;
+    grid-template-areas: "number name remove" ". height ." ". actions actions" ". depth depth";
   }
+  .shelfQuickControls button { flex: 1 1 auto; }
 }
 .editorActions {
   display: flex;
@@ -2081,4 +2124,70 @@
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.58);
   line-height: 1.35;
+}
+/* Compact workspace: tools flow above the scene instead of covering it. */
+@media (max-width: 1000px) {
+  .roHeaderMain { padding: 16px; gap: 16px; }
+  .roActions { width: 100%; gap: 12px; }
+  .roFilters, .roActionButtons { flex-wrap: wrap; justify-content: flex-start; }
+  .overviewToolbar { position: relative; inset: auto; margin: 12px; flex-wrap: wrap; gap: 8px; }
+  .overviewToolbar button { width: 48px; height: 48px; flex-shrink: 0; }
+  .toolbarTransform { flex-wrap: wrap; gap: 8px; }
+  .toolbarTransform input { height: 48px; width: 60px; font-size: 16px; }
+  .canvas { min-height: 55dvh; }
+  .controls { display: block; font-size: 12px; line-height: 1.5; }
+}
+@media (max-width: 650px) {
+  .roTitle h2 { font-size: 22px; }
+  .roFilters { width: 100%; }
+  .headerView { flex: 1 1 140px; letter-spacing: normal; }
+  .headerView .viewSelect, .headerView:first-of-type .viewSelect { width: 100%; min-height: 48px; }
+  .roActionButtons { width: 100%; }
+  .viewCube { top: auto; bottom: 16px; left: 12px; }
+  .opacityControl { flex-wrap: wrap; }
+}
+@media (pointer: coarse) {
+  .racksPage button, .racksPage select { min-height: 48px; }
+  .previewResetView, .previewTransparency { min-width: 48px; }
+  .racksPage input, .racksPage select { font-size: 16px; }
+}
+@media (max-width: 1000px) {
+  .roHeader { order: -2; }
+  .overviewToolbar { order: -1; }
+}
+
+/* Android-specific landscape Rack Overview & 3D preview layout */
+:global(:root[data-platform="android"]) canvas {
+  touch-action: none;
+}
+:global(:root[data-platform="android"]) .overviewToolbar {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 8px;
+  padding: 8px 10px;
+}
+:global(:root[data-platform="android"]) .overviewToolbar::-webkit-scrollbar {
+  display: none;
+}
+:global(:root[data-platform="android"]) .overviewToolbar button {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+:global(:root[data-platform="android"]) .overviewToolbar .toolbarTransform {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+:global(:root[data-platform="android"]) .overviewToolbar .toolbarTransform input {
+  min-height: 40px;
+  font-size: 13px;
+}
+:global(:root[data-platform="android"]) .overviewFloatingCard,
+:global(:root[data-platform="android"]) .overviewLocationFloater {
+  max-width: min(320px, 42vw);
+  max-height: 56dvh;
+  overflow-y: auto;
 }

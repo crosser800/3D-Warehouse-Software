@@ -1,3 +1,4 @@
+import { House, Package, Layers3, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import "./App.css";
 import warehouseLogo from "./assets/Logo-Yellow.png";
@@ -73,6 +74,14 @@ export default function App() {
           onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
           onClose={() => setMobileNavigationOpen(false)}
         />
+        <nav className="phone-navigation" aria-label="Main destinations">
+          {[{ name: "Home", icon: House }, { name: "Inventory", icon: Package }, { name: "Racks", icon: Layers3 }].map(({ name, icon: Icon }) => (
+            <button key={name} className={active === name ? "active" : ""} aria-current={active === name ? "page" : undefined} onClick={() => selectSection(name)}>
+              <Icon size={22} aria-hidden="true" /><span>{name}</span>
+            </button>
+          ))}
+          <button onClick={() => setMobileNavigationOpen(true)} aria-expanded={mobileNavigationOpen}><Menu size={22} aria-hidden="true" /><span>More</span></button>
+        </nav>
         <MainContent
           active={active}
           onSection={selectSection}

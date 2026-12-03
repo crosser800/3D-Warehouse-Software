@@ -1,13 +1,13 @@
 import * as THREE from "three";
 
-export const createSlotSticker = (text: string, slotWidth: number, slotHeight: number) => {
+export const createSlotSticker = (text: string, slotWidth: number, slotHeight: number, textColor = "#ffd43b") => {
   const canvas = document.createElement("canvas");
   canvas.width = 768;
   canvas.height = 220;
   const context = canvas.getContext("2d");
   if (!context) return new THREE.Mesh();
   context.clearRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = "#ffd43b";
+  context.fillStyle = textColor;
   context.textAlign = "center";
   context.textBaseline = "middle";
   const displayed = text.length > 32 ? `${text.slice(0, 30)}…` : text;
@@ -17,6 +17,11 @@ export const createSlotSticker = (text: string, slotWidth: number, slotHeight: n
   while (fontSize > 26 && context.measureText(displayed).width > maxTextWidth) {
     fontSize -= 2;
     context.font = `800 ${fontSize}px Arial, sans-serif`;
+  }
+  if (textColor === "#ffffff") {
+    context.strokeStyle = "#17232a";
+    context.lineWidth = 8;
+    context.strokeText(displayed, canvas.width / 2, canvas.height / 2);
   }
   context.fillText(displayed, canvas.width / 2, canvas.height / 2);
   const texture = new THREE.CanvasTexture(canvas);

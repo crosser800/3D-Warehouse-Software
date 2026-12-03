@@ -138,7 +138,7 @@ export default function RackConfiguration({
           ? styles.editorBackdrop
           : `${styles.inspectorBackdrop} ${collapsed ? styles.inspectorCollapsed : ""} ${resizing ? styles.inspectorResizing : ""}`
       }
-      style={mode === "inspector" ? { width: collapsed ? 42 : width } : undefined}
+      style={mode === "inspector" ? { width: collapsed ? 42 : `min(${width}px, calc(100% - 24px))` } : undefined}
     >
       {mode === "inspector" && collapsed ? (
         <button
@@ -408,6 +408,12 @@ export default function RackConfiguration({
                         onMouseLeave={() => setHoveredShelfId(null)}
                       >
                       <b>{shelfNumber}</b>
+                      <div className={styles.shelfQuickControls}>
+                        <span>Front {shelf.slots} · Back {shelf.depthSplit ? shelf.backSlots : "—"}</span>
+                        <button type="button" onClick={() => { setSelectedShelfForSlots(shelf.id); setSelectedSide("front"); }} aria-pressed={selectedShelfForSlots === shelf.id && selectedSide === "front"}>Front</button>
+                        <button type="button" onClick={() => { setSelectedShelfForSlots(shelf.id); setSelectedSide("back"); }} disabled={!shelf.depthSplit} aria-pressed={selectedShelfForSlots === shelf.id && selectedSide === "back"}>Back</button>
+                        <button type="button" onClick={() => setDraftRack((current) => ({ ...current, shelves: current.shelves.map((entry) => entry.id === shelf.id ? { ...entry, backSlots: entry.slots, backSlotSplits: { ...entry.slotSplits } } : entry) }))} disabled={!shelf.depthSplit}>Copy front to back</button>
+                      </div>
                       <label>
                         Shelf name
                         <input

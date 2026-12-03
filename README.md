@@ -33,5 +33,9 @@ Run `npm install --legacy-peer-deps`, then `npm run desktop:dev` to launch the d
 
 The shared interface includes a touch-friendly navigation drawer, responsive content, safe-area handling, and mobile 3D controls. Install Android Studio with its SDK, NDK, platform tools, and an emulator or connected device, then configure `ANDROID_HOME` and `NDK_HOME`.
 
-Run `npm run android:init` once to generate the Android project. Use `npm run android:dev` for device testing and `npm run android:build` to create a debug APK. The generated APK is placed under `src-tauri/gen/android/app/build/outputs/apk/`. A distributable release requires an Android signing key.
+Install Java 17 or later, Android SDK platform/build tools 36, NDK 27.2.12479018, and the `aarch64-linux-android` Rust target. Set `JAVA_HOME`, `ANDROID_HOME`, and `NDK_HOME` to those installations.
+
+Run `powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1` to initialize the Android project if needed and create an installable, debug-signed ARM64 APK in `release/android/`. The script can also find the temporary toolchain downloaded during this setup. Use `npm run android:dev` for device testing. `npm run android:build` creates release artifacts; production distribution requires your Android signing key. Debug and release keys must remain consistent to install updates without uninstalling.
+
+Phones use bottom navigation with all other sections available through More. Larger windows retain the sidebar/drawer. Rack controls use one finger to orbit, two fingers to pan, and pinch to zoom. Tap selects; dragging the camera does not select. The camera lock and edit tools continue to govern interaction. Phone and tablet hardware testing is still required before distribution.
 

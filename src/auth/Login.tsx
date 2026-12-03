@@ -3,6 +3,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { useAuth } from "./AuthContext";
 import styles from "./Login.module.css";
 import warehouseLogo from "../assets/Logo-Yellow.png";
+import LoginWallpaper from "./LoginWallpaper";
 
 export default function Login() {
   const { login, loading } = useAuth();
@@ -24,6 +25,7 @@ export default function Login() {
   };
   return (
     <main className={styles.screen}>
+      <LoginWallpaper />
       <form className={styles.card} onSubmit={submit}>
         <div className={styles.logo}><img src={warehouseLogo} alt="3D Warehouse" /></div>
         <p className={styles.eyebrow}>WMS ACCESS</p>

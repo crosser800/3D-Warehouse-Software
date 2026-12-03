@@ -12,7 +12,9 @@
     "android:init": "tauri android init",
     "android:dev": "tauri android dev",
     "android:build": "tauri android build --apk",
+    "android:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
     "lint": "eslint .",
+    "test:e2e": "playwright test --workers=1",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@rolldown/plugin-babel": "^0.2.4",
     "@tauri-apps/cli": "^2.12.4",
     "@types/babel__core": "^7.20.5",

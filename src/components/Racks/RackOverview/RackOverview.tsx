@@ -1,3 +1,4 @@
+import { trackCameraTap } from "./trackCameraTap";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -40,6 +41,18 @@ import {
 } from "../../../data/rackStorage";
 import { makeGridGeometry, type GridBounds } from "./gridGeometry";
 import { useShelfDraftActions } from "./useShelfDraftActions";
+import QuickSlotAssignment from "./QuickSlotAssignment";
+
+const highlightSelectedSlot = (slot: THREE.Mesh, color: string) => {
+  const material = slot.material as THREE.MeshStandardMaterial;
+  slot.userData.selected = true;
+  slot.renderOrder = 6;
+  material.color.set(color);
+  material.opacity = 0.95;
+  material.depthTest = false;
+  material.depthWrite = false;
+  material.emissive.set(color).multiplyScalar(0.2);
+};
 
 export default function Racks({ focusTarget, onClearFocus }: {
   focusTarget: RackLocationFocus | null;
@@ -64,6 +77,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
   const gizmoPositionRef = useRef<THREE.Vector3 | null>(null);
   const selectedRackNameRef = useRef<string | null>(null);
   const selectedRackNamesRef = useRef<Set<string>>(new Set());
+  const selectedSlotRef = useRef<{ rackName: string; slotKey: string } | null>(null);
   const editModeRef = useRef(false);
   const [view, setView] = useState<RackView>("Isometric");
   const [angleLocked, setAngleLocked] = useState(false);
@@ -73,6 +87,9 @@ export default function Racks({ focusTarget, onClearFocus }: {
   const [rackHoverStyle, setRackHoverStyle] = useState(() => ({ enabled: localStorage.getItem("wms-rack-hover-highlight") !== "false", color: localStorage.getItem("wms-rack-hover-color") || "#f28c28" }));
   const [selectedLocation, setSelectedLocation] = useState("");
   const [selectedItemCode, setSelectedItemCode] = useState<string | null>(null);
+  const [sceneSlotKey, setSceneSlotKey] = useState<string | null>(null);
+  const [showSlotChooser, setShowSlotChooser] = useState(false);
+  const [selectionPoint, setSelectionPoint] = useState<{ x: number; y: number } | null>(null);
   const [itemSearch, setItemSearch] = useState("");
   const [overviewFocus, setOverviewFocus] = useState<ItemCodeMatch | null>(null);
   const [editMode, setEditMode] = useState(false);
@@ -383,6 +400,9 @@ export default function Racks({ focusTarget, onClearFocus }: {
     setOverviewFocus(null);
     setSelectedLocation("");
     setSelectedItemCode(null);
+    setSceneSlotKey(null);
+    selectedSlotRef.current = null;
+    setShowSlotChooser(false);
     selectedRackNamesRef.current.clear();
     selectedRackNameRef.current = null;
     movedRackPositionsRef.current = {};
@@ -497,6 +517,49 @@ export default function Racks({ focusTarget, onClearFocus }: {
       setSavingLayout(false);
     }
   };
+  const discardLayout = async () => {
+    if (!session?.access_token || !selectedWarehouseId || savingLayout) return;
+    try {
+      const [racks, objects] = await Promise.all([
+        loadRacks(session.access_token, selectedWarehouseId),
+        loadWarehouseSceneObjects(session.access_token, selectedWarehouseId),
+      ]);
+      movedRackPositionsRef.current = {};
+      rackInspectorLiveConfigsRef.current.clear();
+      rackInspectorBaseConfigsRef.current.clear();
+      rackInspectorTouchedFieldsRef.current.clear();
+      selectedRackNamesRef.current.clear();
+      selectedRackNameRef.current = null;
+      transformRef.current?.detach();
+      undoStackRef.current = [];
+      redoStackRef.current = [];
+      setUndoCount(0);
+      setRedoCount(0);
+      setCustomRacks(racks);
+      setRackOverrides({});
+      setSceneObjects(objects);
+      const scene = sceneRef.current;
+      if (scene) {
+        scene.children.filter((object) => object.userData.sceneObject).forEach((object) => { scene.remove(object); disposeWarehouseSceneObject(object); });
+        objects.forEach((object) => scene.add(createWarehouseSceneObject(object, selectionOpacity)));
+        updateGridBoundsRef.current?.();
+      }
+      setSelectedRack(null);
+      setSelectedRackConfig(null);
+      setSelectedRackCount(0);
+      setActiveSceneObjectId(null);
+      setSceneSlotKey(null);
+      selectedSlotRef.current = null;
+      setShowSlotChooser(false);
+      setShowRackEditor(false);
+      setEditingRackName(null);
+      setLayoutDirty(false);
+      setLayoutSaved(false);
+      setRackStorageError(null);
+    } catch (error) {
+      setRackStorageError(error instanceof Error ? error.message : "Could not discard changes.");
+    }
+  };
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -563,7 +626,8 @@ export default function Racks({ focusTarget, onClearFocus }: {
           });
           const copy = structuredClone(source);
           delete copy.databaseId;
-          return { ...copy, name, shelves, assignments };
+          const angle = source.rotationY * Math.PI / 180;
+          return { ...copy, name, shelves, assignments, x: source.x + Math.cos(angle) * (source.length + 0.5), z: source.z - Math.sin(angle) * (source.length + 0.5) };
         });
         selectedRackNamesRef.current = new Set(copies.map((rack) => rack.name));
         setSelectedRackCount(copies.length);
@@ -816,6 +880,9 @@ export default function Racks({ focusTarget, onClearFocus }: {
       liveConfig.rotationY = (nextModel.rotation.y * 180) / Math.PI;
       nextModel.userData.rackConfig = liveConfig;
       nextModel.getObjectByName("selectionOutline")!.visible = selectedRackNamesRef.current.has(name);
+      if (selectedSlotRef.current?.rackName === name) nextModel.traverse((object) => {
+        if (object instanceof THREE.Mesh && object.userData.slotKey === selectedSlotRef.current?.slotKey) highlightSelectedSlot(object, slotColors.selected);
+      });
       scene.remove(model);
       scene.add(nextModel);
       if (transformRef.current?.object === model) transformRef.current.attach(nextModel);
@@ -918,6 +985,10 @@ export default function Racks({ focusTarget, onClearFocus }: {
     const controls = new OrbitControls(camera, renderer.domElement);
     controlsRef.current = controls;
     controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.screenSpacePanning = true;
+    controls.touches.ONE = THREE.TOUCH.ROTATE;
+    controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
     controls.enabled = !angleLocked;
     controls.mouseButtons.LEFT = THREE.MOUSE.ROTATE;
     controls.mouseButtons.RIGHT = THREE.MOUSE.PAN;
@@ -978,6 +1049,13 @@ export default function Racks({ focusTarget, onClearFocus }: {
       model.getObjectByName("selectionOutline")!.visible = selectedRackNamesRef.current.has(object.name);
       scene.add(model);
     });
+    if (selectedSlotRef.current) {
+      const { rackName, slotKey } = selectedSlotRef.current;
+      scene.children.find((object) => object.userData.isRack && object.userData.zone === rackName)
+        ?.traverse((object) => {
+          if (object instanceof THREE.Mesh && object.userData.slotKey === slotKey) highlightSelectedSlot(object, slotColors.selected);
+        });
+    }
     let focusedSlot: THREE.Mesh | null = null;
     const activeFocus = overviewFocus ??
       (focusTarget?.warehouseId === selectedWarehouseId ? focusTarget : null);
@@ -1151,19 +1229,22 @@ export default function Racks({ focusTarget, onClearFocus }: {
     });
     const restoreMesh = (mesh: THREE.Mesh) => {
       const material = mesh.material as THREE.MeshStandardMaterial;
-      const highlighted = mesh === selectedMesh || Boolean(mesh.userData.assignedCode);
+      const selected = Boolean(mesh.userData.selected);
+      const highlighted = selected || Boolean(mesh.userData.assignedCode);
       material.color.set(
         mesh.userData.searchFocused
           ? slotColors.search
-          : mesh === selectedMesh
+          : selected
           ? slotColors.selected
           : mesh.userData.assignedCode
             ? slotColors.occupied
             : slotColors.empty,
       );
-      material.opacity = highlighted ? 0.88 : 0.28;
-      material.depthWrite = highlighted;
-      material.emissive.set(0x000000);
+      material.opacity = selected ? 0.95 : highlighted ? 0.88 : 0.28;
+      material.depthTest = !selected;
+      material.depthWrite = highlighted && !selected;
+      material.emissive.set(selected ? slotColors.selected : 0x000000).multiplyScalar(selected ? 0.2 : 1);
+      mesh.renderOrder = selected ? 6 : 0;
     };
     const findSlot = (event: PointerEvent) => {
       const bounds = renderer.domElement.getBoundingClientRect();
@@ -1290,6 +1371,8 @@ export default function Racks({ focusTarget, onClearFocus }: {
         return;
       }
       updateRackSelection(rack, toggle);
+      const bounds = host.parentElement!.getBoundingClientRect();
+      setSelectionPoint({ x: Math.max(12, Math.min(event.clientX - bounds.left, bounds.width - 330)), y: Math.max(112, Math.min(event.clientY - bounds.top + 16, bounds.height - 220)) });
     };
     const selectionBox = document.createElement("div");
     selectionBox.className = styles.selectionBox;
@@ -1349,7 +1432,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       suppressClickAfterArea = areaDrag.moved;
       areaDrag = null;
       selectionBox.style.display = "none";
-      controls.enabled = !angleLockedRef.current && editModeRef.current && !transform.dragging;
+      controls.enabled = !angleLockedRef.current && !transform.dragging;
       renderer.domElement.style.cursor = "grab";
     };
     const onAreaPointerMove = (event: PointerEvent) => {
@@ -1387,17 +1470,18 @@ export default function Racks({ focusTarget, onClearFocus }: {
         return;
       }
       const material = slot.material as THREE.MeshStandardMaterial;
-      const highlighted = slot === selectedMesh || Boolean(slot.userData.assignedCode) || Boolean(slot.userData.searchFocused);
+      const selected = Boolean(slot.userData.selected);
+      const highlighted = selected || Boolean(slot.userData.assignedCode) || Boolean(slot.userData.searchFocused);
       material.color.set(
         slot.userData.searchFocused
           ? slotColors.search
           : highlighted
-            ? (slot === selectedMesh ? slotColors.selected : slotColors.occupied)
+            ? (selected ? slotColors.selected : slotColors.occupied)
             : slotColors.selected,
       );
-      material.opacity = highlighted ? 0.88 : 0.28;
-      material.depthWrite = highlighted;
-      material.emissive.set(highlighted ? 0x5a4300 : 0x102f40);
+      material.opacity = selected ? 0.95 : highlighted ? 0.88 : 0.28;
+      material.depthWrite = highlighted && !selected;
+      material.emissive.set(selected ? slotColors.selected : highlighted ? 0x5a4300 : 0x102f40).multiplyScalar(selected ? 0.2 : 1);
       renderer.domElement.style.cursor = "pointer";
       setHoveredLocation(slot.userData.locationCode);
     };
@@ -1412,8 +1496,10 @@ export default function Racks({ focusTarget, onClearFocus }: {
       hoveredMesh = null;
       setHoveredLocation(null);
     };
+    const tap = trackCameraTap(renderer.domElement);
     const onClick = (event: PointerEvent) => {
       if (suppressClickAfterArea) { suppressClickAfterArea = false; return; }
+      if (!tap.isTap()) return;
       if (event.button !== 0) return;
       if (editModeRef.current) {
         const toggleSelection = event.shiftKey || multiSelectModeRef.current;
@@ -1429,16 +1515,14 @@ export default function Racks({ focusTarget, onClearFocus }: {
             restoreMesh(selectedMesh);
           }
           selectedMesh = slot;
-          slot.userData.selected = true;
-          const material = slot.material as THREE.MeshStandardMaterial;
-          material.color.set(slotColors.selected);
-          material.opacity = 0.92;
-          material.depthWrite = true;
-          material.emissive.set(0x5a4300);
+          selectedSlotRef.current = { rackName: slot.parent!.userData.zone, slotKey: slot.userData.slotKey };
+          highlightSelectedSlot(slot, slotColors.selected);
           const slotKey = slot.userData.slotKey as string;
+          setShowSlotChooser(false);
           setSelectedEditorSlot(slotKey);
           setActiveSceneObjectId(slot.parent?.userData.sceneObjectConfig?.id ?? null);
           const config = slot.parent?.userData.rackConfig as RackConfig | undefined;
+          setSceneSlotKey(config ? slotKey : null);
           const shelf = config?.shelves.find((entry) => slotKey.startsWith(`${entry.id}:`));
           if (shelf) {
             setSelectedShelfForSlots(shelf.id);
@@ -1449,6 +1533,10 @@ export default function Racks({ focusTarget, onClearFocus }: {
           return;
         }
         if (!transform.dragging) selectRack(event, false);
+        if (selectedMesh) { selectedMesh.userData.selected = false; restoreMesh(selectedMesh); selectedMesh = null; }
+        selectedSlotRef.current = null;
+        setSceneSlotKey(null);
+        setShowSlotChooser(false);
         return;
       }
       const slot = findSlot(event);
@@ -1459,13 +1547,16 @@ export default function Racks({ focusTarget, onClearFocus }: {
           restoreMesh(selectedMesh);
         }
         selectedMesh = slot;
-        slot.userData.selected = true;
-        (slot.material as THREE.MeshStandardMaterial).color.set(slotColors.selected);
+        selectedSlotRef.current = { rackName: slot.parent!.userData.zone, slotKey: slot.userData.slotKey };
+        highlightSelectedSlot(slot, slotColors.selected);
         setSelectedLocation(slot.userData.locationCode);
+        setSceneSlotKey(null);
         setSelectedItemCode(slot.userData.assignedCode ?? null);
         return;
       }
       const rack = findRack(event);
+      if (selectedMesh) { selectedMesh.userData.selected = false; restoreMesh(selectedMesh); selectedMesh = null; }
+      selectedSlotRef.current = null;
       if (!rack) {
         selectedRackNamesRef.current.clear();
         selectedRackNameRef.current = null;
@@ -1473,6 +1564,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
         setSelectedRack(null);
         setSelectedRackConfig(null);
         setSelectedLocation("");
+        setSceneSlotKey(null);
         setSelectedItemCode(null);
         scene.children.filter((object) => object.userData.isRack || object.userData.sceneObject).forEach((object) => {
           object.getObjectByName("selectionOutline")!.visible = false;
@@ -1481,6 +1573,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       }
       selectRack(event, false, rack);
       setSelectedLocation("");
+      setSceneSlotKey(null);
       setSelectedItemCode(null);
       return;
     };
@@ -1524,6 +1617,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       };
       cancelAnimationFrame(animation);
       observer.disconnect();
+      tap.dispose();
       controls.dispose();
       transform.detach();
       transform.removeEventListener("objectChange", onRackMove);
@@ -1664,8 +1758,25 @@ export default function Racks({ focusTarget, onClearFocus }: {
     }
   };
   const toggleEditMode = () => {
-    if (editMode && showRackEditor && rackEditorMode === "inspector" && editingRackName) saveRack();
     setEditMode((current) => !current);
+  };
+  const assignSceneSlot = (sku: string | null) => {
+    if (!sceneSlotKey || !selectedRackConfig) return;
+    recordUndo();
+    const update = (rack: RackConfig) => {
+      if (rack.name !== selectedRackConfig.name) return rack;
+      const assignments = { ...rack.assignments };
+      if (sku) assignments[sceneSlotKey] = sku;
+      else delete assignments[sceneSlotKey];
+      return { ...rack, assignments };
+    };
+    setCustomRacks((current) => current.map(update));
+    setRackOverrides((current) => Object.fromEntries(Object.entries(current).map(([key, rack]) => [key, update(rack)])));
+    setSelectedRackConfig((current) => current ? update(current) : current);
+    if (showRackEditor && rackEditorMode === "inspector" && editingRackName === selectedRackConfig.name) setDraftRack(update);
+    setSelectedItemCode(sku);
+    setLayoutDirty(true);
+    setLayoutSaved(false);
   };
   return (
     <div className={styles.racksPage}>
@@ -1691,6 +1802,10 @@ export default function Racks({ focusTarget, onClearFocus }: {
         </div>
         <RackOverviewToolbar fpsRef={fpsRef} editMode={editMode} selectedRack={Boolean(selectedRack)} undoCount={undoCount} redoCount={redoCount} onUndo={undo} onRedo={redo} transformMode={transformMode} onTransformMode={setTransformMode} onEditRack={openSelectedRackEditor} multiSelectMode={multiSelectMode || (editMode && shiftMultiSelectHeld)} onToggleMultiSelect={() => setMultiSelectMode((active) => !active)} angleLocked={angleLocked} onToggleAngle={() => setAngleLocked((locked) => !locked)} onCopy={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true }))} onPaste={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true }))} copiedRackCount={copiedRackCount} onDelete={deleteSelectedRacks} opacity={selectionOpacity} onOpacityChange={setSelectionOpacity} rackConfig={selectedRackConfig} onRecordUndo={recordUndo} onTransformChange={updateSelectedTransform} />
         <RackViewCube view={view} onChange={setView} />
+        {(editMode || layoutDirty) && <div className={styles.editStatus} role="status"><strong>{editMode ? "Editing" : "Draft layout"}</strong><span>{savingLayout ? "Saving…" : layoutDirty ? "Unsaved changes" : layoutSaved ? "Changes saved" : "All changes saved"}</span><button type="button" onClick={() => void saveLayout()} disabled={savingLayout || (!layoutDirty && !(showRackEditor && rackEditorMode === "inspector"))}>Save changes</button><button type="button" onClick={() => void discardLayout()} disabled={savingLayout || !layoutDirty}>Discard</button></div>}
+        {editMode && selectedRack && !activeSceneObjectId && selectionPoint && <div className={styles.selectionActions} style={{ left: selectionPoint.x, top: selectionPoint.y }} aria-label="Selected rack actions"><strong>{selectedRackCount > 1 ? `${selectedRackCount} selected` : selectedRack}</strong><button type="button" onClick={openSelectedRackEditor} disabled={selectedRackCount !== 1}>Edit</button><button type="button" onClick={() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true })); window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true })); }}>Duplicate beside</button><button type="button" onClick={() => setTransformMode("translate")}>Move</button><button type="button" onClick={() => setShowSlotChooser((open) => !open)} disabled={selectedRackCount !== 1}>Assign item</button><button type="button" onClick={() => void deleteSelectedRacks()} disabled={deletingRacks}>Delete</button></div>}
+        {editMode && showSlotChooser && selectedRackConfig && <div className={styles.quickSlotChooser} aria-label="Choose a slot"><strong>Choose a slot</strong><button type="button" onClick={() => setShowSlotChooser(false)} aria-label="Close slot list">×</button><div>{selectedRackConfig.shelves.flatMap((shelf) => getShelfLocations(shelf).map(({ side, baseSlot, division }) => { const key = getSlotKey(shelf.id, baseSlot, division, side); return <button type="button" key={key} onClick={() => { setSceneSlotKey(key); setSelectedLocation(getSlotLabel(selectedRackConfig.name, shelf, baseSlot, division, side)); setShowSlotChooser(false); }}>{getSlotLabel(selectedRackConfig.name, shelf, baseSlot, division, side)} <span>{selectedRackConfig.assignments[key] ?? "Empty"}</span></button>; }))}</div></div>}
+        {editMode && sceneSlotKey && selectedRackConfig?.assignments && !activeSceneObjectId && <QuickSlotAssignment key={`${selectedRackConfig.name}:${sceneSlotKey}`} slotLabel={selectedLocation} assignedSku={selectedRackConfig.assignments[sceneSlotKey] ?? null} onAssign={assignSceneSlot} onClose={() => setSceneSlotKey(null)} />}
         {overviewFocus && (
           <OverviewLocationFloater
             ref={focusCardRef}
@@ -1798,7 +1913,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
         )}
         <div className={styles.viewDescription}>{viewDescriptions[view]}</div>
         <div className={styles.controls}>
-          Left-drag to orbit / Scroll to zoom / Right-drag to pan
+          Drag to orbit / Pinch to zoom / Two-finger drag to pan (mouse: scroll / right-drag)
         </div>
       </section>
     </div>

@@ -1,0 +1,7 @@
+.wallpaper { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 18% 80%, #394d47 0, transparent 46%), radial-gradient(ellipse at 82% 12%, #4d452a 0, transparent 42%), linear-gradient(135deg, #192725, #1b1f20 55%, #292a24); }
+.wallpaper svg { width: 100%; height: 100%; fill: #e4bb42; opacity: .75; }
+.route { fill: none; stroke: #d7ad35; stroke-width: 2; stroke-dasharray: 18 28; opacity: .72; animation: travel 12s linear infinite; }
+.routeTwo { stroke: #73b9ad; opacity: .5; animation-duration: 16s; animation-direction: reverse; }
+.routeThree { stroke: #e4bb42; opacity: .42; animation-duration: 20s; }
+@keyframes travel { to { stroke-dashoffset: -184; } }
+@media (prefers-reduced-motion: reduce) { .route { animation: none; } }

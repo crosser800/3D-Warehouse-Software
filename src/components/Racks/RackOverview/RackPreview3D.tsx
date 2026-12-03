@@ -1,8 +1,9 @@
+import { trackCameraTap } from "./trackCameraTap";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { Eye, EyeOff, RotateCcw } from "lucide-react";
-import type { RackConfig } from "./constants";
+import type { RackConfig, RackView } from "./constants";
 import styles from "./RackOverview.module.css";
 import { useSlotColors } from "../../../data/SlotColorContext";
 import { createRackModel } from "./createRackModel";
@@ -27,6 +28,7 @@ export default function RackPreview3D({
   const resetRequestedRef = useRef(false);
   const [transparentRack, setTransparentRack] = useState(false);
   const [resetView, setResetView] = useState(0);
+  const [namedView, setNamedView] = useState<RackView>("Isometric");
 
   useEffect(() => {
     const host = hostRef.current;
@@ -36,12 +38,24 @@ export default function RackPreview3D({
     scene.background = new THREE.Color(0x181b1a);
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
     const largest = Math.max(rack.length, rack.width, rack.height);
-    camera.position.set(largest * 1.35, largest * 1.05, largest * 1.5);
+    const distance = Math.max(largest * 1.8, rack.height * 1.8);
+    camera.position.set(distance, rack.height / 2 + distance * 0.65, distance);
+    camera.up.set(0, 1, 0);
+    if (namedView === "Front") camera.position.set(0, rack.height / 2, distance);
+    if (namedView === "Side") camera.position.set(distance, rack.height / 2, 0);
+    if (namedView === "Top") {
+      camera.position.set(0, rack.height / 2 + distance, 0);
+      camera.up.set(0, 0, -1);
+    }
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     host.appendChild(renderer.domElement);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.screenSpacePanning = true;
+    controls.touches.ONE = THREE.TOUCH.ROTATE;
+    controls.touches.TWO = THREE.TOUCH.DOLLY_PAN;
     controls.enablePan = true;
     controls.minDistance = Math.max(2.5, largest * 0.9);
     controls.maxDistance = largest * 4;
@@ -101,7 +115,9 @@ export default function RackPreview3D({
     scene.add(model);
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
+    const tap = trackCameraTap(renderer.domElement);
     const onClick = (event: PointerEvent) => {
+      if (!tap.isTap()) return;
       const bounds = renderer.domElement.getBoundingClientRect();
       pointer.set(
         ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
@@ -140,6 +156,7 @@ export default function RackPreview3D({
           target: controls.target.clone(),
         };
       }
+      tap.dispose();
       controls.dispose();
       renderer.domElement.removeEventListener("click", onClick);
       scene.traverse((object) => {
@@ -157,10 +174,13 @@ export default function RackPreview3D({
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [rack, selectedSlot, selectedShelfId, onSelectSlot, transparentRack, resetView, slotColors]);
+  }, [rack, selectedSlot, selectedShelfId, onSelectSlot, transparentRack, resetView, namedView, slotColors]);
 
   return (
     <div className={styles.preview3d} ref={hostRef}>
+      <div className={styles.previewViews} aria-label="Preview camera views">
+        {(["Front", "Side", "Top", "Isometric"] as const).map((next) => <button type="button" key={next} aria-pressed={namedView === next} onClick={() => { resetRequestedRef.current = true; cameraStateRef.current = null; setNamedView(next); setResetView((current) => current + 1); }}>{next === "Isometric" ? "Fit rack" : next}</button>)}
+      </div>
       <button
         type="button"
         className={`${styles.previewTransparency} ${transparentRack ? styles.previewTransparencyActive : ""}`}

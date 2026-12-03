@@ -4,6 +4,10 @@ import "./index.css";
 import App from "./App.tsx";
 import { AuthProvider } from "./auth/AuthContext";
 
+if (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent)) {
+  document.documentElement.dataset.platform = "android";
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AuthProvider>

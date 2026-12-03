@@ -329,3 +329,62 @@
 :global(:root[data-theme="dark"]) .bar {
   background: #45443c;
 }
+
+/* Android-specific Settings layout & touch-friendly controls */
+:global(:root[data-platform="android"]) .settings {
+  padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+}
+:global(:root[data-platform="android"]) .header {
+  margin-bottom: 16px;
+}
+:global(:root[data-platform="android"]) .header h1 {
+  font-size: 24px;
+}
+:global(:root[data-platform="android"]) .layout {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 980px) and (min-height: 580px) {
+  :global(:root[data-platform="android"]) .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+:global(:root[data-platform="android"]) .card {
+  padding: 18px;
+}
+:global(:root[data-platform="android"]) .cardTitle {
+  margin-bottom: 16px;
+}
+:global(:root[data-platform="android"]) .settingsSelect,
+:global(:root[data-platform="android"]) .addRow input {
+  min-height: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+:global(:root[data-platform="android"]) .addRow {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:global(:root[data-platform="android"]) .addRow button,
+:global(:root[data-platform="android"]) .danger {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+:global(:root[data-platform="android"]) .colorActions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+:global(:root[data-platform="android"]) .rackHoverSetting {
+  min-height: 52px;
+  gap: 12px;
+}
+:global(:root[data-platform="android"]) .rackHoverSetting > input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+}
+:global(:root[data-platform="android"]) .rackHoverColor {
+  width: 52px;
+  height: 44px;
+}
