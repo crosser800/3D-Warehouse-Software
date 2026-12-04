@@ -18,7 +18,7 @@ export default function QuickSlotAssignment({ slotLabel, assignedSku, onAssign, 
     <p>Assigned item: <strong>{assignedSku ?? "None"}</strong></p>
     <label>Replace item<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search SKU or item name" /></label>
     <div className={styles.quickSlotResults}>
-      {matches.map(([sku, name]) => <button type="button" key={sku} onClick={() => onAssign(sku)} aria-pressed={assignedSku === sku}><strong>{sku}</strong><span>{name}</span></button>)}
+      {matches.map(([sku]) => <button type="button" key={sku} onClick={() => onAssign(sku)} aria-pressed={assignedSku === sku}><strong>{sku}</strong></button>)}
       {loading && <span>Loading items…</span>}
       {error && <span>{error}</span>}
       {!loading && !error && matches.length === 0 && <span>No matching items</span>}

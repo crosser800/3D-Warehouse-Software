@@ -70,11 +70,22 @@
 .viewCube svg { position: absolute; inset: 2px 0 auto; width: 92px; height: 88px; overflow: visible; }
 .viewCube line { stroke-width: 7; stroke-linecap: round; }
 .axisX { stroke: #e14e42; }.axisY { stroke: #5fc85a; }.axisZ { stroke: #488de8; }
-.axisCenter { fill: #aeb5b1; stroke: #e6e9e5; stroke-width: 1; }
 .axisButton { position: absolute; z-index: 1; min-width: 19px; height: 19px; padding: 0 3px; border: 0; border-radius: 4px; background: #292d2b; color: #f2f4f1; font-size: 9px; font-weight: 800; cursor: pointer; }
 .axisButton:hover,.axisButton.axisActive { outline: 1px solid #e6e9e5; filter: brightness(1.2); }
 .axisXButton { left: 7px; top: 45px; color: #ff8279; }.axisYButton { left: 38px; top: 5px; color: #8ae582; }.axisZButton { right: 7px; top: 45px; color: #82b5ff; }
-.axisCenterButton { left: 34px; top: 39px; width: 26px; height: 24px; background: #777e79; color: #fff; font-size: 7px; }
+.axisCenterButton { left: 25px; top: 31px; width: 44px; height: 44px; padding: 0; background: transparent; perspective: 180px; }
+.axisCenterButton:hover, .axisCenterButton.axisActive { outline: none; filter: none; }
+.axisCenterButton:focus-visible { outline: 2px solid #e6e9e5; outline-offset: 3px; }
+.orientationCube { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; transform-style: preserve-3d; transform: rotateX(-28deg) rotateY(38deg); }
+.orientationCube > span { position: absolute; inset: 0; display: grid; place-items: center; box-sizing: border-box; border: 1px solid #c4ccc6; backface-visibility: hidden; color: #fff; font-size: 8px; }
+.cubeFront { transform: translateZ(14px); background: #68766c; }
+.cubeBack { transform: rotateY(180deg) translateZ(14px); background: #58635b; }
+.cubeRight { transform: rotateY(90deg) translateZ(14px); background: #455149; }
+.cubeLeft { transform: rotateY(-90deg) translateZ(14px); background: #455149; }
+.cubeTop { transform: rotateX(90deg) translateZ(14px); background: #a8b5ab; }
+.cubeBottom { transform: rotateX(-90deg) translateZ(14px); background: #39433c; }
+.axisCenterButton:hover .orientationCube > span, .axisCenterButton.axisActive .orientationCube > span { border-color: #f0f5ef; }
+.axisCenterButton:hover .cubeFront { background: #7b8b7f; }
 .viewCubePerspective { position: absolute; bottom: 4px; width: 100%; color: #aeb5b1; text-align: center; font-size: 9px; }
 .opacityControl { display: flex; align-items: center; gap: 7px; padding: 0 6px; color: #d7dcd9; font-size: 11px; }
 .opacityControl input { width: 90px; accent-color: #f28c28; }
@@ -668,8 +679,8 @@
 .quickSlotEditor label { display: grid; gap: 5px; }
 .quickSlotEditor input { width: 100%; min-height: 34px; padding: 5px 8px; border: 1px solid #5a605d; border-radius: 5px; background: #343836; color: #f0f2ef; }
 .quickSlotResults { display: grid; gap: 4px; max-height: 180px; overflow: auto; margin: 8px 0; }
-.quickSlotResults button { display: flex; justify-content: space-between; gap: 8px; text-align: left; }
-.quickSlotResults span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.quickSlotResults button { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 38px; padding: 8px 10px; text-align: left; }
+.quickSlotResults button strong { display: block; margin: 0; line-height: 1.25; }
 .quickSlotChooser { position: absolute; z-index: var(--z-floater); right: 16px; top: 170px; width: min(300px, calc(100% - 32px)); max-height: min(360px, 55vh); padding: 10px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
 .quickSlotChooser > button { float: right; border: 0; background: none; color: inherit; font-size: 18px; }
 .quickSlotChooser > div { display: grid; gap: 4px; margin-top: 8px; }
@@ -1308,6 +1319,7 @@
   padding-right: 4px;
 }
 .inventoryChoices > button {
+  position: relative;
   min-width: 0;
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto;
