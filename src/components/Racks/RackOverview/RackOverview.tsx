@@ -1798,6 +1798,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
           itemMatches={itemMatches}
           onSelectItemMatch={selectItemMatch}
         />
+        <div className={styles.sceneStage}>
         <div className={styles.canvas} ref={hostRef}>
         </div>
         <RackOverviewToolbar fpsRef={fpsRef} editMode={editMode} selectedRack={Boolean(selectedRack)} undoCount={undoCount} redoCount={redoCount} onUndo={undo} onRedo={redo} transformMode={transformMode} onTransformMode={setTransformMode} onEditRack={openSelectedRackEditor} multiSelectMode={multiSelectMode || (editMode && shiftMultiSelectHeld)} onToggleMultiSelect={() => setMultiSelectMode((active) => !active)} angleLocked={angleLocked} onToggleAngle={() => setAngleLocked((locked) => !locked)} onCopy={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true }))} onPaste={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true }))} copiedRackCount={copiedRackCount} onDelete={deleteSelectedRacks} opacity={selectionOpacity} onOpacityChange={setSelectionOpacity} rackConfig={selectedRackConfig} onRecordUndo={recordUndo} onTransformChange={updateSelectedTransform} />
@@ -1914,6 +1915,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
         <div className={styles.viewDescription}>{viewDescriptions[view]}</div>
         <div className={styles.controls}>
           Drag to orbit / Pinch to zoom / Two-finger drag to pan (mouse: scroll / right-drag)
+        </div>
         </div>
       </section>
     </div>

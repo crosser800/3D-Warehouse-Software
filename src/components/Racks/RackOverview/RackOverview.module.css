@@ -28,13 +28,23 @@
   flex-direction: column;
   min-width: 0;
 }
+.sceneStage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
 .overviewToolbar {
   position: absolute;
   z-index: var(--z-canvas-ui);
-  top: 116px;
-  left: 18px;
+  top: 12px;
+  left: 16px;
   right: auto;
+  max-width: calc(100% - 32px);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
   padding: 6px;
@@ -66,7 +76,7 @@
 .overviewToolbar button.quickToolActive { border-color: #58a8e7; background: #285778; color: #fff; }
 .overviewToolbar button.deleteSelectedRacks:not(:disabled) { border-color: #a34b48; color: #ffaaa6; }
 .overviewToolbar button.deleteSelectedRacks:hover:not(:disabled) { background: #6a302d; color: #fff; }
-.viewCube { position: absolute; z-index: var(--z-canvas-ui); top: 166px; left: 18px; width: 94px; height: 112px; border: 1px solid #4c514f; border-radius: 8px; background: #1c1f1eee; }
+.viewCube { position: absolute; z-index: var(--z-canvas-ui); top: 68px; left: 16px; width: 94px; height: 112px; border: 1px solid #4c514f; border-radius: 8px; background: #1c1f1eee; }
 .viewCube svg { position: absolute; inset: 2px 0 auto; width: 92px; height: 88px; overflow: visible; }
 .viewCube line { stroke-width: 7; stroke-linecap: round; }
 .axisX { stroke: #e14e42; }.axisY { stroke: #5fc85a; }.axisZ { stroke: #488de8; }
@@ -111,42 +121,50 @@
   border-bottom: 1px solid #454a48;
 }
 .roHeaderMain {
-  min-height: 96px;
-  padding: 20px 24px;
+  min-height: 0;
+  padding: 14px 20px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 12px 18px;
 }
 .roTitle {
+  flex: 0 0 auto;
   min-width: 0;
 }
 .roTitle span {
+  display: block;
   color: #d7ad35;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
+  white-space: nowrap;
 }
 .roTitle h2 {
   color: #f1f2ef;
   font:
-    700 25px Manrope,
+    700 24px Manrope,
     sans-serif;
-  margin: 4px 0 0;
+  margin: 3px 0 0;
+  white-space: nowrap;
 }
 .roActions {
+  flex: 1 1 540px;
+  min-width: 0;
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 10px;
 }
 .roFilters,
 .roActionButtons {
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
-  gap: 10px;
-  flex-wrap: nowrap;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 .headerView {
   display: flex;
@@ -167,7 +185,7 @@
 .addRackButton:disabled { cursor: not-allowed; opacity: .5; }
 .viewCubePanel {
   position: absolute;
-  top: 104px;
+  top: 12px;
   right: 24px;
   z-index: 5;
   width: 150px;
@@ -357,7 +375,7 @@
 .inspectorBackdrop {
   position: absolute;
   z-index: var(--z-inspector);
-  inset: 108px 12px 12px auto;
+  inset: 12px 12px 12px auto;
   width: min(410px, calc(100% - 24px));
   pointer-events: none;
 }
@@ -666,14 +684,14 @@
 .previewViews button:hover, .previewViews button[aria-pressed="true"], .selectionActions button:hover, .shelfQuickControls button:hover, .shelfQuickControls button[aria-pressed="true"] { border-color: #d7ad35; color: #f2c744; }
 .previewViews button:focus-visible, .selectionActions button:focus-visible, .editStatus button:focus-visible, .quickSlotEditor button:focus-visible, .shelfQuickControls button:focus-visible { outline: 2px solid #f2c744; outline-offset: 2px; }
 .previewViews button:disabled, .selectionActions button:disabled, .editStatus button:disabled, .quickSlotEditor button:disabled, .shelfQuickControls button:disabled { opacity: .45; cursor: not-allowed; }
-.editStatus { position: absolute; z-index: var(--z-canvas-ui); right: 16px; top: 112px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 7px; border-radius: 7px; background: #202322f2; color: #f0f2ef; font-size: 12px; }
+.editStatus { position: absolute; z-index: var(--z-canvas-ui); right: 16px; top: 68px; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 7px; border-radius: 7px; background: #202322f2; color: #f0f2ef; font-size: 12px; }
 .editStatus strong { color: #f2c744; }
 .editStatus span { color: #c5cbc7; }
 .editStatus button:nth-last-child(2) { background: #d7ad35; border-color: #d7ad35; color: #202322; font-weight: 700; }
 .selectionActions { position: absolute; z-index: var(--z-floater); display: flex; align-items: center; flex-wrap: wrap; gap: 4px; max-width: 330px; padding: 6px; border: 1px solid #5a605d; border-radius: 8px; background: #202322f2; color: #f0f2ef; box-shadow: 0 6px 18px #0005; font-size: 11px; }
 .selectionActions strong { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .selectionActions button:last-child { color: #ffaaa6; }
-.quickSlotEditor { position: absolute; z-index: var(--z-floater); right: 16px; top: 170px; width: min(300px, calc(100% - 32px)); max-height: min(440px, 65vh); padding: 12px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
+.quickSlotEditor { position: absolute; z-index: var(--z-floater); right: 16px; top: 118px; width: min(300px, calc(100% - 32px)); max-height: min(440px, 65vh); padding: 12px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
 .quickSlotHeading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .quickSlotEditor p { margin: 8px 0; }
 .quickSlotEditor label { display: grid; gap: 5px; }
@@ -681,7 +699,7 @@
 .quickSlotResults { display: grid; gap: 4px; max-height: 180px; overflow: auto; margin: 8px 0; }
 .quickSlotResults button { display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 38px; padding: 8px 10px; text-align: left; }
 .quickSlotResults button strong { display: block; margin: 0; line-height: 1.25; }
-.quickSlotChooser { position: absolute; z-index: var(--z-floater); right: 16px; top: 170px; width: min(300px, calc(100% - 32px)); max-height: min(360px, 55vh); padding: 10px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
+.quickSlotChooser { position: absolute; z-index: var(--z-floater); right: 16px; top: 118px; width: min(300px, calc(100% - 32px)); max-height: min(360px, 55vh); padding: 10px; overflow: auto; border: 1px solid #6c716d; border-radius: 9px; background: #202322; color: #f0f2ef; box-shadow: 0 8px 24px #0006; font-size: 12px; }
 .quickSlotChooser > button { float: right; border: 0; background: none; color: inherit; font-size: 18px; }
 .quickSlotChooser > div { display: grid; gap: 4px; margin-top: 8px; }
 .quickSlotChooser > div button { display: flex; justify-content: space-between; gap: 6px; min-height: 30px; padding: 5px; border: 1px solid #5a605d; border-radius: 5px; background: #303432; color: inherit; text-align: left; }
@@ -690,7 +708,7 @@
 .shelfQuickControls { grid-area: actions; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; min-width: 0; }
 .shelfQuickControls span { flex-basis: 100%; color: #d7dcd9; font-size: 11px; }
 .shelfQuickControls button { font-size: 11px; white-space: normal; }
-@media (max-width: 640px) { .editStatus { top: 112px; left: 12px; right: 12px; } .selectionActions { left: 12px !important; top: 192px !important; max-width: calc(100% - 24px); } .quickSlotEditor, .quickSlotChooser { top: 280px; } .previewViews { width: max-content; max-width: calc(100% - 12px); } }
+@media (max-width: 640px) { .editStatus { top: auto; bottom: 12px; left: 12px; right: 12px; } .selectionActions { left: 12px !important; top: 12px !important; max-width: calc(100% - 24px); } .quickSlotEditor, .quickSlotChooser { top: auto; bottom: 12px; } .previewViews { width: max-content; max-width: calc(100% - 12px); } }
 .previewTransparency {
   position: absolute;
   top: 10px;
@@ -2138,25 +2156,42 @@
   line-height: 1.35;
 }
 /* Compact workspace: tools flow above the scene instead of covering it. */
-@media (max-width: 1000px) {
-  .roHeaderMain { padding: 16px; gap: 16px; }
-  .roActions { width: 100%; gap: 12px; }
+@media (max-width: 1024px) {
+  .roHeaderMain { padding: 12px 14px; gap: 10px; }
+  .roTitle h2 { font-size: 20px; }
+  .roActions { flex: 1 1 100%; width: 100%; justify-content: flex-start; gap: 8px; }
   .roFilters, .roActionButtons { flex-wrap: wrap; justify-content: flex-start; }
-  .overviewToolbar { position: relative; inset: auto; margin: 12px; flex-wrap: wrap; gap: 8px; }
-  .overviewToolbar button { width: 48px; height: 48px; flex-shrink: 0; }
-  .toolbarTransform { flex-wrap: wrap; gap: 8px; }
-  .toolbarTransform input { height: 48px; width: 60px; font-size: 16px; }
-  .canvas { min-height: 55dvh; }
+  .overviewToolbar {
+    position: relative;
+    inset: auto;
+    order: -1;
+    margin: 8px 10px 0;
+    width: calc(100% - 20px);
+    max-width: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 6px 8px;
+  }
+  .overviewToolbar::-webkit-scrollbar { display: none; }
+  .overviewToolbar button { width: 38px; min-width: 38px; height: 38px; min-height: 38px; flex-shrink: 0; }
+  .toolbarTransform { flex-wrap: nowrap; gap: 6px; flex-shrink: 0; }
+  .toolbarTransform input { height: 34px; min-height: 34px; width: 50px; font-size: 13px; }
+  .viewCube { top: auto; bottom: 12px; left: 12px; transform: scale(.74); transform-origin: bottom left; }
+  .editStatus { top: auto; bottom: 12px; right: 12px; }
+  .canvas { min-height: 52dvh; }
   .controls { display: block; font-size: 12px; line-height: 1.5; }
 }
 @media (max-width: 650px) {
-  .roTitle h2 { font-size: 22px; }
+  .roTitle h2 { font-size: 18px; }
   .roFilters { width: 100%; }
   .headerView { flex: 1 1 140px; letter-spacing: normal; }
-  .headerView .viewSelect, .headerView:first-of-type .viewSelect { width: 100%; min-height: 48px; }
+  .headerView .viewSelect, .headerView:first-of-type .viewSelect { width: 100%; min-height: 44px; }
   .roActionButtons { width: 100%; }
-  .viewCube { top: auto; bottom: 16px; left: 12px; }
-  .opacityControl { flex-wrap: wrap; }
+  .viewCube { top: auto; bottom: 12px; left: 10px; transform: scale(.6); transform-origin: bottom left; }
+  .opacityControl { flex-wrap: nowrap; flex-shrink: 0; }
 }
 @media (pointer: coarse) {
   .racksPage button, .racksPage select { min-height: 48px; }
@@ -2166,6 +2201,34 @@
 @media (max-width: 1000px) {
   .roHeader { order: -2; }
   .overviewToolbar { order: -1; }
+}
+
+/* Keep the warehouse controls and scene usable in narrow touch viewports. */
+@media (max-width: 720px) {
+  .racksPage { min-height: calc(100svh - 125px); }
+  .viewer { min-height: 0; }
+  .canvas { min-height: clamp(340px, 58svh, 560px); }
+  .overviewToolbar {
+    width: calc(100% - 24px);
+    max-height: 30svh;
+    overflow: auto;
+  }
+  .quickSlotEditor, .quickSlotChooser {
+    top: auto;
+    right: max(8px, env(safe-area-inset-right));
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    width: min(360px, calc(100% - 16px));
+    max-height: min(55svh, 440px);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
+  .canvas { min-height: clamp(420px, 58svh, 680px); }
+  .quickSlotEditor, .quickSlotChooser {
+    right: 12px;
+    width: min(340px, calc(100% - 24px));
+    max-height: min(52svh, 440px);
+  }
 }
 
 /* Android-specific landscape Rack Overview & 3D preview layout */
@@ -2202,4 +2265,113 @@
   max-width: min(320px, 42vw);
   max-height: 56dvh;
   overflow-y: auto;
+}
+
+/* Compact landscape phones: reserve clear space between the header, tools and scene. */
+@media (max-width: 1000px) and (max-height: 520px) and (pointer: coarse) {
+  .roHeaderMain { padding: 8px 12px; gap: 8px; }
+  .roTitle h2 { font-size: 18px; }
+  .roActions { gap: 6px; }
+  .overviewToolbar {
+    flex-wrap: nowrap;
+    gap: 4px;
+    max-height: 64px;
+    margin: 6px 8px;
+    padding: 4px;
+  }
+  .overviewToolbar button,
+  :global(:root[data-platform="android"]) .overviewToolbar button {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+  .toolbarTransform { flex-wrap: nowrap; gap: 4px; }
+  .toolbarTransform input,
+  :global(:root[data-platform="android"]) .overviewToolbar .toolbarTransform input {
+    width: 42px;
+    height: 32px;
+    min-height: 32px;
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+  .viewCube {
+    top: auto;
+    right: auto;
+    bottom: 8px;
+    left: 8px;
+    transform: scale(.68);
+    transform-origin: bottom left;
+  }
+  .canvas { min-height: 190px; }
+}
+
+/* Keep Rack Overview controls compact across all phone and tablet sizes. */
+@media (max-width: 1024px) and (pointer: coarse) {
+  .roHeaderMain { padding: 10px 12px; gap: 8px; }
+  .roTitle h2 { font-size: 19px; }
+  .roActions { gap: 6px; }
+  .overviewToolbar { gap: 4px; padding: 4px; }
+  .overviewToolbar {
+    flex-wrap: nowrap;
+    width: calc(100% - 16px);
+    max-width: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .overviewToolbar button,
+  :global(:root[data-platform="android"]) .overviewToolbar button {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0;
+  }
+  .overviewToolbar button svg { width: 16px; height: 16px; }
+  .toolbarTransform { gap: 4px; padding-left: 5px; }
+  .toolbarTransform label { gap: 2px; font-size: 10px; }
+  .toolbarTransform input,
+  :global(:root[data-platform="android"]) .overviewToolbar .toolbarTransform input {
+    width: 44px;
+    height: 34px;
+    min-height: 34px;
+    padding: 2px 4px;
+    font-size: 13px;
+  }
+  .viewCube {
+    top: auto;
+    right: auto;
+    bottom: 10px;
+    left: 10px;
+    transform: scale(.62);
+    transform-origin: bottom left;
+  }
+  .quickSlotEditor, .quickSlotChooser {
+    width: min(260px, calc(100% - 20px));
+    padding: 9px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 650px) and (pointer: coarse) {
+  .roHeaderMain { padding: 8px 10px; }
+  .roTitle h2 { font-size: 17px; }
+  .overviewToolbar { max-height: 24svh; }
+  .overviewToolbar button,
+  :global(:root[data-platform="android"]) .overviewToolbar button {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+  }
+  .toolbarTransform input,
+  :global(:root[data-platform="android"]) .overviewToolbar .toolbarTransform input {
+    width: 38px;
+    height: 30px;
+    min-height: 30px;
+    font-size: 12px;
+  }
+  .viewCube { transform: scale(.54); bottom: 8px; left: 8px; }
+  .quickSlotEditor, .quickSlotChooser { width: min(240px, calc(100% - 16px)); padding: 8px; }
 }
