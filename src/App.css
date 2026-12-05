@@ -1428,6 +1428,17 @@ nav em {
 @media (max-width: 720px) {
   .topbar { gap: 8px; }
   .top-actions { gap: 8px; }
+  .top-profile,
+  .top-avatar { flex: 0 0 38px; width: 38px; height: 38px; }
+  .top-avatar { min-height: 0; }
+  .home-dashboard { gap: 12px; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 0; }
+  .kpi-card { min-height: 88px; padding: 10px 11px; }
+  .kpi-top { padding-right: 31px; font-size: 11px; }
+  .kpi-icon { top: 10px; right: 10px; width: 26px; height: 26px; }
+  .kpi-icon svg { width: 16px; height: 16px; }
+  .kpi-card > strong { margin: 3px 0 1px; font-size: 22px; }
+  .kpi-card .trend { font-size: 9px; line-height: 1.35; }
   .welcome h1 { font-size: 26px; line-height: 1.25; }
   .subtext { font-size: 14px; line-height: 1.6; }
   .page-wrap { padding-top: 20px; }
@@ -1479,8 +1490,16 @@ nav em {
   }
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 10px;
+    margin-bottom: 0;
   }
+  .home-dashboard { gap: 12px; }
+  .kpi-card { min-height: 92px; padding: 11px 14px; }
+  .kpi-top { padding-right: 38px; font-size: 12px; }
+  .kpi-icon { top: 11px; right: 14px; width: 30px; height: 30px; }
+  .kpi-icon svg { width: 18px; height: 18px; }
+  .kpi-card > strong { margin: 3px 0 1px; font-size: 24px; }
+  .kpi-card .trend { font-size: 10px; }
   .dashboard-grid,
   .bottom-grid {
     grid-template-columns: minmax(0, 1fr);
