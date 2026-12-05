@@ -412,6 +412,17 @@
   .grid {
     grid-template-columns: repeat(3, minmax(100px, 1fr));
   }
+  .categoryList button {
+    min-height: 44px;
+    padding: 5px;
+  }
+  .categoryList button > span img {
+    width: 26px;
+    height: 26px;
+  }
+  .categoryList small {
+    display: none;
+  }
 }
 @media (max-width: 650px) {
   .inventory {
@@ -420,6 +431,7 @@
   .categories {
     overflow-x: auto;
     height: auto;
+    padding: 12px 9px;
   }
   .categoryList {
     height: auto;
@@ -427,9 +439,21 @@
     flex: none;
     flex-direction: row;
     overflow-y: hidden;
+    gap: 6px;
   }
   .categoryList button {
-    min-width: 82px;
+    flex: 0 0 44px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px;
+  }
+  .categoryList button > span img {
+    width: 26px;
+    height: 26px;
+  }
+  .categoryList button > span svg {
+    width: 18px;
+    height: 18px;
   }
   .catalogHeader {
     align-items: stretch;

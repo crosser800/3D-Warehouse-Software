@@ -21,6 +21,7 @@ export default function Categories({
             className={selected === name ? styles.categoryActive : ""}
             onClick={() => onSelect(name)}
             key={name}
+            aria-label={name}
           >
             <span>
               {images[name] ? (
