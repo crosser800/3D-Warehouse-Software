@@ -22,6 +22,8 @@ function ActiveSection({
   rackLocationFocus,
   onOpenRackLocation,
   onClearRackLocation,
+  onRackLayoutDirtyChange,
+  onRequestRackTransition,
 }: {
   active: string;
   onHome: () => void;
@@ -32,11 +34,13 @@ function ActiveSection({
   rackLocationFocus: RackLocationFocus | null;
   onOpenRackLocation: (target: RackLocationFocus) => void;
   onClearRackLocation: () => void;
+  onRackLayoutDirtyChange: (dirty: boolean) => void;
+  onRequestRackTransition: (continueTransition: () => void) => void;
 }) {
   if (active === "Home") return <Home onSection={onSection} />;
   if (active === "Inventory")
     return <Inventory onProceed={onOpenProductInformation} onOpenRackLocation={onOpenRackLocation} />;
-  if (active === "Racks") return <Racks focusTarget={rackLocationFocus} onClearFocus={onClearRackLocation} />;
+  if (active === "Racks") return <Racks focusTarget={rackLocationFocus} onClearFocus={onClearRackLocation} onLayoutDirtyChange={onRackLayoutDirtyChange} onRequestTransition={onRequestRackTransition} />;
   if (active === "Information")
     return (
       <Information
@@ -58,6 +62,8 @@ export default function MainContent({
   rackLocationFocus,
   onOpenRackLocation,
   onClearRackLocation,
+  onRackLayoutDirtyChange,
+  onRequestRackTransition,
   onOpenNavigation,
 }: {
   active: string;
@@ -68,6 +74,8 @@ export default function MainContent({
   rackLocationFocus: RackLocationFocus | null;
   onOpenRackLocation: (target: RackLocationFocus) => void;
   onClearRackLocation: () => void;
+  onRackLayoutDirtyChange: (dirty: boolean) => void;
+  onRequestRackTransition: (continueTransition: () => void) => void;
   onOpenNavigation: () => void;
 }) {
   const { session, logout } = useAuth();
@@ -140,6 +148,8 @@ export default function MainContent({
           rackLocationFocus={rackLocationFocus}
           onOpenRackLocation={onOpenRackLocation}
           onClearRackLocation={onClearRackLocation}
+          onRackLayoutDirtyChange={onRackLayoutDirtyChange}
+          onRequestRackTransition={onRequestRackTransition}
       /></SlotColorProvider>
       </div>
     </main>

@@ -11,6 +11,7 @@ import RackDD from "./RackDD";
 import WarehouseDD from "./WarehouseDD";
 import { useAuth } from "../../auth/AuthContext";
 import { loadItemRackLocations, type ItemRackLocation, type RackLocationFocus } from "../../data/rackStorage";
+import PageHeading from "../common/PageHeading";
 
 export default function Inventory({
   onProceed,
@@ -37,7 +38,16 @@ export default function Inventory({
   const [selectedWarehouseId, setSelectedWarehouseId] = useState("");
   const [locationsLoading, setLocationsLoading] = useState(false);
   const [locationsError, setLocationsError] = useState("");
-  const perPage = 10;
+  const [perPage, setPerPage] = useState(() => window.matchMedia("(max-width: 1100px)").matches ? 8 : 10);
+  useEffect(() => {
+    const tablet = window.matchMedia("(max-width: 1100px)");
+    const updatePageSize = () => {
+      setPerPage(tablet.matches ? 8 : 10);
+      setPage(1);
+    };
+    tablet.addEventListener("change", updatePageSize);
+    return () => tablet.removeEventListener("change", updatePageSize);
+  }, []);
   const filtered = useMemo(
     () =>
       items
@@ -85,6 +95,7 @@ export default function Inventory({
 
   return (
     <div className={styles.inventory}>
+      <PageHeading eyebrow="WAREHOUSE STOCK" title="Inventory" description="Browse and manage items across your warehouses." />
       <Categories
         categories={categories}
         images={categoryImages}
@@ -127,12 +138,6 @@ export default function Inventory({
             </button>
           </div>
         )}
-        <div className={styles.tip}>
-          <strong>Tip</strong>
-          <span>
-            Select an item card to inspect its warehouse and rack location.
-          </span>
-        </div>
       </aside>
     </div>
   );

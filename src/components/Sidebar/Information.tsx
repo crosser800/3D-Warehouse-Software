@@ -4,6 +4,7 @@ import { useCatalog, type CatalogDetails, type InventoryItem } from "../../data/
 import { useDeletionConfirmation } from "../common/DeletionConfirmation";
 import { useAuth } from "../../auth/AuthContext";
 import { loadWarehouses } from "../../data/rackStorage";
+import PageHeading from "../common/PageHeading";
 import {
   loadInventoryGlobalSettings, loadItemInventorySetting,
   saveInventoryGlobalSettings, saveItemInventorySetting, saveWarehouseItemQuantity, type ItemStatus,
@@ -140,6 +141,7 @@ export default function Information({ initialProductCode, initialVariationGroupI
 
   return (
     <div className={styles.information}>
+      <PageHeading eyebrow="PRODUCT DETAILS" title="Product Information" description="View and manage product details, stock levels, and images." />
       <InformationSearchDetails
         query={query} onQueryChange={setQuery} matches={matches} product={product}
         productIndex={products.findIndex((item) => item.groupId === product.groupId) + 1}

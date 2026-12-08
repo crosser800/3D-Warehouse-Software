@@ -28,6 +28,7 @@ import RackOverviewToolbar from "./RackOverviewToolbar";
 import RackViewCube from "./RackViewCube";
 import { useDeletionConfirmation } from "../../common/DeletionConfirmation";
 import { useAuth } from "../../../auth/AuthContext";
+import PageHeading from "../../common/PageHeading";
 import {
   deleteRackRecords,
   loadRacks,
@@ -54,9 +55,11 @@ const highlightSelectedSlot = (slot: THREE.Mesh, color: string) => {
   material.emissive.set(color).multiplyScalar(0.2);
 };
 
-export default function Racks({ focusTarget, onClearFocus }: {
+export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, onRequestTransition }: {
   focusTarget: RackLocationFocus | null;
   onClearFocus: () => void;
+  onLayoutDirtyChange: (dirty: boolean) => void;
+  onRequestTransition: (continueTransition: () => void) => void;
 }) {
   const confirmDelete = useDeletionConfirmation();
   const { session } = useAuth();
@@ -80,6 +83,15 @@ export default function Racks({ focusTarget, onClearFocus }: {
   const selectedSlotRef = useRef<{ rackName: string; slotKey: string } | null>(null);
   const editModeRef = useRef(false);
   const [view, setView] = useState<RackView>("Isometric");
+  const [overviewFullscreen, setOverviewFullscreen] = useState(false);
+  useEffect(() => {
+    if (!overviewFullscreen) return;
+    const exitOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOverviewFullscreen(false);
+    };
+    window.addEventListener("keydown", exitOnEscape);
+    return () => window.removeEventListener("keydown", exitOnEscape);
+  }, [overviewFullscreen]);
   const [angleLocked, setAngleLocked] = useState(false);
   const angleLockedRef = useRef(angleLocked);
   angleLockedRef.current = angleLocked;
@@ -158,6 +170,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
   const [savingLayout, setSavingLayout] = useState(false);
   const [layoutSaved, setLayoutSaved] = useState(false);
   const [layoutDirty, setLayoutDirty] = useState(false);
+  useEffect(() => onLayoutDirtyChange(layoutDirty), [layoutDirty, onLayoutDirtyChange]);
   const [sceneObjects, setSceneObjects] = useState<WarehouseSceneObject[]>([]);
   const [activeSceneObjectId, setActiveSceneObjectId] = useState<string | null>(null);
   const activeSceneObject = sceneObjects.find((object) => object.id === activeSceneObjectId) ?? null;
@@ -396,30 +409,33 @@ export default function Racks({ focusTarget, onClearFocus }: {
   }, [session?.access_token, selectedWarehouseId]);
 
   const changeWarehouse = (warehouseId: string) => {
-    setItemSearch("");
-    setOverviewFocus(null);
-    setSelectedLocation("");
-    setSelectedItemCode(null);
-    setSceneSlotKey(null);
-    selectedSlotRef.current = null;
-    setShowSlotChooser(false);
-    selectedRackNamesRef.current.clear();
-    selectedRackNameRef.current = null;
-    movedRackPositionsRef.current = {};
-    undoStackRef.current = [];
-    redoStackRef.current = [];
-    transformRef.current?.detach();
-    setUndoCount(0);
-    setRedoCount(0);
-    setSelectedRackCount(0);
-    setSelectedRack(null);
-    setSelectedRackConfig(null);
-    setRackOverrides({});
-    setSceneObjects([]);
-    setActiveSceneObjectId(null);
-    setLayoutSaved(false);
-    setLayoutDirty(false);
-    setSelectedWarehouseId(warehouseId);
+    if (warehouseId === selectedWarehouseId) return;
+    onRequestTransition(() => {
+      setItemSearch("");
+      setOverviewFocus(null);
+      setSelectedLocation("");
+      setSelectedItemCode(null);
+      setSceneSlotKey(null);
+      selectedSlotRef.current = null;
+      setShowSlotChooser(false);
+      selectedRackNamesRef.current.clear();
+      selectedRackNameRef.current = null;
+      movedRackPositionsRef.current = {};
+      undoStackRef.current = [];
+      redoStackRef.current = [];
+      transformRef.current?.detach();
+      setUndoCount(0);
+      setRedoCount(0);
+      setSelectedRackCount(0);
+      setSelectedRack(null);
+      setSelectedRackConfig(null);
+      setRackOverrides({});
+      setSceneObjects([]);
+      setActiveSceneObjectId(null);
+      setLayoutSaved(false);
+      setLayoutDirty(false);
+      setSelectedWarehouseId(warehouseId);
+    });
   };
 
   const queueRackSave = (_rack: RackConfig) => {
@@ -510,6 +526,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       movedRackPositionsRef.current = {};
       setLayoutDirty(false);
       setLayoutSaved(true);
+      setEditMode(false);
       window.setTimeout(() => setLayoutSaved(false), 2500);
     } catch (error) {
       setRackStorageError(error instanceof Error ? error.message : "Could not save the layout.");
@@ -517,50 +534,6 @@ export default function Racks({ focusTarget, onClearFocus }: {
       setSavingLayout(false);
     }
   };
-  const discardLayout = async () => {
-    if (!session?.access_token || !selectedWarehouseId || savingLayout) return;
-    try {
-      const [racks, objects] = await Promise.all([
-        loadRacks(session.access_token, selectedWarehouseId),
-        loadWarehouseSceneObjects(session.access_token, selectedWarehouseId),
-      ]);
-      movedRackPositionsRef.current = {};
-      rackInspectorLiveConfigsRef.current.clear();
-      rackInspectorBaseConfigsRef.current.clear();
-      rackInspectorTouchedFieldsRef.current.clear();
-      selectedRackNamesRef.current.clear();
-      selectedRackNameRef.current = null;
-      transformRef.current?.detach();
-      undoStackRef.current = [];
-      redoStackRef.current = [];
-      setUndoCount(0);
-      setRedoCount(0);
-      setCustomRacks(racks);
-      setRackOverrides({});
-      setSceneObjects(objects);
-      const scene = sceneRef.current;
-      if (scene) {
-        scene.children.filter((object) => object.userData.sceneObject).forEach((object) => { scene.remove(object); disposeWarehouseSceneObject(object); });
-        objects.forEach((object) => scene.add(createWarehouseSceneObject(object, selectionOpacity)));
-        updateGridBoundsRef.current?.();
-      }
-      setSelectedRack(null);
-      setSelectedRackConfig(null);
-      setSelectedRackCount(0);
-      setActiveSceneObjectId(null);
-      setSceneSlotKey(null);
-      selectedSlotRef.current = null;
-      setShowSlotChooser(false);
-      setShowRackEditor(false);
-      setEditingRackName(null);
-      setLayoutDirty(false);
-      setLayoutSaved(false);
-      setRackStorageError(null);
-    } catch (error) {
-      setRackStorageError(error instanceof Error ? error.message : "Could not discard changes.");
-    }
-  };
-
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
@@ -1465,7 +1438,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       if (hoveredMesh && hoveredMesh !== slot) restoreMesh(hoveredMesh);
       hoveredMesh = slot ?? null;
       if (!slot) {
-        renderer.domElement.style.cursor = editModeRef.current && findRack(event) ? "pointer" : "grab";
+        renderer.domElement.style.cursor = findRack(event) ? "pointer" : "grab";
         setHoveredLocation(null);
         return;
       }
@@ -1494,6 +1467,7 @@ export default function Racks({ focusTarget, onClearFocus }: {
       }
       hoveredRack = null;
       hoveredMesh = null;
+      renderer.domElement.style.cursor = "grab";
       setHoveredLocation(null);
     };
     const tap = trackCameraTap(renderer.domElement);
@@ -1779,7 +1753,8 @@ export default function Racks({ focusTarget, onClearFocus }: {
     setLayoutSaved(false);
   };
   return (
-    <div className={styles.racksPage}>
+    <div className={`${styles.racksPage} ${overviewFullscreen ? styles.racksPageFullscreen : ""}`}>
+      {!overviewFullscreen && <PageHeading eyebrow="LIVE WAREHOUSE MAP" title="Rack overview" description="View and manage warehouse storage layouts." />}
       <section className={styles.viewer}>
         <ROHeader
           editMode={editMode}
@@ -1797,13 +1772,14 @@ export default function Racks({ focusTarget, onClearFocus }: {
           onItemSearchChange={setItemSearch}
           itemMatches={itemMatches}
           onSelectItemMatch={selectItemMatch}
+          overviewFullscreen={overviewFullscreen}
+          onToggleOverviewFullscreen={() => setOverviewFullscreen((fullscreen) => !fullscreen)}
         />
         <div className={styles.sceneStage}>
         <div className={styles.canvas} ref={hostRef}>
+          <RackViewCube view={view} onChange={setView} />
         </div>
         <RackOverviewToolbar fpsRef={fpsRef} editMode={editMode} selectedRack={Boolean(selectedRack)} undoCount={undoCount} redoCount={redoCount} onUndo={undo} onRedo={redo} transformMode={transformMode} onTransformMode={setTransformMode} onEditRack={openSelectedRackEditor} multiSelectMode={multiSelectMode || (editMode && shiftMultiSelectHeld)} onToggleMultiSelect={() => setMultiSelectMode((active) => !active)} angleLocked={angleLocked} onToggleAngle={() => setAngleLocked((locked) => !locked)} onCopy={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true }))} onPaste={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true }))} copiedRackCount={copiedRackCount} onDelete={deleteSelectedRacks} opacity={selectionOpacity} onOpacityChange={setSelectionOpacity} rackConfig={selectedRackConfig} onRecordUndo={recordUndo} onTransformChange={updateSelectedTransform} />
-        <RackViewCube view={view} onChange={setView} />
-        {(editMode || layoutDirty) && <div className={styles.editStatus} role="status"><strong>{editMode ? "Editing" : "Draft layout"}</strong><span>{savingLayout ? "Saving…" : layoutDirty ? "Unsaved changes" : layoutSaved ? "Changes saved" : "All changes saved"}</span><button type="button" onClick={() => void saveLayout()} disabled={savingLayout || (!layoutDirty && !(showRackEditor && rackEditorMode === "inspector"))}>Save changes</button><button type="button" onClick={() => void discardLayout()} disabled={savingLayout || !layoutDirty}>Discard</button></div>}
         {editMode && selectedRack && !activeSceneObjectId && selectionPoint && <div className={styles.selectionActions} style={{ left: selectionPoint.x, top: selectionPoint.y }} aria-label="Selected rack actions"><strong>{selectedRackCount > 1 ? `${selectedRackCount} selected` : selectedRack}</strong><button type="button" onClick={openSelectedRackEditor} disabled={selectedRackCount !== 1}>Edit</button><button type="button" onClick={() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true })); window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true })); }}>Duplicate beside</button><button type="button" onClick={() => setTransformMode("translate")}>Move</button><button type="button" onClick={() => setShowSlotChooser((open) => !open)} disabled={selectedRackCount !== 1}>Assign item</button><button type="button" onClick={() => void deleteSelectedRacks()} disabled={deletingRacks}>Delete</button></div>}
         {editMode && showSlotChooser && selectedRackConfig && <div className={styles.quickSlotChooser} aria-label="Choose a slot"><strong>Choose a slot</strong><button type="button" onClick={() => setShowSlotChooser(false)} aria-label="Close slot list">×</button><div>{selectedRackConfig.shelves.flatMap((shelf) => getShelfLocations(shelf).map(({ side, baseSlot, division }) => { const key = getSlotKey(shelf.id, baseSlot, division, side); return <button type="button" key={key} onClick={() => { setSceneSlotKey(key); setSelectedLocation(getSlotLabel(selectedRackConfig.name, shelf, baseSlot, division, side)); setShowSlotChooser(false); }}>{getSlotLabel(selectedRackConfig.name, shelf, baseSlot, division, side)} <span>{selectedRackConfig.assignments[key] ?? "Empty"}</span></button>; }))}</div></div>}
         {editMode && sceneSlotKey && selectedRackConfig?.assignments && !activeSceneObjectId && <QuickSlotAssignment key={`${selectedRackConfig.name}:${sceneSlotKey}`} slotLabel={selectedLocation} assignedSku={selectedRackConfig.assignments[sceneSlotKey] ?? null} onAssign={assignSceneSlot} onClose={() => setSceneSlotKey(null)} />}

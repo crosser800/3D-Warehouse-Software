@@ -1,6 +1,6 @@
 import styles from "./RackOverview.module.css";
 import type { WarehouseOption } from "../../../data/rackStorage";
-import { Search, X, ChevronDown } from "lucide-react";
+import { Search, X, ChevronDown, Maximize2, Minimize2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 export type ItemCodeMatch = {
@@ -27,6 +27,8 @@ export default function ROHeader({
   onItemSearchChange,
   itemMatches,
   onSelectItemMatch,
+  overviewFullscreen,
+  onToggleOverviewFullscreen,
 }: {
   editMode: boolean;
   onToggleEdit: () => void;
@@ -43,6 +45,8 @@ export default function ROHeader({
   onItemSearchChange: (value: string) => void;
   itemMatches: ItemCodeMatch[];
   onSelectItemMatch: (match: ItemCodeMatch) => void;
+  overviewFullscreen: boolean;
+  onToggleOverviewFullscreen: () => void;
 }) {
   const [addMenuOpen, setAddMenuOpen] = useState(false);
   const addMenuRef = useRef<HTMLDivElement>(null);
@@ -70,10 +74,6 @@ export default function ROHeader({
   return (
     <header className={styles.roHeader}>
       <div className={styles.roHeaderMain}>
-        <div className={styles.roTitle}>
-          <span>LIVE WAREHOUSE MAP</span>
-          <h2>Rack overview</h2>
-        </div>
         <div className={styles.roActions}>
           <div className={styles.itemSearchArea}>
             <label className={styles.itemSearchField}>
@@ -92,7 +92,6 @@ export default function ROHeader({
           </div>
           <div className={styles.roFilters}>
           <label className={styles.headerView}>
-            <span>WAREHOUSE</span>
             <select className={styles.viewSelect} value={selectedWarehouseId}
               onChange={(event) => onWarehouseChange(event.target.value)}
               aria-label="Warehouse layout">
@@ -105,14 +104,11 @@ export default function ROHeader({
           </div>
           <div className={styles.roActionButtons}>
           <button
-            className={`${styles.editButton} ${editMode ? styles.editActive : ""}`}
-            onClick={onToggleEdit}
+            className={`${styles.editButton} ${layoutDirty ? styles.saveLayoutDirty : ""}`}
+            onClick={editMode ? onSaveLayout : onToggleEdit}
+            disabled={editMode ? !selectedWarehouseId || savingLayout || !layoutDirty : !selectedWarehouseId}
           >
-            {editMode ? "Finish editing" : "Edit layout"}
-          </button>
-          <button className={`${styles.saveLayoutButton} ${layoutDirty ? styles.saveLayoutDirty : ""}`}
-            onClick={onSaveLayout} disabled={!selectedWarehouseId || savingLayout || !layoutDirty}>
-            {savingLayout ? "Saving..." : layoutSaved ? "Saved ✓" : "Save layout"}
+            {editMode ? savingLayout ? "Saving..." : layoutSaved ? "Saved ✓" : "Save layout" : "Edit layout"}
           </button>
           <div className={styles.addObjectMenu} ref={addMenuRef}>
             <button
@@ -133,6 +129,13 @@ export default function ROHeader({
               <button type="button" role="menuitem" onClick={() => { setAddMenuOpen(false); onAddObject?.("stillage"); }}>Stillage container</button>
             </div>}
           </div>
+          <button type="button" className={styles.fullscreenButton}
+            onClick={onToggleOverviewFullscreen}
+            aria-label={overviewFullscreen ? "Exit full screen overview" : "Enter full screen overview"}
+            aria-pressed={overviewFullscreen}
+            title={overviewFullscreen ? "Exit full screen" : "Full screen"}>
+            {overviewFullscreen ? <Minimize2 size={17} aria-hidden="true" /> : <Maximize2 size={17} aria-hidden="true" />}
+          </button>
           </div>
         </div>
       </div>

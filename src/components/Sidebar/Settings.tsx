@@ -13,6 +13,7 @@ import { useCatalog } from "../../data/CatalogContext";
 import { useAuth } from "../../auth/AuthContext";
 import styles from "./Settings.module.css";
 import { createWarehouse, loadCurrentUserRole, loadWarehouses, removeWarehouse, type WarehouseOption } from "../../data/rackStorage";
+import PageHeading from "../common/PageHeading";
 import ColorPicker from "../common/ColorPicker";
 import { useSlotColors } from "../../data/SlotColorContext";
 import type { SlotColorRole } from "../Racks/RackOverview/slotColors";
@@ -160,14 +161,7 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
   const countdownLabel = `${Math.floor(syncCountdown / 60)}:${String(syncCountdown % 60).padStart(2, "0")}`;
   return (
     <div className={styles.settings}>
-      <header className={styles.header}>
-        <p>WORKSPACE CONFIGURATION</p>
-        <h1>Settings</h1>
-        <span>
-          Manage catalog categories, warehouses, synchronization, and storage
-          usage.
-        </span>
-      </header>
+      <PageHeading className={styles.header} eyebrow="WORKSPACE CONFIGURATION" title="Settings" description="Manage catalog categories, warehouses, synchronization, and storage usage." />
       <div className={styles.layout}>
         <section className={styles.card}>
           <div className={styles.cardTitle}>

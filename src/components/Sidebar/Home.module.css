@@ -1,3 +1,5 @@
 .section {
+  display: grid;
+  gap: 0;
   width: 100%;
 }

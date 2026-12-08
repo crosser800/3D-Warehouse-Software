@@ -38,7 +38,6 @@ export default function Catalog({
     <section className={styles.catalog}>
       <div className={styles.catalogHeader}>
         <div>
-          <p className={styles.kicker}>INVENTORY CATALOG</p>
           <h2>{category}</h2>
           <span>{totalItems} variations found</span>
         </div>

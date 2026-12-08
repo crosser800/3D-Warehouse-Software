@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { X } from "lucide-react";
 import Icon from "./Icon";
 import styles from "./History.module.css";
 import { useAuth } from "../../auth/AuthContext";
+import PageHeading from "../common/PageHeading";
 
 type HistoryRow = {
   id: number;
@@ -83,16 +85,12 @@ export default function History({ onHome: _onHome }: { onHome: () => void }) {
   }, [endDate, page, session?.access_token, startDate, userSearch]);
   return (
     <div className={styles.history}>
-      <div className={styles.header}>
-        <p className={styles.eyebrow}>WORKSPACE ACTIVITY</p>
-        <h1>History</h1>
-        <p>Recent actions recorded by the warehouse system.</p>
-      </div>
+      <PageHeading className={styles.header} eyebrow="WORKSPACE ACTIVITY" title="History" description="Recent actions recorded by the warehouse system." />
       <div className={styles.filters}>
         <label>From date and time<input type="datetime-local" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></label>
         <label>To date and time<input type="datetime-local" value={endDate} onChange={(event) => setEndDate(event.target.value)} /></label>
         <label>User<input type="search" placeholder="Search user" value={userSearch} onChange={(event) => setUserSearch(event.target.value)} /></label>
-        <button className={styles.clearButton} onClick={() => { setStartDate(""); setEndDate(""); setUserSearch(""); }}>Clear</button>
+        <button type="button" className={styles.clearButton} aria-label="Clear filters" title="Clear filters" onClick={() => { setStartDate(""); setEndDate(""); setUserSearch(""); }}><span className={styles.clearText}>Clear</span><X className={styles.clearIcon} size={17} aria-hidden="true" /></button>
         <span className={styles.resultCount}>{totalCount.toLocaleString()} record{totalCount === 1 ? "" : "s"}</span>
       </div>
       <div className={styles.panel}>

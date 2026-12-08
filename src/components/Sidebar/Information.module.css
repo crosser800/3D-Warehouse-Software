@@ -1,9 +1,14 @@
+@layer desktop {
 .information {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
-  gap: 20px;
-  align-items: start;
+  gap: 0 20px;
+  align-items: stretch;
   width: 100%;
+}
+.images {
+  position: sticky;
+  top: 16px;
 }
 .details,
 .images {
@@ -172,7 +177,7 @@
 .actions {
   display: flex;
   grid-column: 1 / -1;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 10px;
 }
 .actions button {
@@ -183,8 +188,7 @@
   background: #45433c;
   color: #f4f2e9;
   border-radius: 7px;
-  font-size: 11px;
-  font-weight: 600;
+  font: 600 12px "Montserrat", sans-serif;
 }
 .actions button:hover,
 .actions .save {
@@ -192,6 +196,7 @@
   color: #292a28;
   border-color: #d7ad35;
 }
+
 .stockPanel {
   min-height: 190px;
   padding: 0;
@@ -333,10 +338,11 @@
   padding: 0 16px;
   display: flex;
   align-items: center;
-  font-size: 11px;
+  font: 600 12px "Montserrat", sans-serif !important;
   cursor: pointer;
 }
-.imageActions label:hover {
+.imageActions label:hover,
+.imageActions button:hover:not(:disabled) {
   background: #d7ad35;
   color: #292a28;
 }
@@ -344,53 +350,18 @@
   display: none;
 }
 .imageActions button {
-  background: #5b2927;
-  border-color: #713431;
+  background: #472c2c;
+  border-color: #7f4545;
+  color: #f0b5b5;
 }
 .imageActions button:disabled {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
 }
-@media (max-width: 1050px) {
-  .information {
-    grid-template-columns: 1fr;
-  }
-  .images {
-    min-height: 520px;
-  }
-  .preview {
-    max-width: 390px;
-    width: 100%;
-  }
-  .imageStage {
-    max-width: 500px;
-  }
-}
-@media (max-width: 700px) {
-  .details,
-  .images {
-    padding: 15px;
-  }
-  .formGrid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .formGrid .wide {
-    grid-column: span 1;
-  }
-  .summaryArea {
-    grid-template-columns: 1fr;
-  }
-  .actions {
-    grid-column: 1;
-    flex-direction: row;
-  }
-  .actions button {
-    flex: 1;
-  }
-  .searchHead,
-  .searchRow {
-    grid-template-columns: 1fr 70px;
-  }
+:global(:root[data-theme="light"]) .imageActions button {
+  background: #faeeee;
+  border-color: #e7bcbc;
+  color: #9a3030;
 }
 :global(:root[data-theme="light"]) .details,
 :global(:root[data-theme="light"]) .images {
@@ -430,14 +401,16 @@
   border-color: #e8d99d;
 }
 :global(:root[data-theme="light"]) .actions button,
-:global(:root[data-theme="light"]) .imageActions label {
+:global(:root[data-theme="light"]) .imageActions label,
+:global(:root[data-theme="light"]) .imageActions button {
   background: #fff;
   color: #242424;
   border-color: #e8e1cf;
 }
 :global(:root[data-theme="light"]) .actions button:hover,
 :global(:root[data-theme="light"]) .actions .save,
-:global(:root[data-theme="light"]) .imageActions label:hover {
+:global(:root[data-theme="light"]) .imageActions label:hover,
+:global(:root[data-theme="light"]) .imageActions button:hover:not(:disabled) {
   background: #d7ad35;
   color: #242424;
   border-color: #d7ad35;
@@ -456,4 +429,9 @@
   background-color: #2e2e2b;
   color: #f5f5f2;
   border-color: #504e43;
+}
+}
+
+.actions button {
+  font: 600 12px "Montserrat", sans-serif !important;
 }

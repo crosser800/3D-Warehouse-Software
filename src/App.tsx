@@ -1,5 +1,5 @@
 import { House, Package, Layers3, Menu } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import warehouseLogo from "./assets/Logo-Yellow.png";
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -11,7 +11,7 @@ import { DeletionConfirmationProvider } from "./components/common/DeletionConfir
 import type { RackLocationFocus } from "./data/rackStorage";
 
 export default function App() {
-  const { session } = useAuth();
+  const { session, loading } = useAuth();
   const [showLoginIntro, setShowLoginIntro] = useState(false);
   const [introLeaving, setIntroLeaving] = useState(false);
   const [active, setActive] = useState("Home");
@@ -24,6 +24,10 @@ export default function App() {
     string | null
   >(null);
   const [rackLocationFocus, setRackLocationFocus] = useState<RackLocationFocus | null>(null);
+  const [rackLayoutDirty, setRackLayoutDirty] = useState(false);
+  const [pendingRackTransition, setPendingRackTransition] = useState<(() => void) | null>(null);
+  const rackPromptRef = useRef<HTMLElement>(null);
+  const rackPromptCancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const startLoader = () => {
@@ -52,14 +56,59 @@ export default function App() {
     setActive("Racks");
   };
 
+  const requestRackTransition = (continueTransition: () => void) => {
+    if (rackLayoutDirty) setPendingRackTransition(() => continueTransition);
+    else continueTransition();
+  };
+
   const selectSection = (section: string) => {
-    setActive(section);
-    setMobileNavigationOpen(false);
+    const navigate = () => {
+      setActive(section);
+      setMobileNavigationOpen(false);
+    };
+    if (active === "Racks" && section !== active) requestRackTransition(navigate);
+    else navigate();
+  };
+
+  useEffect(() => {
+    if (!pendingRackTransition) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    rackPromptCancelRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setPendingRackTransition(null);
+      } else if (event.key === "Tab") {
+        const buttons = rackPromptRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+        if (!buttons?.length) return;
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      previousFocus?.focus?.();
+    };
+  }, [pendingRackTransition]);
+
+  const leaveRackWithoutSaving = () => {
+    const continueTransition = pendingRackTransition;
+    setPendingRackTransition(null);
+    setRackLayoutDirty(false);
+    continueTransition?.();
   };
 
   return (
     <>
-    {!session && <Login />}
+    {!session && !loading && <Login />}
     {session && (
     <DeletionConfirmationProvider>
       <CatalogProvider>
@@ -92,8 +141,24 @@ export default function App() {
           rackLocationFocus={rackLocationFocus}
           onOpenRackLocation={openRackLocation}
           onClearRackLocation={() => setRackLocationFocus(null)}
+          onRackLayoutDirtyChange={setRackLayoutDirty}
+          onRequestRackTransition={requestRackTransition}
         />
       </div>
+      {pendingRackTransition && (
+        <div className="rack-leave-backdrop" onMouseDown={(event) => {
+          if (event.target === event.currentTarget) setPendingRackTransition(null);
+        }}>
+          <section ref={rackPromptRef} className="rack-leave-dialog" role="alertdialog" aria-modal="true" aria-labelledby="rack-leave-title" aria-describedby="rack-leave-message">
+            <h2 id="rack-leave-title">Unsaved rack changes</h2>
+            <p id="rack-leave-message">Your rack overview has unsaved changes. Leave without saving and those changes will be discarded.</p>
+            <div>
+              <button ref={rackPromptCancelRef} type="button" onClick={() => setPendingRackTransition(null)}>Stay here</button>
+              <button type="button" className="rack-leave-confirm" onClick={leaveRackWithoutSaving}>Discard and continue</button>
+            </div>
+          </section>
+        </div>
+      )}
       </CatalogProvider>
     </DeletionConfirmationProvider>
     )}

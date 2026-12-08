@@ -12,6 +12,7 @@ import styles from "./Accounts.module.css";
 import { useAuth } from "../../auth/AuthContext";
 import { loadWarehouses } from "../../data/rackStorage";
 import { useDeletionConfirmation } from "../common/DeletionConfirmation";
+import PageHeading from "../common/PageHeading";
 
 type Role = "Super Admin" | "Admin" | "Member" | "Viewer";
 type Account = {
@@ -294,13 +295,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
           <span>{saveNotice.message}</span>
         </button>
       )}
-      <header className={styles.header}>
-        <p>ACCESS CONTROL</p>
-        <h1>Account Management</h1>
-        <span>
-          Create accounts and control access across the warehouse workspace.
-        </span>
-      </header>
+      <PageHeading className={styles.header} eyebrow="ACCESS CONTROL" title="Account Management" description="Create accounts and control access across the warehouse workspace." />
       <div className={styles.summary}>
         {(["Super Admin", "Admin", "Member", "Viewer"] as Role[]).map(
           (role) => (
