@@ -1614,3 +1614,35 @@ nav em {
 :root[data-platform="android"] .page-wrap {
   padding-bottom: calc(104px + env(safe-area-inset-bottom));
 }
+
+/* Tablet portrait uses the same reachable navigation drawer as phone. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .sidebar,
+  .sidebar.collapsed {
+    position: fixed;
+    z-index: 100;
+    inset: 0 auto 0 0;
+    width: min(300px, 82vw);
+    min-height: 100dvh;
+    padding: calc(24px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+    transform: translateX(-105%);
+    overflow-y: auto;
+  }
+  .app-shell .sidebar.collapsed { width: min(300px, 82vw); flex-basis: auto; padding: calc(24px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom)); }
+  .app-shell.mobile-navigation-open .sidebar { transform: translateX(0); }
+  .sidebar .brand { justify-content: flex-start; margin-bottom: 0; padding: 0 48px 32px 12px; }
+  .sidebar.collapsed .brand > div:last-child,
+  .sidebar.collapsed .workspace-label,
+  .sidebar.collapsed .nav-label,
+  .sidebar.collapsed nav em { display: block; }
+  .sidebar.collapsed nav button,
+  .sidebar nav button { justify-content: flex-start; width: 100%; min-height: 48px; padding: 12px 13px; }
+  .sidebar .collapse-button { display: none; }
+  .mobile-menu-button { display: grid; }
+  .topbar { height: 60px; padding-inline: 16px; }
+  .page-wrap { padding: 20px 18px 28px; }
+}
+
+@media (max-width: 720px) {
+  .app-shell:has(.racksPageFullscreen) .phone-navigation { display: none; }
+}

@@ -103,8 +103,6 @@ export default function Inventory({
         onSelect={selectCategory}
       />
       <Catalog
-        category={category}
-        totalItems={filtered.length}
         loading={loading}
         error={error}
         onRetry={refresh}
@@ -119,14 +117,18 @@ export default function Inventory({
         onPageChange={setPage}
       />
       <aside className={styles.filters}>
-        <WarehouseDD selectedItemCode={selected?.[0] ?? null} locations={locations}
-          value={selectedWarehouseId} loading={locationsLoading} onChange={setSelectedWarehouseId} />
-        <RackDD warehouseId={selectedWarehouseId} locations={locations}
-          onSelect={(location) => selected && onOpenRackLocation({
-            ...location,
-            itemCode: selected[0],
-            itemName: selected[1],
-          })} />
+        <div className={styles.warehouseFilter}>
+          <WarehouseDD selectedItemCode={selected?.[0] ?? null} locations={locations}
+            value={selectedWarehouseId} loading={locationsLoading} onChange={setSelectedWarehouseId} />
+        </div>
+        <div className={styles.rackFilter}>
+          <RackDD warehouseId={selectedWarehouseId} locations={locations}
+            onSelect={(location) => selected && onOpenRackLocation({
+              ...location,
+              itemCode: selected[0],
+              itemName: selected[1],
+            })} />
+        </div>
         {locationsError && <div className={styles.locationError}>{locationsError}</div>}
         {selected && (
           <div className={styles.proceed}>

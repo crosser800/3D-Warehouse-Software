@@ -4,8 +4,6 @@ import Pagination from "./Pagination";
 import type { CatalogDetails, InventoryItem } from "../../data/CatalogContext";
 
 export default function Catalog({
-  category,
-  totalItems,
   loading,
   error,
   onRetry,
@@ -19,8 +17,6 @@ export default function Catalog({
   onSelect,
   onPageChange,
 }: {
-  category: string;
-  totalItems: number;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
@@ -37,10 +33,6 @@ export default function Catalog({
   return (
     <section className={styles.catalog}>
       <div className={styles.catalogHeader}>
-        <div>
-          <h2>{category}</h2>
-          <span>{totalItems} variations found</span>
-        </div>
         <div className={styles.catalogActions}>
           <div className={styles.search}>
             <span>
