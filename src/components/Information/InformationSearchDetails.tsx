@@ -1,4 +1,5 @@
 import Icon from "../Sidebar/Icon";
+import type { ReactNode } from "react";
 import type { ItemStatus } from "../../data/inventorySettings";
 import styles from "../Sidebar/Information.module.css";
 
@@ -14,7 +15,7 @@ export default function InformationSearchDetails({
   selectedStock, onSelectedStockChange, lowStockThreshold, onLowStockThresholdChange,
   badStockQuantity, onBadStockQuantityChange, itemStatus, onItemStatusChange,
   newItemDayThreshold, onNewItemDayThresholdChange, totalWarehouseStock, stockError,
-  savingSettings, canSave, onSave, onOpenInventoryAdjustment,
+  savingSettings, canSave, onSave, onOpenInventoryAdjustment, children,
 }: {
   query: string; onQueryChange: (value: string) => void;
   matches: InformationProduct[]; product: InformationProduct;
@@ -28,8 +29,10 @@ export default function InformationSearchDetails({
   newItemDayThreshold: string; onNewItemDayThresholdChange: (value: string) => void;
   totalWarehouseStock: number; stockError: string; savingSettings: boolean; canSave: boolean;
   onSave: () => void; onOpenInventoryAdjustment: () => void;
+  children?: ReactNode;
 }) {
   return (
+    <>
     <section className={styles.details}>
       <div className={styles.searchBlock}>
         <div className={styles.searchHead}><label>Search Item</label><label>Index</label></div>
@@ -62,6 +65,12 @@ export default function InformationSearchDetails({
         </select></label>
         <label>New Item Day Threshold<input type="number" min="0" value={newItemDayThreshold} onChange={(event) => onNewItemDayThresholdChange(event.target.value)} /></label>
       </div>
+      <div className={styles.actions}>
+        <button onClick={onOpenInventoryAdjustment}>Add / Deduct Inventory</button>
+        <button>Refresh</button>
+        <button className={styles.save} disabled={savingSettings || !canSave} onClick={onSave}>{savingSettings ? "Saving..." : "Save"}</button>
+      </div>
+    </section>
       <div className={styles.summaryArea}>
         <label className={styles.summaryPanel}>Product Summary<textarea value={product.summary} readOnly /></label>
         <div className={styles.stockPanel}>
@@ -71,12 +80,8 @@ export default function InformationSearchDetails({
           ))}</div>
           {stockError && <p role="alert">{stockError}</p>}
         </div>
-        <div className={styles.actions}>
-          <button onClick={onOpenInventoryAdjustment}>Add / Deduct Inventory</button>
-          <button>Refresh</button>
-          <button className={styles.save} disabled={savingSettings || !canSave} onClick={onSave}>{savingSettings ? "Saving..." : "Save"}</button>
-        </div>
+        {children}
       </div>
-    </section>
+    </>
   );
 }

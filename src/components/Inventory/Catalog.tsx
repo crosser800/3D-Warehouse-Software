@@ -1,6 +1,7 @@
 import Icon from "../Sidebar/Icon";
 import styles from "../Sidebar/Inventory.module.css";
 import Pagination from "./Pagination";
+import { useEffect, useRef } from "react";
 import type { CatalogDetails, InventoryItem } from "../../data/CatalogContext";
 
 export default function Catalog({
@@ -16,6 +17,7 @@ export default function Catalog({
   onQueryChange,
   onSelect,
   onPageChange,
+  onColumnCountChange,
 }: {
   loading: boolean;
   error: string | null;
@@ -29,7 +31,22 @@ export default function Catalog({
   onQueryChange: (query: string) => void;
   onSelect: (item: InventoryItem) => void;
   onPageChange: (page: number) => void;
+  onColumnCountChange: (count: number) => void;
 }) {
+  const gridRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const updateColumns = () => {
+      const count = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+      if (count) onColumnCountChange(count);
+    };
+    const observer = new ResizeObserver(updateColumns);
+    observer.observe(grid);
+    updateColumns();
+    return () => observer.disconnect();
+  }, [onColumnCountChange]);
+
   return (
     <section className={styles.catalog}>
       <div className={styles.catalogHeader}>
@@ -55,7 +72,7 @@ export default function Catalog({
       {loading && (
         <div className={styles.catalogNotice}>Loading item codes…</div>
       )}
-      <div className={styles.grid}>
+      <div className={styles.grid} ref={gridRef}>
         {items.map((item) => (
           <button
             className={`${styles.itemCard} ${selected?.[3] === item[3] ? styles.itemSelected : ""}`}

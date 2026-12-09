@@ -155,11 +155,12 @@ export default function Information({ initialProductCode, initialVariationGroupI
         newItemDayThreshold={newItemDayThreshold} onNewItemDayThresholdChange={setNewItemDayThreshold}
         totalWarehouseStock={totalWarehouseStock} stockError={stockError} savingSettings={savingSettings} canSave={canSave}
         onSave={() => void saveGeneralStockSettings()} onOpenInventoryAdjustment={() => setShowInventoryAdjustment(true)}
-      />
-      <InformationImageSection
-        imageUrl={detailsByGroupId[product.groupId]?.imageUrl} productName={product.name}
-        uploadedImage={image} onUpload={upload} onDelete={() => void deleteImage()}
-      />
+      >
+        <InformationImageSection
+          imageUrl={detailsByGroupId[product.groupId]?.imageUrl} productName={product.name}
+          uploadedImage={image} onUpload={upload} onDelete={() => void deleteImage()}
+        />
+      </InformationSearchDetails>
       {showInventoryAdjustment && (
         <AddDeductInventory
           items={products.map(({ code, name }) => ({ code, name }))}

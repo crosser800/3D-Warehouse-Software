@@ -1,17 +1,15 @@
 @layer desktop {
 .information {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(330px, 1fr);
-  gap: 0 20px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
   width: 100%;
 }
 .images {
-  position: sticky;
-  top: 16px;
+  position: static;
 }
-.details,
-.images {
+.details {
   background: #30302e;
   border: 1px solid #484741;
   border-radius: 12px;
@@ -157,9 +155,18 @@
 }
 .summaryArea {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   align-items: stretch;
+}
+.summaryPanel,
+.stockPanel,
+.images {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #484741;
+  border-radius: 8px;
+  background: #292a28;
 }
 .summaryArea label {
   display: flex;
@@ -167,7 +174,7 @@
   gap: 8px;
 }
 .summaryArea textarea {
-  min-height: 190px;
+  min-height: 150px;
   padding: 12px;
   resize: none;
   font:
@@ -176,9 +183,9 @@
 }
 .actions {
   display: flex;
-  grid-column: 1 / -1;
   justify-content: center;
   gap: 10px;
+  margin-top: 20px;
 }
 .actions button {
   min-width: 92px;
@@ -198,8 +205,7 @@
 }
 
 .stockPanel {
-  min-height: 190px;
-  padding: 0;
+  min-height: 0;
 }
 .stockHeading {
   display: flex;
@@ -233,8 +239,8 @@
 .stockList {
   display: flex;
   flex-direction: column;
-  gap: 17px;
-  margin-top: 17px;
+  gap: 12px;
+  margin-top: 12px;
 }
 .stockRow {
   display: grid;
@@ -267,9 +273,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 .imageStage {
-  width: 100%;
+  width: min(100%, 280px);
   display: grid;
   grid-template-columns: 40px 1fr 40px;
   align-items: center;
@@ -278,9 +285,11 @@
   border: 0;
   background: transparent;
   color: #f7f5ed;
-  font-size: 45px;
+  font-size: 32px;
 }
 .preview {
+  width: 100%;
+  max-width: 200px;
   aspect-ratio: 1/1;
   border: 1px solid #6b675a;
   border-radius: 8px;
@@ -312,9 +321,9 @@
   color: #aaa79d;
 }
 .thumbnail {
-  width: 92px;
-  height: 92px;
-  margin: 17px 0;
+  width: 64px;
+  height: 64px;
+  margin: 10px 0;
   background: #43423d;
   border: 1px solid #625e52;
   border-radius: 6px;
@@ -338,6 +347,9 @@
   padding: 0 16px;
   display: flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
   font: 600 12px "Montserrat", sans-serif !important;
   cursor: pointer;
 }
@@ -363,10 +375,15 @@
   border-color: #e7bcbc;
   color: #9a3030;
 }
-:global(:root[data-theme="light"]) .details,
-:global(:root[data-theme="light"]) .images {
+:global(:root[data-theme="light"]) .details {
   background-color: #fff;
   color: #242424;
+  border-color: #e8e1cf;
+}
+:global(:root[data-theme="light"]) .summaryPanel,
+:global(:root[data-theme="light"]) .stockPanel,
+:global(:root[data-theme="light"]) .images {
+  background: #fffaf0;
   border-color: #e8e1cf;
 }
 :global(:root[data-theme="light"]) .searchBlock {
@@ -415,10 +432,15 @@
   color: #242424;
   border-color: #d7ad35;
 }
-:global(:root[data-theme="dark"]) .details,
-:global(:root[data-theme="dark"]) .images {
+:global(:root[data-theme="dark"]) .details {
   background: #242524;
   color: #f5f5f2;
+  border-color: #45443c;
+}
+:global(:root[data-theme="dark"]) .summaryPanel,
+:global(:root[data-theme="dark"]) .stockPanel,
+:global(:root[data-theme="dark"]) .images {
+  background: #242524;
   border-color: #45443c;
 }
 :global(:root[data-theme="dark"]) .search input,
@@ -434,4 +456,33 @@
 
 .actions button {
   font: 600 12px "Montserrat", sans-serif !important;
+}
+
+@media (max-width: 720px) {
+  .information {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 16px;
+  }
+  .information > header { grid-column: 1; grid-row: 1; margin-bottom: 0; }
+  .details {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .summaryArea {
+    grid-column: 1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .images { grid-row: 1; }
+  .summaryPanel { grid-row: 2; }
+  .stockPanel { grid-row: 3; }
+  .imageStage {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 900px) {
+  .summaryArea { gap: 12px; }
 }

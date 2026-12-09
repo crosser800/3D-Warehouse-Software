@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Menu } from "lucide-react";
 import styles from "./MainContent.module.css";
 import Icon from "../Sidebar/Icon";
 import Home from "../Sidebar/Home";
@@ -103,8 +104,8 @@ export default function MainContent({
   return (
     <main className={`${styles.mainContent} main-content`}>
       <header className="topbar">
-        <button className="mobile-menu-button" onClick={onOpenNavigation} aria-label="Open navigation">
-          <span /><span /><span />
+        <button type="button" className="mobile-menu-button" onClick={onOpenNavigation} aria-label="Open navigation">
+          <Menu size={22} strokeWidth={2.2} aria-hidden="true" />
         </button>
         <div className="crumb">
           Workspace <b>/</b> <strong>{active}</strong>

@@ -38,16 +38,8 @@ export default function Inventory({
   const [selectedWarehouseId, setSelectedWarehouseId] = useState("");
   const [locationsLoading, setLocationsLoading] = useState(false);
   const [locationsError, setLocationsError] = useState("");
-  const [perPage, setPerPage] = useState(() => window.matchMedia("(max-width: 1100px)").matches ? 8 : 10);
-  useEffect(() => {
-    const tablet = window.matchMedia("(max-width: 1100px)");
-    const updatePageSize = () => {
-      setPerPage(tablet.matches ? 8 : 10);
-      setPage(1);
-    };
-    tablet.addEventListener("change", updatePageSize);
-    return () => tablet.removeEventListener("change", updatePageSize);
-  }, []);
+  const [columns, setColumns] = useState(4);
+  const perPage = columns * 3;
   const filtered = useMemo(
     () =>
       items
@@ -60,6 +52,9 @@ export default function Inventory({
     [category, items, query],
   );
   const pages = Math.max(1, Math.ceil(filtered.length / perPage));
+  useEffect(() => {
+    if (page > pages) setPage(pages);
+  }, [page, pages]);
   const visible = filtered.slice((page - 1) * perPage, page * perPage);
 
   useEffect(() => {
@@ -115,6 +110,7 @@ export default function Inventory({
         onQueryChange={updateQuery}
         onSelect={setSelected}
         onPageChange={setPage}
+        onColumnCountChange={setColumns}
       />
       <aside className={styles.filters}>
         <div className={styles.warehouseFilter}>
