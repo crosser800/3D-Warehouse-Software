@@ -23,7 +23,7 @@ import { createRackModel } from "./createRackModel";
 import RackConfiguration from "./RackConfiguration";
 import SceneObjectConfiguration from "./SceneObjectConfiguration";
 import { createWarehouseSceneObject, disposeWarehouseSceneObject, type WarehouseSceneObject } from "./warehouseSceneObjects";
-import { ClipboardPaste, Copy, Info, Lock, MousePointer2, Move3d, Redo2, RotateCw, Trash2, Undo2, Unlock } from "lucide-react";
+import { ClipboardPaste, Copy, Lock, MousePointer2, Move3d, Redo2, RotateCw, Trash2, Undo2, Unlock } from "lucide-react";
 import RackOverviewToolbar from "./RackOverviewToolbar";
 import RackViewCube from "./RackViewCube";
 import { useDeletionConfirmation } from "../../common/DeletionConfirmation";
@@ -83,7 +83,6 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const selectedSlotRef = useRef<{ rackName: string; slotKey: string } | null>(null);
   const editModeRef = useRef(false);
   const [view, setView] = useState<RackView>("Isometric");
-  const [showControlsHint, setShowControlsHint] = useState(false);
   const [overviewFullscreen, setOverviewFullscreen] = useState(false);
   useEffect(() => {
     if (!overviewFullscreen) return;
@@ -1890,15 +1889,6 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
           />
         )}
         <div className={styles.viewDescription}>{viewDescriptions[view]}</div>
-        <button type="button" className={styles.controlsHintToggle}
-          onClick={() => setShowControlsHint((visible) => !visible)}
-          aria-label={showControlsHint ? "Hide navigation help" : "Show navigation help"}
-          aria-expanded={showControlsHint}>
-          <Info size={16} aria-hidden="true" />
-        </button>
-        <div className={`${styles.controls} ${showControlsHint ? styles.controlsHintVisible : ""}`}>
-          Drag to orbit / Pinch to zoom / Two-finger drag to pan (mouse: scroll / right-drag)
-        </div>
         </div>
       </section>
     </div>
