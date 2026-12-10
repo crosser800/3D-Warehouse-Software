@@ -52,18 +52,18 @@ export default function InformationSearchDetails({
         {catalogError && <p role="alert">{catalogError}</p>}
       </div>
       <div className={styles.formGrid}>
-        <label>Product Code<input value={product.code} readOnly /></label>
-        <label className={styles.wide}>Product Name<input value={product.name} readOnly /></label>
-        <label>Warehouse<select value={selectedWarehouse} onChange={(event) => onWarehouseChange(event.target.value)}>{productStocks.map((stock) => <option key={stock.name}>{stock.name}</option>)}</select></label>
-        <label>Category<input value={product.category} readOnly /></label>
-        <label>Stocks<input type="number" min="0" value={selectedStock} onChange={(event) => onSelectedStockChange(event.target.value)} /></label>
-        <label>Stock Type<input value={product.type} readOnly /></label>
-        <label>Low Stock Threshold<input type="number" min="0" value={lowStockThreshold} onChange={(event) => onLowStockThresholdChange(event.target.value)} /></label>
-        <label>Bad Stocks<input type="number" min="0" value={badStockQuantity} onChange={(event) => onBadStockQuantityChange(event.target.value)} /></label>
-        <label>Status<select value={itemStatus} onChange={(event) => onItemStatusChange(event.target.value as ItemStatus)}>
+        <label className={styles.productCode}>Product<input value={product.code} readOnly /></label>
+        <label className={styles.productName}>Product Name<input value={product.name} readOnly /></label>
+        <label className={styles.productWarehouse}>Warehouse<select value={selectedWarehouse} onChange={(event) => onWarehouseChange(event.target.value)}>{productStocks.map((stock) => <option key={stock.name}>{stock.name}</option>)}</select></label>
+        <label className={styles.productCategory}>Category<input value={product.category} readOnly /></label>
+        <label className={styles.productStocks}>Stocks<input type="number" min="0" value={selectedStock} onChange={(event) => onSelectedStockChange(event.target.value)} /></label>
+        <label className={styles.productBadStocks}>Bad Stocks<input type="number" min="0" value={badStockQuantity} onChange={(event) => onBadStockQuantityChange(event.target.value)} /></label>
+        <label className={styles.productStockType}>Stock Type<input value={product.type} readOnly /></label>
+        <label className={styles.productLowThreshold}>Low Stock Threshold<input type="number" min="0" value={lowStockThreshold} onChange={(event) => onLowStockThresholdChange(event.target.value)} /></label>
+        <label className={styles.productStatus}>Status<select value={itemStatus} onChange={(event) => onItemStatusChange(event.target.value as ItemStatus)}>
           <option>Active</option><option>Inactive</option><option>New</option><option>Low Stock</option><option>No Stock</option><option>Phased Out</option><option>On Hold</option>
         </select></label>
-        <label>New Item Day Threshold<input type="number" min="0" value={newItemDayThreshold} onChange={(event) => onNewItemDayThresholdChange(event.target.value)} /></label>
+        <label className={styles.productNewThreshold}>New Item Day Threshold<input type="number" min="0" value={newItemDayThreshold} onChange={(event) => onNewItemDayThresholdChange(event.target.value)} /></label>
       </div>
       <div className={styles.actions}>
         <button onClick={onOpenInventoryAdjustment}>Add / Deduct Inventory</button>

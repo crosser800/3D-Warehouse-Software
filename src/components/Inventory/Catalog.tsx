@@ -1,5 +1,5 @@
-import Icon from "../Sidebar/Icon";
 import styles from "../Sidebar/Inventory.module.css";
+import Icon from "../Sidebar/Icon";
 import Pagination from "./Pagination";
 import { useEffect, useRef } from "react";
 import type { CatalogDetails, InventoryItem } from "../../data/CatalogContext";
@@ -10,11 +10,9 @@ export default function Catalog({
   onRetry,
   items,
   detailsByGroupId,
-  query,
   page,
   pages,
   selected,
-  onQueryChange,
   onSelect,
   onPageChange,
   onColumnCountChange,
@@ -24,11 +22,9 @@ export default function Catalog({
   onRetry: () => void;
   items: readonly InventoryItem[];
   detailsByGroupId: Record<string, CatalogDetails>;
-  query: string;
   page: number;
   pages: number;
   selected: InventoryItem | null;
-  onQueryChange: (query: string) => void;
   onSelect: (item: InventoryItem) => void;
   onPageChange: (page: number) => void;
   onColumnCountChange: (count: number) => void;
@@ -49,21 +45,6 @@ export default function Catalog({
 
   return (
     <section className={styles.catalog}>
-      <div className={styles.catalogHeader}>
-        <div className={styles.catalogActions}>
-          <div className={styles.search}>
-            <span>
-              <Icon name="search" size={17} />
-            </span>
-            <input
-              value={query}
-              onChange={(event) => onQueryChange(event.target.value)}
-              placeholder="Search SKU or item name..."
-            />
-            <button onClick={() => onQueryChange("")}>Clear</button>
-          </div>
-        </div>
-      </div>
       {error && (
         <div className={styles.catalogNotice} role="alert">
           {error} <button onClick={onRetry}>Retry</button>

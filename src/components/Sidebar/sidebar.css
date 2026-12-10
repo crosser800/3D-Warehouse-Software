@@ -10,7 +10,7 @@
 }
 .mobile-close-button { display: none; }
 
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .sidebar,
   .sidebar.collapsed {
     position: fixed;
@@ -396,7 +396,7 @@ nav button.active {
 }
 
 /* Smartphone navigation is a drawer; keep these overrides last. */
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .sidebar,
   .sidebar.collapsed {
     position: fixed;

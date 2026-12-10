@@ -12,7 +12,7 @@
   --z-modal: 40;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  row-gap: 0;
+  row-gap: 12px;
   min-height: calc(100dvh - 125px);
   width: 100%;
 }
@@ -1743,6 +1743,21 @@
   white-space: nowrap;
   pointer-events: none;
 }
+.controlsHintToggle {
+  position: absolute;
+  z-index: var(--z-canvas-ui);
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid #59615e;
+  border-radius: 50%;
+  background: #1d201fdd;
+  color: #d7ad35;
+}
 .selectionLegend {
   position: absolute;
   left: 25px;
@@ -1844,7 +1859,7 @@
     700 18px Manrope,
     sans-serif;
 }
-.selectedSlotSummary { min-width: 270px; }
+.selectedSlotSummary { min-width: 270px; bottom: 18px; }
 .selectedSlotSummary strong {
   margin: 5px 0 7px;
   color: #ffd43b;
@@ -1869,10 +1884,17 @@
 }
 .controls {
   top: auto;
-  right: 24px;
+  display: none;
+  right: 64px;
   bottom: 18px;
   left: auto;
   transform: none;
+  max-width: calc(100% - 96px);
+  white-space: normal;
+  line-height: 1.4;
+}
+.controls.controlsHintVisible {
+  display: block;
 }
 .overview {
   padding: 24px;
@@ -2336,6 +2358,117 @@
   .viewDescription { bottom: 12px; max-width: calc(100% - 130px); font-size: 10px; text-align: center; }
 }
 
+@media (max-width: 1024px) {
+  .hoverLabel.selectedSlotSummary {
+    width: min(70vw, 189px);
+    min-width: 0;
+    max-width: 70%;
+    bottom: 18px;
+    padding: 10px 12px;
+  }
+  .selectedSlotSummary span { font-size: 8px; }
+  .selectedSlotSummary strong { font-size: 21px; }
+  .selectedSlotSummary small { font-size: 9px; }
+  .viewDescription,
+  .controls { font-size: 8px; }
+  .viewDescription { max-width: 70%; white-space: normal; text-align: center; }
+  .controls { max-width: 70%; padding: 7px 9px; line-height: 1.3; }
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .overviewToolbar {
+    display: grid;
+    grid-template-columns: repeat(10, 28px);
+    width: fit-content;
+    max-width: calc(100% - 16px);
+    justify-content: center;
+    gap: 3px;
+    padding: 4px;
+  }
+  .racksPage .overviewToolbar button {
+    flex: none;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .opacityControl {
+    grid-column: 1 / 5;
+    grid-row: 2;
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    font-size: 9px;
+  }
+  .opacityControl input { width: 40px; }
+  .opacityControl small { min-width: 22px; font-size: 9px; }
+  .toolbarTransform {
+    grid-column: 5 / -1;
+    grid-row: 2;
+    gap: 2px;
+    margin-left: 0;
+    padding-left: 3px;
+  }
+  .toolbarTransform label { gap: 2px; font-size: 9px; }
+  .toolbarTransform input { width: 26px; height: 28px; min-height: 28px; padding: 1px 2px; font-size: 10px; }
+}
+
+@media (max-width: 900px) and (max-height: 600px) and (orientation: landscape) {
+  .roHeaderMain { padding: 6px 10px; }
+  .roActions {
+    display: grid;
+    grid-template-columns: minmax(130px, 2fr) minmax(110px, 1.4fr) minmax(76px, .8fr) minmax(100px, 1fr) 38px;
+    align-items: stretch;
+    gap: 5px;
+  }
+  .roActions .itemSearchArea { grid-column: 1; grid-row: 1; width: 100%; }
+  .roActions .itemSearchField { height: 40px; }
+  .roActions .roFilters,
+  .roActions .roActionButtons { display: contents; }
+  .roActions .headerView { grid-column: 2; grid-row: 1; width: 100%; }
+  .roActions .headerView .viewSelect { width: 100%; height: 40px; }
+  .roActions .editButton { grid-column: 3; grid-row: 1; width: 100%; min-height: 40px; height: 40px; padding-inline: 4px; font-size: 10px; }
+  .roActions .addObjectMenu { grid-column: 4; grid-row: 1; width: 100%; }
+  .roActions .addRackButton { width: 100%; min-height: 40px; height: 40px; justify-content: center; gap: 3px; padding-inline: 4px; font-size: 10px; }
+  .roActions .fullscreenButton { grid-column: 5; grid-row: 1; width: 38px; height: 40px; min-height: 40px; }
+}
+
+@media (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
+  .overviewToolbar {
+    display: flex;
+    flex-wrap: nowrap;
+    width: fit-content;
+    max-width: calc(100% - 24px);
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 4px;
+    transform: none;
+  }
+  .racksPage .overviewToolbar button {
+    flex: none;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    min-height: 28px;
+  }
+  .opacityControl {
+    justify-content: center;
+    gap: 3px;
+    padding: 0;
+    font-size: 9px;
+  }
+  .opacityControl input { width: 42px; }
+  .opacityControl small { min-width: 22px; font-size: 9px; }
+  .toolbarTransform {
+    flex-wrap: nowrap;
+    gap: 2px;
+    margin-left: 0;
+    padding-left: 3px;
+  }
+  .toolbarTransform label { gap: 2px; font-size: 8px; }
+  .toolbarTransform input { width: 24px; height: 28px; min-height: 28px; padding: 1px 2px; font-size: 9px; }
+}
+
 @media (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
   .canvas { min-height: clamp(420px, 58svh, 680px); }
 }
@@ -2345,4 +2478,24 @@
   .roTitle h2 { font-size: 17px; }
   .overviewToolbar { margin-block: 6px; }
   .canvas { min-height: 190px; }
+}
+
+@media (max-width: 720px), (min-width: 721px) and (max-width: 1024px) and (orientation: portrait) {
+  .roHeaderMain .roActions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .roActions .itemSearchArea { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+  .roActions .itemSearchField { height: 44px; }
+  .roActions .itemSearchResults { width: 100%; }
+  .roActions .roFilters,
+  .roActions .roActionButtons { display: contents; }
+  .roActions .headerView { grid-column: 1; grid-row: 2; width: 100%; }
+  .roActions .headerView .viewSelect { width: 100%; height: 44px; }
+  .roActions .editButton { grid-column: 2; grid-row: 2; width: 100%; padding-inline: 4px; }
+  .roActions .addObjectMenu { grid-column: 3; grid-row: 2; width: 100%; }
+  .roActions .addRackButton { width: 100%; justify-content: center; gap: 3px; padding-inline: 4px; }
+  .roActions .fullscreenButton { grid-column: 4; grid-row: 2; width: 40px; height: 44px; }
 }

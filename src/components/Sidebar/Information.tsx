@@ -141,7 +141,7 @@ export default function Information({ initialProductCode, initialVariationGroupI
 
   return (
     <div className={styles.information}>
-      <PageHeading eyebrow="PRODUCT DETAILS" title="Product Information" description="View and manage product details, stock levels, and images." />
+      <PageHeading className={styles.pageHeading} eyebrow="PRODUCT DETAILS" title="Product Information" description="View and manage product details, stock levels, and images." />
       <InformationSearchDetails
         query={query} onQueryChange={setQuery} matches={matches} product={product}
         productIndex={products.findIndex((item) => item.groupId === product.groupId) + 1}

@@ -1,4 +1,4 @@
-import { House, Package, Layers3, Menu } from "lucide-react";
+import { House, Package, Layers3, Menu, Info, Clock3, UsersRound, Settings } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import warehouseLogo from "./assets/Logo-Yellow.png";
@@ -130,6 +130,18 @@ export default function App() {
             </button>
           ))}
           <button onClick={() => setMobileNavigationOpen(true)} aria-expanded={mobileNavigationOpen}><Menu size={22} aria-hidden="true" /><span>More</span></button>
+        </nav>
+        <nav className="tablet-navigation" aria-label="Main destinations">
+          {[
+            { name: "Home", icon: House }, { name: "Inventory", icon: Package },
+            { name: "Racks", icon: Layers3 }, { name: "Information", icon: Info },
+            { name: "History", icon: Clock3 }, { name: "Accounts", icon: UsersRound },
+            { name: "Settings", icon: Settings },
+          ].map(({ name, icon: Icon }) => (
+            <button key={name} className={active === name ? "active" : ""} aria-current={active === name ? "page" : undefined} onClick={() => selectSection(name)}>
+              <Icon size={20} aria-hidden="true" /><span>{name}</span>
+            </button>
+          ))}
         </nav>
         <MainContent
           active={active}

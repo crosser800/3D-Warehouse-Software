@@ -12,6 +12,7 @@ import WarehouseDD from "./WarehouseDD";
 import { useAuth } from "../../auth/AuthContext";
 import { loadItemRackLocations, type ItemRackLocation, type RackLocationFocus } from "../../data/rackStorage";
 import PageHeading from "../common/PageHeading";
+import Icon from "../Sidebar/Icon";
 
 export default function Inventory({
   onProceed,
@@ -103,16 +104,21 @@ export default function Inventory({
         onRetry={refresh}
         items={visible}
         detailsByGroupId={detailsByGroupId}
-        query={query}
         page={page}
         pages={pages}
         selected={selected}
-        onQueryChange={updateQuery}
         onSelect={setSelected}
         onPageChange={setPage}
         onColumnCountChange={setColumns}
       />
       <aside className={styles.filters}>
+        <div className={styles.searchFilter}>
+          <div className={styles.search}>
+            <span><Icon name="search" size={17} /></span>
+            <input value={query} onChange={(event) => updateQuery(event.target.value)} placeholder="Search SKU or item name..." aria-label="Search SKU or item name" />
+            <button onClick={() => updateQuery("")}>Clear</button>
+          </div>
+        </div>
         <div className={styles.warehouseFilter}>
           <WarehouseDD selectedItemCode={selected?.[0] ?? null} locations={locations}
             value={selectedWarehouseId} loading={locationsLoading} onChange={setSelectedWarehouseId} />

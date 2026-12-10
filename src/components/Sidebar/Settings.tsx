@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   Check,
+  ChevronDown,
   Database,
   FolderPlus,
   HardDrive,
@@ -163,8 +164,8 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
     <div className={styles.settings}>
       <PageHeading className={styles.header} eyebrow="WORKSPACE CONFIGURATION" title="Settings" description="Manage catalog categories, warehouses, synchronization, and storage usage." />
       <div className={styles.layout}>
-        <section className={styles.card}>
-          <div className={styles.cardTitle}>
+        <details className={styles.card} open>
+          <summary className={styles.cardTitle}>
             <span className={styles.titleIcon}>
               <FolderPlus size={18} />
             </span>
@@ -172,7 +173,9 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <h2>Category settings</h2>
               <p>Add and organize catalog categories.</p>
             </div>
-          </div>
+            <ChevronDown className={styles.disclosureIcon} size={18} aria-hidden="true" />
+          </summary>
+          <div className={styles.cardBody}>
           <div className={styles.addRow}>
             <input
               value={categoryName}
@@ -194,9 +197,10 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <option key={category}>{category}</option>
             ))}
           </select>
-        </section>
-        <section className={styles.card}>
-          <div className={styles.cardTitle}>
+          </div>
+        </details>
+        <details className={styles.card} open>
+          <summary className={styles.cardTitle}>
             <span className={styles.titleIcon}>
               <Server size={18} />
             </span>
@@ -204,7 +208,9 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <h2>Warehouse settings</h2>
               <p>Add warehouses used by your stock records.</p>
             </div>
-          </div>
+            <ChevronDown className={styles.disclosureIcon} size={18} aria-hidden="true" />
+          </summary>
+          <div className={styles.cardBody}>
           <div className={styles.addRow}>
             <input
               value={warehouseName}
@@ -233,9 +239,10 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
           )}
           {isSuperAdmin && selectedWarehouse && <button className={styles.danger} onClick={() => void deleteSelectedWarehouse()}>Remove warehouse</button>}
           {warehouseError && <div className={styles.selectionNote}>{warehouseError}</div>}
-        </section>
-        <section className={`${styles.card} ${styles.syncCard}`}>
-          <div className={styles.cardTitle}>
+          </div>
+        </details>
+        <details className={`${styles.card} ${styles.syncCard}`} open>
+          <summary className={styles.cardTitle}>
             <span className={styles.titleIcon}>
               <RefreshCw size={18} />
             </span>
@@ -243,7 +250,9 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <h2>Sync control</h2>
               <p>Refresh catalog data from the connected catalog API.</p>
             </div>
-          </div>
+            <ChevronDown className={styles.disclosureIcon} size={18} aria-hidden="true" />
+          </summary>
+          <div className={styles.cardBody}>
           <div className={styles.syncBody}>
             <div>
               <strong>Catalog synchronization</strong>
@@ -272,15 +281,18 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
             <Database size={15} /> Products, variations, categories, and images
             will be refreshed.
           </div>
-        </section>
-        <section className={styles.card}>
-          <div className={styles.cardTitle}>
+          </div>
+        </details>
+        <details className={styles.card} open>
+          <summary className={styles.cardTitle}>
             <span className={styles.titleIcon}><Palette size={18} /></span>
             <div>
               <h2>Rack slot colors</h2>
               <p>Colors used for each slot state in the rack overview.</p>
             </div>
-          </div>
+            <ChevronDown className={styles.disclosureIcon} size={18} aria-hidden="true" />
+          </summary>
+          <div className={styles.cardBody}>
           <div className={styles.rackHoverSetting}>
             <input type="checkbox" aria-label="Enable rack hover highlight" checked={rackHoverHighlight} onChange={(event) => updateRackHoverHighlight(event.target.checked)} />
             <label><strong>Highlight rack on hover</strong><small>Show a colored outline around the rack under the pointer in Rack overview.</small></label>
@@ -298,9 +310,10 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               {savingSlotColors ? "Saving..." : "Save colors"}
             </button>
           </div>
-        </section>
-        <section className={styles.card}>
-          <div className={styles.cardTitle}>
+          </div>
+        </details>
+        <details className={styles.card} open>
+          <summary className={styles.cardTitle}>
             <span className={styles.titleIcon}>
               <HardDrive size={18} />
             </span>
@@ -308,7 +321,9 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
               <h2>Storage usage</h2>
               <p>Files stored in the racks and accounts Supabase project.</p>
             </div>
-          </div>
+            <ChevronDown className={styles.disclosureIcon} size={18} aria-hidden="true" />
+          </summary>
+          <div className={styles.cardBody}>
           <div className={styles.metric}>
             <div>
               <span>Storage used</span>
@@ -319,8 +334,9 @@ export default function Settings({ onHome: _onHome }: { onHome: () => void }) {
             </div>
             <small>{storage ? `${formatBytes(storage.usedBytes)} of 1 GB included · ${storage.objectCount.toLocaleString()} files` : storageLoading ? "Loading Storage usage…" : storageError || "Storage usage unavailable"}</small>
           </div>
-          <a href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noreferrer">View plan quota and billing usage in Supabase</a>
-        </section>
+          <a className={styles.planLink} href="https://supabase.com/dashboard/org/_/usage" target="_blank" rel="noreferrer">View plan quota and billing usage in Supabase</a>
+          </div>
+        </details>
       </div>
     </div>
   );
