@@ -11,7 +11,7 @@ import { DeletionConfirmationProvider } from "./components/common/DeletionConfir
 import type { RackLocationFocus } from "./data/rackStorage";
 
 export default function App() {
-  const { session, loading } = useAuth();
+  const { session, loading, permissions } = useAuth();
   const [showLoginIntro, setShowLoginIntro] = useState(false);
   const [introLeaving, setIntroLeaving] = useState(false);
   const [active, setActive] = useState("Home");
@@ -124,7 +124,7 @@ export default function App() {
           onClose={() => setMobileNavigationOpen(false)}
         />
         <nav className="phone-navigation" aria-label="Main destinations">
-          {[{ name: "Home", icon: House }, { name: "Inventory", icon: Package }, { name: "Racks", icon: Layers3 }].map(({ name, icon: Icon }) => (
+          {[{ name: "Home", icon: House }, { name: "Inventory", icon: Package }, { name: "Racks", icon: Layers3 }].filter(({ name }) => permissions.includes(name)).map(({ name, icon: Icon }) => (
             <button key={name} className={active === name ? "active" : ""} aria-current={active === name ? "page" : undefined} onClick={() => selectSection(name)}>
               <Icon size={22} aria-hidden="true" /><span>{name}</span>
             </button>
@@ -137,7 +137,7 @@ export default function App() {
             { name: "Racks", icon: Layers3 }, { name: "Information", icon: Info },
             { name: "History", icon: Clock3 }, { name: "Accounts", icon: UsersRound },
             { name: "Settings", icon: Settings },
-          ].map(({ name, icon: Icon }) => (
+          ].filter(({ name }) => permissions.includes(name)).map(({ name, icon: Icon }) => (
             <button key={name} className={active === name ? "active" : ""} aria-current={active === name ? "page" : undefined} onClick={() => selectSection(name)}>
               <Icon size={20} aria-hidden="true" /><span>{name}</span>
             </button>

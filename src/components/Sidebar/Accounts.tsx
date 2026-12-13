@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import {
   Eye,
   EyeOff,
@@ -32,30 +32,13 @@ const permissions = [
   "Accounts",
   "Settings",
 ];
-const seed: Account[] = [
-  {
-    id: "seed-warehouseb",
-    username: "warehouseb",
-    displayName: "Warehouse B Admin",
-    role: "Admin",
-    warehouses: ["Warehouse B"],
-    permissions: ["Home", "Inventory", "Racks", "Information"],
-  },
-  {
-    id: "seed-admin",
-    username: "admin",
-    displayName: "System Administrator",
-    role: "Super Admin",
-    warehouses: [],
-    permissions,
-  },
-];
+const emptyAccount: Account = { id: "", username: "", displayName: "Select an account", role: "Member", warehouses: [], permissions: [] };
 
 export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
   const confirmDelete = useDeletionConfirmation();
   const { session } = useAuth();
-  const [accounts, setAccounts] = useState(seed);
-  const [selectedId, setSelectedId] = useState("seed-warehouseb");
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [selectedId, setSelectedId] = useState("");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -69,7 +52,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     return () => window.clearTimeout(timer);
   }, [saveNotice]);
   const selected =
-    accounts.find((account) => account.id === selectedId) ?? accounts[0];
+    accounts.find((account) => account.id === selectedId) ?? accounts[0] ?? emptyAccount;
   const [draft, setDraft] = useState({
     username: selected.username,
     displayName: selected.displayName,
@@ -77,7 +60,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     role: selected.role,
     password: "",
   });
-  useEffect(() => {
+  const loadAccountsEffect = useEffectEvent(() => {
     const url = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
     const key = import.meta.env.VITE_HISTORY_SUPABASE_KEY as string | undefined;
     if (!url || !key || !session?.access_token) {
@@ -95,7 +78,11 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
       .then(async (response) => {
         if (!response.ok)
           throw new Error(`Could not load accounts (${response.status}).`);
-        return response.json();
+        const profiles = await response.json();
+        const access = await fetch(`${url}/rest/v1/user_permissions?select=user_id,permission_name`, { headers });
+        if (!access.ok) throw new Error("Could not load account permissions.");
+        const permissions = await access.json() as { user_id: string; permission_name: string }[];
+        return profiles.map((profile: { id: string }) => ({ ...profile, permissions: permissions.filter((row) => row.user_id === profile.id).map((row) => row.permission_name) }));
       })
       .then(
         (
@@ -105,6 +92,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
             display_name: string | null;
             role: string;
             warehouse_names: string[] | null;
+            permissions: string[];
           }[],
         ) => {
           const mapped = profiles.map((profile) => ({
@@ -121,7 +109,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
                     : ("Member" as Role),
             warehouses: profile.warehouse_names || [],
             permissions:
-              profile.role === "super_admin" ? permissions : ["Home"],
+              profile.role === "super_admin" ? permissions : profile.permissions,
           }));
           if (mapped.length) {
             setAccounts(mapped);
@@ -142,15 +130,17 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
         ),
       )
       .finally(() => setLoading(false));
-  }, [session]);
-  useEffect(() => {
+  });
+  useEffect(() => loadAccountsEffect(), [session?.user.id]);
+  const loadWarehousesEffect = useEffectEvent(() => {
     if (!session?.access_token) return;
     loadWarehouses(session.access_token)
       .then((rows) => setWarehouses(rows.map((warehouse) => warehouse.name)))
       .catch((reason: unknown) =>
         setLoadError(reason instanceof Error ? reason.message : "Could not load warehouse access points."),
       );
-  }, [session?.access_token]);
+  });
+  useEffect(() => loadWarehousesEffect(), [session?.user.id]);
   const choose = (account: Account) => {
     setSelectedId(account.id);
     setDraft({
@@ -166,6 +156,8 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     value: string,
   ) => setDraft((current) => ({ ...current, [field]: value }));
   const save = async () => {
+    if (!selected.id || savingAccess) return;
+    if (!selected.id.startsWith("local-") && draft.password) { setSaveNotice({ type: "error", message: "Use Set password to apply the new password separately." }); return; }
     if (selected.id.startsWith("local-")) {
       if (!session?.access_token) {
         setSaveNotice({ type: "error", message: "Sign in as a super admin to create accounts." });
@@ -183,7 +175,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
         const response = await fetch(`${url}/functions/v1/create-account`, {
           method: "POST",
           headers: { apikey: key, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ ...draft, warehouses: selected.warehouses }),
+          body: JSON.stringify({ ...draft, warehouses: selected.warehouses, permissions: selected.permissions }),
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || `Could not create account (${response.status}).`);
@@ -194,7 +186,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
           displayName: profile.display_name || profile.username,
           role: profile.role === "super_admin" ? "Super Admin" : profile.role === "admin" ? "Admin" : profile.role === "viewer" ? "Viewer" : "Member",
           warehouses: profile.warehouse_names || [],
-          permissions: profile.role === "super_admin" ? permissions : ["Home"],
+          permissions: profile.role === "super_admin" ? permissions : profile.permissions,
         };
         setAccounts((current) => current.map((account) => account.id === selected.id ? created : account));
         setSelectedId(created.id);
@@ -209,18 +201,6 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
       }
       return;
     }
-    setAccounts((current) =>
-      current.map((account) =>
-        account.id === selected.id
-          ? {
-              ...account,
-              username: draft.username,
-              displayName: draft.displayName,
-              role: draft.role,
-            }
-          : account,
-      ),
-    );
     if (!session?.access_token || selected.id.startsWith("local-")) return;
     const url = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
     const key = import.meta.env.VITE_HISTORY_SUPABASE_KEY as string | undefined;
@@ -228,20 +208,22 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     setSavingAccess(true);
     setLoadError("");
     try {
-      const response = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(selected.id)}`, {
-        method: "PATCH",
+      const response = await fetch(`${url}/rest/v1/rpc/save_account_profile`, {
+        method: "POST",
         headers: {
           apikey: key,
           Authorization: `Bearer ${session.access_token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ warehouse_names: selected.warehouses }),
+        body: JSON.stringify({ target: selected.id, username: draft.username.trim(), display_name: draft.displayName.trim(), account_role: draft.role === "Super Admin" ? "super_admin" : draft.role.toLowerCase(), warehouse_names: selected.warehouses, permissions: selected.permissions }),
       });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
         throw new Error(body?.message || `Could not save warehouse access (${response.status}).`);
       }
-      setSaveNotice({ type: "success", message: "Account access saved successfully." });
+      const profile = await response.json();
+      setAccounts((current) => current.map((account) => account.id === selected.id ? { ...account, username: profile.username, displayName: profile.display_name, role: draft.role } : account));
+      setSaveNotice({ type: "success", message: "Account details and access saved." });
     } catch (reason) {
       const message = reason instanceof Error ? reason.message : "Could not save warehouse access.";
       setLoadError(message);
@@ -282,9 +264,37 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
     setSelectedId(account.id);
     setDraft({ username: "", displayName: "", email: "", role: "Member", password: "" });
   };
+  const manageAccount = async (action: "delete" | "set-password") => {
+    if (!session?.access_token) throw new Error("Sign in again.");
+    const url = import.meta.env.VITE_HISTORY_SUPABASE_URL;
+    const key = import.meta.env.VITE_HISTORY_SUPABASE_KEY;
+    const response = await fetch(`${url}/functions/v1/manage-account`, {
+      method: "POST", headers: { apikey: key, Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ action, id: selected.id, ...(action === "set-password" ? { password: draft.password } : {}) }),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Account operation failed.");
+  };
+  const setPassword = async () => {
+    setSavingAccess(true);
+    try {
+      await manageAccount("set-password");
+      edit("password", "");
+      setSaveNotice({ type: "success", message: "Password changed." });
+    } catch (error) { setSaveNotice({ type: "error", message: error instanceof Error ? error.message : "Password change failed." }); }
+    finally { setSavingAccess(false); }
+  };
   const deleteAccount = async () => {
     if (!await confirmDelete({ title: "Delete account?", message: `Delete the account “${selected.username}”? This action cannot be undone.`, confirmLabel: "Delete account" })) return;
-    setAccounts((current) => current.filter((account) => account.id !== selected.id));
+    setSavingAccess(true);
+    try {
+      if (!selected.id.startsWith("local-")) await manageAccount("delete");
+      const remaining = accounts.filter((account) => account.id !== selected.id);
+      setAccounts(remaining);
+      choose(remaining[0] ?? emptyAccount);
+      setSaveNotice({ type: "success", message: "Account deleted." });
+    } catch (error) { setSaveNotice({ type: "error", message: error instanceof Error ? error.message : "Account deletion failed." }); }
+    finally { setSavingAccess(false); }
   };
   return (
     <div className={styles.accounts}>
@@ -368,6 +378,7 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
               <Upload size={17} />
             </button>
           </div>
+          <fieldset disabled={!selected.id || savingAccess} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
           <div className={styles.formGrid}>
             <label>
               <span>Username <span className={styles.requiredMark} aria-label="required">*</span></span>
@@ -427,7 +438,8 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
           </div>
           <div className={styles.accessGrid}>
             <div>
-              <h3>Authority</h3>
+              <h3>Workspace sections</h3>
+              <p>Controls navigation. Roles and warehouse access govern data operations.</p>
               {permissions.map((permission) => (
                 <label className={styles.check} key={permission}>
                   <input
@@ -463,14 +475,16 @@ export default function Accounts({ onHome: _onHome }: { onHome: () => void }) {
             </button>
             <button
               className={styles.secondary}
-              onClick={() => edit("password", "")}
+              disabled={selected.id.startsWith("local-") || draft.password.length < 8}
+              onClick={() => void setPassword()}
             >
-              Reset password
+              Set password
             </button>
             <button className={styles.primary} onClick={() => void save()} disabled={savingAccess}>
               {savingAccess ? "Saving…" : "Save account"}
             </button>
           </div>
+          </fieldset>
         </section>
       </div>
     </div>

@@ -1,4 +1,5 @@
-import { ClipboardPaste, Copy, Lock, MousePointer2, Move3d, Pencil, Redo2, RotateCw, Trash2, Undo2, Unlock } from "lucide-react";
+import { useId, useRef } from "react";
+import { ClipboardPaste, SlidersHorizontal, Copy, Lock, MousePointer2, Move3d, Pencil, Redo2, RotateCw, Trash2, Undo2, Unlock } from "lucide-react";
 import styles from "./RackOverview.module.css";
 import NumericField from "./NumericField";
 import type { RackConfig } from "./constants";
@@ -18,6 +19,8 @@ export default function RackOverviewToolbar({
   rackConfig: RackConfig | null; onRecordUndo: () => void;
   onTransformChange: (field: "x" | "y" | "z" | "rotationY", value: number) => void;
 }) {
+  const opacityId = useId();
+  const opacityPanelRef = useRef<HTMLDivElement>(null);
   return <div className={`${styles.overviewToolbar} ${editMode ? styles.overviewToolbarEditing : ""}`} aria-label="Rack overview tools">
     <button disabled={!editMode || !undoCount} onClick={onUndo} title="Undo" aria-label="Undo"><Undo2 size={15} aria-hidden="true" /></button>
     <button disabled={!editMode || !redoCount} onClick={onRedo} title="Redo" aria-label="Redo"><Redo2 size={15} aria-hidden="true" /></button>
@@ -29,7 +32,18 @@ export default function RackOverviewToolbar({
     <button disabled={!editMode || !selectedRack} onClick={onCopy} title="Copy" aria-label="Copy racks"><Copy size={15} aria-hidden="true" /></button>
     <button disabled={!editMode || !copiedRackCount} onClick={onPaste} title="Paste" aria-label="Paste racks"><ClipboardPaste size={15} aria-hidden="true" /></button>
     <button disabled={!editMode || !selectedRack} className={styles.deleteSelectedRacks} onClick={onDelete} title="Delete" aria-label="Delete racks"><Trash2 size={15} aria-hidden="true" /></button>
-    <label className={styles.opacityControl}><span>Opacity</span><input type="range" min="0.25" max="0.9" step="0.05" value={opacity} disabled={!editMode} onChange={(event) => onOpacityChange(Number(event.target.value))} aria-label="Selected rack opacity"/><small>{Math.round(opacity * 100)}%</small></label>
+    <button type="button" disabled={!editMode} popoverTarget={opacityId} aria-label="Adjust rack opacity" title={`Opacity: ${Math.round(opacity * 100)}%`}
+      onClick={(event) => {
+        const panel = opacityPanelRef.current;
+        if (!panel) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - 248))}px`;
+        panel.style.top = `${rect.bottom + 8}px`;
+      }}><SlidersHorizontal size={15} aria-hidden="true" /></button>
+    <div id={opacityId} ref={opacityPanelRef} popover="auto" className={styles.opacityPopover} aria-label="Rack opacity">
+      <label htmlFor={`${opacityId}-slider`}>Opacity <span>{Math.round(opacity * 100)}%</span></label>
+      <input id={`${opacityId}-slider`} type="range" min="0.25" max="0.9" step="0.05" value={opacity} disabled={!editMode} onChange={(event) => onOpacityChange(Number(event.target.value))} aria-label="Selected rack opacity" />
+    </div>
     <fieldset className={styles.toolbarTransform} disabled={!editMode || !selectedRack}>
       <label><span>X</span><NumericField step={0.1} value={rackConfig?.x ?? 0} ariaLabel="Position X (m)" onFocus={onRecordUndo} onValueChange={(value) => onTransformChange("x", value)} /></label>
       <label><span>Y</span><NumericField step={0.1} value={rackConfig?.y ?? 0} ariaLabel="Position Y (m)" onFocus={onRecordUndo} onValueChange={(value) => onTransformChange("y", value)} /></label>

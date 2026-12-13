@@ -14,10 +14,12 @@
     "android:build": "tauri android build --apk",
     "android:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
     "lint": "eslint .",
+    "test:safety": "node scripts/data-safety.test.mjs && node scripts/launcher.test.cjs",
     "test:e2e": "playwright test --workers=1",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "lucide-react": "^1.68.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -25,6 +27,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
+    "@electric-sql/pglite": "0.6.3",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
     "@rolldown/plugin-babel": "^0.2.4",

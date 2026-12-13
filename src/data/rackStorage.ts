@@ -78,6 +78,25 @@ const fromRow = (row: RackRow): RackConfig => ({
   assignments: row.configuration?.assignments ?? {},
 });
 
+type LayoutRows = { revision: string; racks: RackRow[]; objects: WarehouseSceneObjectRow[] };
+export const loadWarehouseLayout = async (token: string, warehouseId: string) => {
+  const result = await request<LayoutRows>("rpc/load_warehouse_layout", token, {
+    method: "POST", body: JSON.stringify({ target: warehouseId }),
+  });
+  return { revision: result.revision, racks: result.racks.map(fromRow), objects: result.objects.map(fromSceneObjectRow) };
+};
+export const saveWarehouseLayout = async (warehouseId: string, revision: string, racks: RackConfig[], objects: WarehouseSceneObject[], requestId: string, token: string) => {
+  const result = await request<LayoutRows>("rpc/save_warehouse_layout", token, {
+    method: "POST", body: JSON.stringify({ target: warehouseId, expected_revision: revision, request_id: requestId,
+      racks: racks.map((r) => ({ id: r.databaseId, rack_name: r.name.trim(), position_x: r.x, position_y: r.y ?? 0, position_z: r.z, rotation_y: r.rotationY ?? 0, length: r.length, width: r.width, height: r.height, separators: r.separators ?? 0,
+        configuration: { shelves: r.shelves, assignments: r.assignments, showRoof: r.showRoof !== false, showFloor: r.showFloor !== false } })),
+      objects: objects.map((o) => ({ id: o.id, object_name: o.name, object_type: o.kind, position_x: o.x, position_y: o.y, position_z: o.z, rotation_y: o.rotationY,
+        configuration: { width: o.width, height: o.height, depth: o.depth, runGap: o.runGap, riseGap: o.riseGap, steps: o.steps, stackSlots: o.stackSlots ?? 0, assignments: o.assignments ?? {} } })),
+    }),
+  });
+  return { revision: result.revision, racks: result.racks.map(fromRow), objects: result.objects.map(fromSceneObjectRow) };
+};
+
 export type WarehouseOption = { id: string; name: string };
 
 type WarehouseSceneObjectRow = {
@@ -96,27 +115,6 @@ export const loadWarehouseSceneObjects = async (accessToken: string, warehouseId
     `warehouse_scene_objects?select=*&warehouse_id=eq.${encodeURIComponent(warehouseId)}&order=created_at.asc`, accessToken,
   );
   return rows.map(fromSceneObjectRow);
-};
-
-export const saveWarehouseSceneObject = async (object: WarehouseSceneObject, warehouseId: string, accessToken: string) => {
-  const userId = getUserId(accessToken);
-  if (!userId) throw new Error("The signed-in account could not be identified.");
-  const body = {
-    id: object.id, warehouse_id: warehouseId, object_name: object.name, object_type: object.kind,
-    position_x: object.x, position_y: object.y, position_z: object.z, rotation_y: object.rotationY,
-    configuration: { width: object.width, height: object.height, depth: object.depth, runGap: object.runGap, riseGap: object.riseGap, steps: object.steps, stackSlots: object.stackSlots ?? 0, assignments: object.assignments ?? {} },
-    created_by: userId, updated_by: userId,
-  };
-  const rows = await request<WarehouseSceneObjectRow[]>("warehouse_scene_objects?on_conflict=id&select=*", accessToken, {
-    method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify(body),
-  });
-  if (!rows[0]) throw new Error("Supabase did not return the saved scene object.");
-  return fromSceneObjectRow(rows[0]);
-};
-
-export const deleteWarehouseSceneObjects = (warehouseId: string, exceptIds: string[], accessToken: string) => {
-  const keep = exceptIds.length ? `&id=not.in.(${exceptIds.map(encodeURIComponent).join(",")})` : "";
-  return request<void>(`warehouse_scene_objects?warehouse_id=eq.${encodeURIComponent(warehouseId)}${keep}`, accessToken, { method: "DELETE" });
 };
 
 export const loadWarehouses = (accessToken: string) =>
@@ -208,56 +206,5 @@ export const loadItemRackLocations = async (
           }];
         }),
     ),
-  );
-};
-
-export const saveRackRecord = async (rack: RackConfig, accessToken: string) => {
-  const userId = getUserId(accessToken);
-  if (!userId) throw new Error("The signed-in account could not be identified.");
-  const row = {
-    warehouse_id: rack.warehouseId,
-    rack_name: rack.name.trim(),
-    position_x: rack.x,
-    position_y: rack.y ?? 0,
-    position_z: rack.z,
-    rotation_y: rack.rotationY ?? 0,
-    length: rack.length,
-    width: rack.width,
-    height: rack.height,
-    separators: rack.separators ?? 0,
-  configuration: {
-    shelves: rack.shelves,
-    assignments: rack.assignments,
-    showRoof: rack.showRoof !== false,
-    showFloor: rack.showFloor !== false,
-  },
-    updated_by: userId,
-    ...(!rack.databaseId ? { created_by: userId } : {}),
-  };
-  const path = rack.databaseId
-    ? `warehouse_racks?id=eq.${encodeURIComponent(rack.databaseId)}&select=*`
-    : "warehouse_racks?select=*";
-  const rows = await request<RackRow[]>(path, accessToken, {
-    method: rack.databaseId ? "PATCH" : "POST",
-    headers: { Prefer: "return=representation" },
-    body: JSON.stringify(row),
-  });
-  if (!rows[0]) throw new Error("Supabase did not return the saved rack.");
-  return fromRow(rows[0]);
-};
-
-export const deleteRackRecords = async (
-  racks: RackConfig[],
-  accessToken: string,
-) => {
-  await Promise.all(
-    racks.map((rack) => {
-      const filter = rack.databaseId
-        ? `id=eq.${encodeURIComponent(rack.databaseId)}`
-        : `warehouse_id=eq.${encodeURIComponent(rack.warehouseId ?? "")}&rack_name=eq.${encodeURIComponent(rack.name)}`;
-      return request<void>(`warehouse_racks?${filter}`, accessToken, {
-        method: "DELETE",
-      });
-    }),
   );
 };

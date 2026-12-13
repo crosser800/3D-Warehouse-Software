@@ -247,7 +247,7 @@
   border: 0;
   background: transparent;
   color: #f1f2ef;
-  font: 12px Manrope, sans-serif;
+  font: 11px Manrope, sans-serif;
 }
 .itemSearchField input:focus-visible { outline: none; }
 .itemSearchField input::placeholder { color: #aeb5b1; }
@@ -2506,4 +2506,190 @@
   .roActions .addObjectMenu { grid-column: 3; grid-row: 2; width: 100%; }
   .roActions .addRackButton { width: 100%; justify-content: center; gap: 3px; padding-inline: 4px; }
   .roActions .fullscreenButton { grid-column: 4; grid-row: 2; width: 40px; height: 44px; }
+}
+
+/* Size controls to the viewer, including when the app sidebar is open. */
+.roHeader { container-type: inline-size; }
+.roHeader .roHeaderMain { display: block; padding: 10px 12px; }
+.roHeaderMain .roActions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+}
+.roHeader .roActions .roFilters,
+.roHeader .roActions .roActionButtons { display: contents; }
+.roHeader .roActions .itemSearchArea { grid-column: 1 / -1; grid-row: 1; width: 100%; min-width: 0; }
+.roHeader .roActions .itemSearchField { height: 44px; }
+.roHeader .roActions .itemSearchField input,
+.roHeader .roActions .headerView .viewSelect { font-size: 11px; }
+.roHeader .roActions .itemSearchResults { width: 100%; }
+.roHeader .roActions .headerView { grid-column: 1; grid-row: 2; min-width: 0; width: 100%; }
+.roHeader .roActions .headerView .viewSelect { width: 100%; min-width: 0; height: 44px; font-size: 11px; text-overflow: ellipsis; }
+.roHeader .roActions .editButton { grid-column: 2; grid-row: 2; width: 100%; min-width: 0; height: 44px; min-height: 44px; padding: 0 4px; font-size: 11px; }
+.roHeader .roActions .addObjectMenu { grid-column: 3; grid-row: 2; min-width: 0; width: 100%; }
+.roHeader .roActions .addRackButton { width: 100%; height: 44px; min-height: 44px; padding: 0 4px; justify-content: center; gap: 3px; font-size: 11px; }
+.roHeader .roActions .fullscreenButton { grid-column: 4; grid-row: 2; width: 44px; height: 44px; }
+@container (min-width: 760px) {
+  .roHeaderMain .roActions { grid-template-columns: minmax(160px, 2fr) minmax(120px, 1fr) 100px 120px 44px; }
+  .roHeader .roActions .itemSearchArea { grid-column: 1; grid-row: 1; }
+  .roHeader .roActions .headerView { grid-column: 2; grid-row: 1; }
+  .roHeader .roActions .editButton { grid-column: 3; grid-row: 1; }
+  .roHeader .roActions .addObjectMenu { grid-column: 4; grid-row: 1; }
+  .roHeader .roActions .fullscreenButton { grid-column: 5; grid-row: 1; }
+}
+/* Keep tools in one scrollable row without shrinking their targets. */
+.racksPage .sceneStage > .overviewToolbar {
+  position: relative;
+  inset: auto;
+  order: -1;
+  display: flex;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  align-self: stretch;
+  justify-content: flex-start;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin: 8px;
+  padding: 5px;
+  gap: 4px;
+  transform: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+.racksPage .sceneStage > .overviewToolbar button { flex: 0 0 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+.racksPage .overviewToolbar .opacityControl,
+.racksPage .overviewToolbar .toolbarTransform { grid-column: auto; grid-row: auto; flex: 0 0 auto; }
+.racksPage .overviewToolbar .toolbarTransform { flex-wrap: nowrap; margin-left: 0; gap: 4px; }
+.racksPage .overviewToolbar .toolbarTransform input { width: 38px; height: 44px; min-height: 44px; font-size: 12px; }
+.racksPage .overviewToolbar .fpsCounter { position: static; margin-left: auto; align-self: center; }
+.racksPage .canvas .viewCube { top: 10px; }
+
+/* Let the page scroll rather than collapsing the scene beneath its controls. */
+@media (max-width: 1200px), (max-height: 600px) {
+  .racksPage:not(.racksPageFullscreen) {
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto;
+  }
+  .racksPage:not(.racksPageFullscreen) .viewer,
+  .racksPage:not(.racksPageFullscreen) .sceneStage { flex: none; height: auto; min-height: 0; }
+  .racksPage:not(.racksPageFullscreen) .canvas {
+    flex: none;
+    height: clamp(280px, 50dvh, 520px);
+    min-height: 280px;
+  }
+}
+@media (max-width: 720px) {
+  .racksPage .sceneStage > .overviewToolbar { margin: 5px; padding: 4px; gap: 4px; }
+  .racksPage .sceneStage > .overviewToolbar button {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+  }
+  .racksPage .overviewToolbar .toolbarTransform input {
+    width: 32px;
+    height: 36px;
+    min-height: 36px;
+    font-size: 11px;
+  }
+  .racksPage .overviewToolbar .opacityControl { font-size: 10px; }
+}
+
+.opacityPopover {
+  position: fixed;
+  inset: auto;
+  width: 240px;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #606761;
+  border-radius: 8px;
+  background: #202322;
+  color: #f0f2ef;
+  opacity: 0;
+  transition: opacity 150ms ease-out, display 150ms allow-discrete, overlay 150ms allow-discrete;
+}
+.opacityPopover:popover-open { opacity: 1; }
+.opacityPopover label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; }
+.opacityPopover input { display: block; width: 100%; height: 28px; accent-color: #d7ad35; }
+@starting-style { .opacityPopover:popover-open { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .opacityPopover { transition: none; } }
+
+/* Fit square tools to the available width instead of scrolling. */
+.sceneStage { container-type: inline-size; }
+.racksPage .sceneStage > .overviewToolbar {
+  --tool-size: clamp(20px, 3.6cqw, 36px);
+  gap: 3px;
+  overflow: visible;
+  touch-action: auto;
+}
+.racksPage .sceneStage > .overviewToolbar button {
+  flex: 0 0 var(--tool-size);
+  width: var(--tool-size);
+  min-width: var(--tool-size);
+  height: var(--tool-size);
+  min-height: var(--tool-size);
+  padding: 0;
+}
+.racksPage .overviewToolbar .toolbarTransform { gap: 3px; padding-left: 4px; min-width: 0; }
+.racksPage .overviewToolbar .toolbarTransform label { gap: 2px; font-size: 9px; }
+.racksPage .overviewToolbar .toolbarTransform input {
+  width: clamp(24px, 4cqw, 38px);
+  height: var(--tool-size);
+  min-height: var(--tool-size);
+  padding: 1px 2px;
+  font-size: 10px;
+}
+.racksPage .overviewToolbar .fpsCounter { flex: 0 0 auto; padding-inline: 3px; font-size: 9px; }
+@media (orientation: portrait) {
+  .racksPage .sceneStage > .overviewToolbar {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 4px 2px;
+    align-items: center;
+  }
+  .racksPage .sceneStage > .overviewToolbar button {
+    justify-self: center;
+    width: 100%;
+    min-width: 0;
+    max-width: 36px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+  .racksPage .overviewToolbar .toolbarTransform { grid-column: 1 / 10; grid-row: 2; width: fit-content; border-left: 0; padding-left: 0; }
+  .racksPage .overviewToolbar .toolbarTransform input { height: 30px; min-height: 30px; width: 32px; }
+  .racksPage .overviewToolbar .fpsCounter { grid-column: 10 / -1; grid-row: 2; }
+}
+
+@media (orientation: landscape) and (max-width: 950px), (orientation: landscape) and (pointer: coarse) and (max-width: 1400px) {
+  .racksPage:not(.racksPageFullscreen) {
+    height: calc(100dvh - 58px);
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .racksPage:not(.racksPageFullscreen) .viewer { height: auto; min-height: 0; }
+  .racksPage:not(.racksPageFullscreen) .sceneStage { flex: 1 1 0; height: 0; min-height: 0; }
+  .racksPage:not(.racksPageFullscreen) .canvas { flex: 1 1 0; height: 0; min-height: 0; }
+  .roHeader .roHeaderMain { padding: 4px 6px; }
+  .roHeaderMain .roActions { grid-template-columns: minmax(110px, 2fr) minmax(85px, 1fr) 78px 94px 36px; gap: 4px; }
+  .roHeader .roActions .itemSearchArea { grid-column: 1; grid-row: 1; }
+  .roHeader .roActions .headerView { grid-column: 2; grid-row: 1; }
+  .roHeader .roActions .editButton { grid-column: 3; grid-row: 1; }
+  .roHeader .roActions .addObjectMenu { grid-column: 4; grid-row: 1; }
+  .roHeader .roActions .fullscreenButton { grid-column: 5; grid-row: 1; width: 36px; }
+  .roHeader .roActions .itemSearchField,
+  .roHeader .roActions .headerView .viewSelect,
+  .roHeader .roActions .editButton,
+  .roHeader .roActions .addRackButton,
+  .roHeader .roActions .fullscreenButton { height: 36px; min-height: 36px; }
+  .racksPage .sceneStage > .overviewToolbar { margin: 4px; padding: 3px; --tool-size: clamp(20px, 3.6cqw, 30px); }
 }

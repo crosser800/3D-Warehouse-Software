@@ -1,0 +1,3540 @@
+{
+  ".agent/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.3830802,
+    "seen": 1797154076.8812814,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".agent/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.3840778,
+    "seen": 1797154076.8812919,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".agent/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.3850746,
+    "seen": 1797154076.8812957,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".agent/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.20973,
+    "seen": 1797154076.8812985,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".agent/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.3890643,
+    "seen": 1797154076.8816261,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".agent/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.3890643,
+    "seen": 1797154076.8818505,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".agent/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.3900616,
+    "seen": 1797154076.8820634,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".agent/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.2142236,
+    "seen": 1797154076.8824146,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".agent/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.392056,
+    "seen": 1797154076.882647,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".agents/hooks.json": {
+    "mtime": 1796142500.7761064,
+    "seen": 1797154076.8837051,
+    "ast_hash": "02fca939862f0e3b19f235b142f29368",
+    "semantic_hash": "02fca939862f0e3b19f235b142f29368",
+    "ast_empty": true
+  },
+  ".agents/skills/impeccable/agents/openai.yaml": {
+    "mtime": 1796142500.4368858,
+    "seen": 1797154076.8837109,
+    "ast_hash": "1232e1e58afd6467b515d20946ad8ba5",
+    "semantic_hash": "1232e1e58afd6467b515d20946ad8ba5"
+  },
+  ".agents/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.4608219,
+    "seen": 1797154076.8839557,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".agents/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.4608219,
+    "seen": 1797154076.8839617,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".agents/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.462817,
+    "seen": 1797154076.8839805,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".agents/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.222206,
+    "seen": 1797154076.8839843,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.4648118,
+    "seen": 1797154076.884276,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.4648118,
+    "seen": 1797154076.8845015,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".agents/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.4658086,
+    "seen": 1797154076.8847146,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".agents/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.225198,
+    "seen": 1797154076.8849213,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".agents/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.4668057,
+    "seen": 1797154076.8851626,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".claude/settings.local.json": {
+    "mtime": 1796142500.7781007,
+    "seen": 1797154076.885355,
+    "ast_hash": "04e6e69e76861bd8ba92e47b2abc25e8",
+    "semantic_hash": "04e6e69e76861bd8ba92e47b2abc25e8",
+    "ast_empty": true
+  },
+  ".claude/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.4253893,
+    "seen": 1797154076.8853579,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".claude/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.4263854,
+    "seen": 1797154076.8853621,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".claude/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.4273832,
+    "seen": 1797154076.8853645,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".claude/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.230184,
+    "seen": 1797154076.8853674,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".claude/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.429378,
+    "seen": 1797154076.88555,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".claude/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.430375,
+    "seen": 1797154076.885746,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".claude/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.430375,
+    "seen": 1797154076.8859377,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".claude/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.2331789,
+    "seen": 1797154076.88613,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".claude/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.4313724,
+    "seen": 1797154076.8863256,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".codex/hooks.json": {
+    "mtime": 1796142500.7800956,
+    "seen": 1797154076.8865323,
+    "ast_hash": "48dba42de6ba769377341f46e0981dee",
+    "semantic_hash": "48dba42de6ba769377341f46e0981dee",
+    "ast_empty": true
+  },
+  ".cursor/hooks.json": {
+    "mtime": 1796142500.78209,
+    "seen": 1797154076.8865373,
+    "ast_hash": "5c5fbd4b02d35592fde6e1240cf0045c",
+    "semantic_hash": "5c5fbd4b02d35592fde6e1240cf0045c",
+    "ast_empty": true
+  },
+  ".cursor/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.5921805,
+    "seen": 1797154076.8865402,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".cursor/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.594175,
+    "seen": 1797154076.8865442,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".cursor/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.596171,
+    "seen": 1797154076.886547,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".cursor/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.2395184,
+    "seen": 1797154076.88655,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".cursor/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.601157,
+    "seen": 1797154076.8868105,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".cursor/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.601157,
+    "seen": 1797154076.887028,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".cursor/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.6111305,
+    "seen": 1797154076.8872352,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".cursor/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.241513,
+    "seen": 1797154076.887439,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".cursor/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.617114,
+    "seen": 1797154076.8875952,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".gemini/settings.json": {
+    "mtime": 1796142500.7830877,
+    "seen": 1797154076.8877683,
+    "ast_hash": "4d4dbd2c38d3b458d76029d4754bf157",
+    "semantic_hash": "4d4dbd2c38d3b458d76029d4754bf157",
+    "ast_empty": true
+  },
+  ".gemini/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.6828067,
+    "seen": 1797154076.887773,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".gemini/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.6828067,
+    "seen": 1797154076.887781,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".gemini/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.6848006,
+    "seen": 1797154076.8877847,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".gemini/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.2455025,
+    "seen": 1797154076.8877878,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".gemini/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.6897879,
+    "seen": 1797154076.8879912,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".gemini/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.6907856,
+    "seen": 1797154076.8881414,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".gemini/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.6907856,
+    "seen": 1797154076.888317,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".gemini/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.2484953,
+    "seen": 1797154076.8885307,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".gemini/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.6917825,
+    "seen": 1797154076.8887563,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".opencode/skills/impeccable/scripts/command-metadata.json": {
+    "mtime": 1796142500.759152,
+    "seen": 1797154076.8889782,
+    "ast_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "semantic_hash": "748b025ad91e8665d2d39f5918d1992a",
+    "ast_empty": true
+  },
+  ".opencode/skills/impeccable/scripts/data/font-index-failures.json": {
+    "mtime": 1796142500.7601495,
+    "seen": 1797154076.8889852,
+    "ast_hash": "c14048ea4e2b4a062933664822bc0399",
+    "semantic_hash": "c14048ea4e2b4a062933664822bc0399",
+    "ast_empty": true
+  },
+  ".opencode/skills/impeccable/scripts/data/font-index.json": {
+    "mtime": 1796142500.761146,
+    "seen": 1797154076.8889887,
+    "ast_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "semantic_hash": "4a4426c85ec12df1d9a487a39d656ff4",
+    "ast_empty": true
+  },
+  ".opencode/skills/impeccable/scripts/impeccable": {
+    "mtime": 1796744138.254985,
+    "seen": 1797154076.8889925,
+    "ast_hash": "fefc87b67d116c73df6114534caf152f",
+    "semantic_hash": "fefc87b67d116c73df6114534caf152f"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-dom.js": {
+    "mtime": 1796142500.7641385,
+    "seen": 1797154076.8892183,
+    "ast_hash": "5727f418039223d9113c0d88cf1be10d",
+    "semantic_hash": "5727f418039223d9113c0d88cf1be10d"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-ignores.js": {
+    "mtime": 1796142500.7641385,
+    "seen": 1797154076.889436,
+    "ast_hash": "eb8a3d924d40aaebff40b68fffec5ecb",
+    "semantic_hash": "eb8a3d924d40aaebff40b68fffec5ecb"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser-session.js": {
+    "mtime": 1796142500.7651362,
+    "seen": 1797154076.8896635,
+    "ast_hash": "2ebb35b3612e9af6f483b95c5d42141a",
+    "semantic_hash": "2ebb35b3612e9af6f483b95c5d42141a"
+  },
+  ".opencode/skills/impeccable/scripts/live-browser.js": {
+    "mtime": 1796744138.2569797,
+    "seen": 1797154076.8898854,
+    "ast_hash": "7334da08a6ef8a5262035cc6005ebe07",
+    "semantic_hash": "7334da08a6ef8a5262035cc6005ebe07"
+  },
+  ".opencode/skills/impeccable/scripts/modern-screenshot.umd.js": {
+    "mtime": 1796142500.7661338,
+    "seen": 1797154076.8901067,
+    "ast_hash": "4fe5f9e490ab4f107afc707d7eafc819",
+    "semantic_hash": "4fe5f9e490ab4f107afc707d7eafc819"
+  },
+  ".vscode/extensions.json": {
+    "mtime": 1796744138.2575686,
+    "seen": 1797154076.8903046,
+    "ast_hash": "68cff580451f12ece5748e6fe72f3295",
+    "semantic_hash": "68cff580451f12ece5748e6fe72f3295",
+    "ast_empty": true
+  },
+  "WarehouseLauncher/electron/main.cjs": {
+    "mtime": 1794379104.340765,
+    "seen": 1797154076.8903096,
+    "ast_hash": "fe45cabcbb35d55ce7b8727ab9ad8f74",
+    "semantic_hash": "fe45cabcbb35d55ce7b8727ab9ad8f74"
+  },
+  "WarehouseLauncher/electron/preload.cjs": {
+    "mtime": 1792477816.6835845,
+    "seen": 1797154076.8905246,
+    "ast_hash": "f321ea867e6aca43dd5cee1bbd93d96f",
+    "semantic_hash": "f321ea867e6aca43dd5cee1bbd93d96f"
+  },
+  "WarehouseLauncher/launcher.example.json": {
+    "mtime": 1794367344.6400287,
+    "seen": 1797154076.8907044,
+    "ast_hash": "73fcce34f3ac06d64abe36dc43311b8d",
+    "semantic_hash": "73fcce34f3ac06d64abe36dc43311b8d",
+    "ast_empty": true
+  },
+  "WarehouseLauncher/launcher.json": {
+    "mtime": 1794379104.5410974,
+    "seen": 1797154076.8907077,
+    "ast_hash": "6dc93b741ee71e53e33d0e1b8d33e1c6",
+    "semantic_hash": "6dc93b741ee71e53e33d0e1b8d33e1c6",
+    "ast_empty": true
+  },
+  "WarehouseLauncher/package.json": {
+    "mtime": 1796103742.210251,
+    "seen": 1797154076.8907104,
+    "ast_hash": "d8cca3e3654ee9c2ba039f8abec62785",
+    "semantic_hash": "d8cca3e3654ee9c2ba039f8abec62785"
+  },
+  "WarehouseLauncher/src/binaryBackground.js": {
+    "mtime": 1789452203.5208151,
+    "seen": 1797154076.890848,
+    "ast_hash": "7c4ebaf709537933a7cbc92b648002f9",
+    "semantic_hash": "7c4ebaf709537933a7cbc92b648002f9"
+  },
+  "WarehouseLauncher/src/main.js": {
+    "mtime": 1797155430.7077243,
+    "seen": 1797156934.2261322,
+    "ast_hash": "6a5418cd67e2e3c6f75edbfa430d407e",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/src/style.css": {
+    "mtime": 1794379104.139438,
+    "seen": 1797154076.8911893,
+    "ast_hash": "c590039f4e6e9095d0ebe79ddc4a1370",
+    "semantic_hash": "c590039f4e6e9095d0ebe79ddc4a1370",
+    "ast_empty": true
+  },
+  "WarehouseLauncher/vite.config.js": {
+    "mtime": 1789449357.7562094,
+    "seen": 1797154076.8911924,
+    "ast_hash": "54bf90e9b1fcbb6d0be14d40e1f4266a",
+    "semantic_hash": "54bf90e9b1fcbb6d0be14d40e1f4266a"
+  },
+  "e2e/web-smoke.spec.ts": {
+    "mtime": 1796227105.900239,
+    "seen": 1797154076.8913362,
+    "ast_hash": "7fd67702ec5af013a468eb3fbcf20802",
+    "semantic_hash": "7fd67702ec5af013a468eb3fbcf20802"
+  },
+  "eslint.config.js": {
+    "mtime": 1793765711.5670302,
+    "seen": 1797154076.8915167,
+    "ast_hash": "0355276bc79439afe3c53e3a2470ca1e",
+    "semantic_hash": "0355276bc79439afe3c53e3a2470ca1e"
+  },
+  "latest.json": {
+    "mtime": 1796096978.7732744,
+    "seen": 1797154076.891707,
+    "ast_hash": "f63af9398cf0cf792a98263566cd786b",
+    "semantic_hash": "f63af9398cf0cf792a98263566cd786b",
+    "ast_empty": true
+  },
+  "package.json": {
+    "mtime": 1797155919.381111,
+    "seen": 1797156934.2267134,
+    "ast_hash": "4a7cbf27959c739e0aaff67fe83829e5",
+    "semantic_hash": ""
+  },
+  "playwright.config.ts": {
+    "mtime": 1796227187.8238335,
+    "seen": 1797154076.8918984,
+    "ast_hash": "9f25f11fce796ce46f142467636986a9",
+    "semantic_hash": "9f25f11fce796ce46f142467636986a9"
+  },
+  "scripts/build-android-apk.ps1": {
+    "mtime": 1796143268.3752837,
+    "seen": 1797154076.8920944,
+    "ast_hash": "9814e2d3c5e77cae58a850d78bb477fd",
+    "semantic_hash": "9814e2d3c5e77cae58a850d78bb477fd"
+  },
+  "scripts/build-windows-release.ps1": {
+    "mtime": 1794378360.6891596,
+    "seen": 1797154076.8923223,
+    "ast_hash": "1a8e73c7ca98c3863609e742ffeef6b8",
+    "semantic_hash": "1a8e73c7ca98c3863609e742ffeef6b8"
+  },
+  "src-tauri/Cargo.toml": {
+    "mtime": 1796142704.643947,
+    "seen": 1797154076.892516,
+    "ast_hash": "8bebaf1768cd111af88cd36545353b79",
+    "semantic_hash": "8bebaf1768cd111af88cd36545353b79"
+  },
+  "src-tauri/build.rs": {
+    "mtime": 1794270324.7838254,
+    "seen": 1797154076.8926601,
+    "ast_hash": "1be34a5c61c2c35365de3dab14298f0b",
+    "semantic_hash": "1be34a5c61c2c35365de3dab14298f0b"
+  },
+  "src-tauri/gen/android/app/build.gradle.kts": {
+    "mtime": 1796143202.298424,
+    "seen": 1797154076.892793,
+    "ast_hash": "976059890235511f76f4dfe35f531706",
+    "semantic_hash": "976059890235511f76f4dfe35f531706"
+  },
+  "src-tauri/gen/android/app/src/main/java/com/warehouse/desktop/MainActivity.kt": {
+    "mtime": 1796226382.5181532,
+    "seen": 1797154076.8929374,
+    "ast_hash": "042afeed88ccea1668c9c4956dd7505d",
+    "semantic_hash": "042afeed88ccea1668c9c4956dd7505d"
+  },
+  "src-tauri/gen/android/build.gradle.kts": {
+    "mtime": 1796143139.6347284,
+    "seen": 1797154076.8931088,
+    "ast_hash": "e9668bb3bd05d09af5a0737f5b33bc66",
+    "semantic_hash": "e9668bb3bd05d09af5a0737f5b33bc66"
+  },
+  "src-tauri/gen/android/buildSrc/build.gradle.kts": {
+    "mtime": 1796143139.6526792,
+    "seen": 1797154076.8932793,
+    "ast_hash": "6a5cfc139b1d4d10959dde5163cac2f9",
+    "semantic_hash": "6a5cfc139b1d4d10959dde5163cac2f9"
+  },
+  "src-tauri/gen/android/buildSrc/src/main/java/com/warehouse/desktop/kotlin/BuildTask.kt": {
+    "mtime": 1796143139.6546738,
+    "seen": 1797154076.8934917,
+    "ast_hash": "196253c71bb2792cb7855b154b28501e",
+    "semantic_hash": "196253c71bb2792cb7855b154b28501e"
+  },
+  "src-tauri/gen/android/buildSrc/src/main/java/com/warehouse/desktop/kotlin/RustPlugin.kt": {
+    "mtime": 1796143139.6546738,
+    "seen": 1797154076.8939633,
+    "ast_hash": "1f8170be310cefb018435e9a20c8ec24",
+    "semantic_hash": "1f8170be310cefb018435e9a20c8ec24"
+  },
+  "src-tauri/gen/android/gradlew": {
+    "mtime": 1796143142.5926843,
+    "seen": 1797154076.8952115,
+    "ast_hash": "a43be8432bac3ffd05b3769aa42fe996",
+    "semantic_hash": "a43be8432bac3ffd05b3769aa42fe996"
+  },
+  "src-tauri/gen/android/settings.gradle": {
+    "mtime": 1796143139.6367218,
+    "seen": 1797154076.895517,
+    "ast_hash": "a0504aba9a4ae9ef19a4e617fb97ff25",
+    "semantic_hash": "a0504aba9a4ae9ef19a4e617fb97ff25"
+  },
+  "src-tauri/gen/schemas/acl-manifests.json": {
+    "mtime": 1796913387.1130168,
+    "seen": 1797154076.8957455,
+    "ast_hash": "40b1e2a026d95096a0ae18a25d66f1ff",
+    "semantic_hash": "40b1e2a026d95096a0ae18a25d66f1ff",
+    "ast_empty": true
+  },
+  "src-tauri/gen/schemas/android-schema.json": {
+    "mtime": 1796913669.5037706,
+    "seen": 1797154076.8957512,
+    "ast_hash": "332cdb298080f8d1159febb25caaada5",
+    "semantic_hash": "332cdb298080f8d1159febb25caaada5",
+    "ast_empty": true
+  },
+  "src-tauri/gen/schemas/capabilities.json": {
+    "mtime": 1794270525.1563568,
+    "seen": 1797154076.8957553,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "ast_empty": true
+  },
+  "src-tauri/gen/schemas/desktop-schema.json": {
+    "mtime": 1796913387.121992,
+    "seen": 1797154076.8957589,
+    "ast_hash": "332cdb298080f8d1159febb25caaada5",
+    "semantic_hash": "332cdb298080f8d1159febb25caaada5",
+    "ast_empty": true
+  },
+  "src-tauri/gen/schemas/mobile-schema.json": {
+    "mtime": 1796913669.5037706,
+    "seen": 1797154076.8957627,
+    "ast_hash": "332cdb298080f8d1159febb25caaada5",
+    "semantic_hash": "332cdb298080f8d1159febb25caaada5",
+    "ast_empty": true
+  },
+  "src-tauri/gen/schemas/windows-schema.json": {
+    "mtime": 1796913387.121992,
+    "seen": 1797154076.895766,
+    "ast_hash": "332cdb298080f8d1159febb25caaada5",
+    "semantic_hash": "332cdb298080f8d1159febb25caaada5",
+    "ast_empty": true
+  },
+  "src-tauri/src/lib.rs": {
+    "mtime": 1796142704.7730956,
+    "seen": 1797154076.8957691,
+    "ast_hash": "d0764b8c33e7451682b192dc1b430b79",
+    "semantic_hash": "d0764b8c33e7451682b192dc1b430b79"
+  },
+  "src-tauri/src/main.rs": {
+    "mtime": 1796142704.898062,
+    "seen": 1797154076.8959959,
+    "ast_hash": "65c640a72d8b79f5ffef12d0ecfa807a",
+    "semantic_hash": "65c640a72d8b79f5ffef12d0ecfa807a"
+  },
+  "src-tauri/tauri.conf.json": {
+    "mtime": 1794985134.896186,
+    "seen": 1797154076.8962116,
+    "ast_hash": "323ddd53902d298c81ca94a3b71faa36",
+    "semantic_hash": "323ddd53902d298c81ca94a3b71faa36"
+  },
+  "src/App.css": {
+    "mtime": 1796912086.078856,
+    "seen": 1797154076.8964143,
+    "ast_hash": "b727c04dc59af6c7d7c923f3a20f5887",
+    "semantic_hash": "b727c04dc59af6c7d7c923f3a20f5887",
+    "ast_empty": true
+  },
+  "src/App.tsx": {
+    "mtime": 1797155702.4456654,
+    "seen": 1797156934.2294497,
+    "ast_hash": "4c73b57684f9a3320b7b36607cabd1e4",
+    "semantic_hash": ""
+  },
+  "src/auth/AuthContext.tsx": {
+    "mtime": 1797156302.3480701,
+    "seen": 1797156934.2294521,
+    "ast_hash": "c4cf530e20834e433721cab41d7b903f",
+    "semantic_hash": ""
+  },
+  "src/auth/Login.module.css": {
+    "mtime": 1796312577.880331,
+    "seen": 1797154076.8968422,
+    "ast_hash": "f2db43c1e506657b96e63b89ee3bee6f",
+    "semantic_hash": "f2db43c1e506657b96e63b89ee3bee6f",
+    "ast_empty": true
+  },
+  "src/auth/Login.tsx": {
+    "mtime": 1796310969.4925654,
+    "seen": 1797154076.8968477,
+    "ast_hash": "daed7f9d742fec1a2e65aa59184b92e2",
+    "semantic_hash": "daed7f9d742fec1a2e65aa59184b92e2"
+  },
+  "src/auth/LoginWallpaper.module.css": {
+    "mtime": 1796310969.3474288,
+    "seen": 1797154076.8970816,
+    "ast_hash": "c170e25df1d34b66ba5561cad265e789",
+    "semantic_hash": "c170e25df1d34b66ba5561cad265e789",
+    "ast_empty": true
+  },
+  "src/auth/LoginWallpaper.tsx": {
+    "mtime": 1796310969.2109528,
+    "seen": 1797154076.8970878,
+    "ast_hash": "8c84a57d027aa02748c1c2ec5e26b2de",
+    "semantic_hash": "8c84a57d027aa02748c1c2ec5e26b2de"
+  },
+  "src/components/Dashboard/Dashboard.tsx": {
+    "mtime": 1794964041.9079695,
+    "seen": 1797154076.897328,
+    "ast_hash": "206871a8daecd6d99f98621fc6db60cf",
+    "semantic_hash": "206871a8daecd6d99f98621fc6db60cf"
+  },
+  "src/components/Information/AddDeductInventory.module.css": {
+    "mtime": 1794963991.0897634,
+    "seen": 1797154076.8975434,
+    "ast_hash": "cc509529028801e1dfe0aa45d31eaf66",
+    "semantic_hash": "cc509529028801e1dfe0aa45d31eaf66",
+    "ast_empty": true
+  },
+  "src/components/Information/AddDeductInventory.tsx": {
+    "mtime": 1797155919.036032,
+    "seen": 1797156934.2301893,
+    "ast_hash": "d579799971038ed535e5bc5f738a6a60",
+    "semantic_hash": ""
+  },
+  "src/components/Information/InformationImageSection.tsx": {
+    "mtime": 1794273197.7354722,
+    "seen": 1797154076.897766,
+    "ast_hash": "0cf114520275378c23cb3d7e50081152",
+    "semantic_hash": "0cf114520275378c23cb3d7e50081152"
+  },
+  "src/components/Information/InformationSearchDetails.tsx": {
+    "mtime": 1796912086.0798798,
+    "seen": 1797154076.89796,
+    "ast_hash": "8805a5936505b74707019d1376bb48ce",
+    "semantic_hash": "8805a5936505b74707019d1376bb48ce"
+  },
+  "src/components/Inventory/Catalog.tsx": {
+    "mtime": 1796912086.0809035,
+    "seen": 1797154076.8982139,
+    "ast_hash": "11aec5058789b00c49205962fd721ccc",
+    "semantic_hash": "11aec5058789b00c49205962fd721ccc"
+  },
+  "src/components/Inventory/Categories.tsx": {
+    "mtime": 1796744138.260639,
+    "seen": 1797154076.8984442,
+    "ast_hash": "422a5accf867c9d7912236eb97f90cf6",
+    "semantic_hash": "422a5accf867c9d7912236eb97f90cf6"
+  },
+  "src/components/Inventory/Inventory.tsx": {
+    "mtime": 1796912086.0814066,
+    "seen": 1797154076.8986478,
+    "ast_hash": "fcacf3c058fbe17f694aec8012ad12c1",
+    "semantic_hash": "fcacf3c058fbe17f694aec8012ad12c1"
+  },
+  "src/components/Inventory/Pagination.tsx": {
+    "mtime": 1796747858.5586803,
+    "seen": 1797154076.8988554,
+    "ast_hash": "e7db62a69d4585dedc0f5bbdaacbda37",
+    "semantic_hash": "e7db62a69d4585dedc0f5bbdaacbda37"
+  },
+  "src/components/Inventory/RackDD.tsx": {
+    "mtime": 1794036978.4656773,
+    "seen": 1797154076.899061,
+    "ast_hash": "d9c6a405024a677c292f61c39da800dc",
+    "semantic_hash": "d9c6a405024a677c292f61c39da800dc"
+  },
+  "src/components/Inventory/WarehouseDD.tsx": {
+    "mtime": 1794014159.173556,
+    "seen": 1797154076.8992581,
+    "ast_hash": "dcd557f250b61acc777cf3e26cf614df",
+    "semantic_hash": "dcd557f250b61acc777cf3e26cf614df"
+  },
+  "src/components/MainContent/MainContent.module.css": {
+    "mtime": 1793811595.5824487,
+    "seen": 1797154076.8994145,
+    "ast_hash": "554b173d40656b434baa5b11093aa9e4",
+    "semantic_hash": "554b173d40656b434baa5b11093aa9e4",
+    "ast_empty": true
+  },
+  "src/components/MainContent/MainContent.tsx": {
+    "mtime": 1797155702.330971,
+    "seen": 1797156934.2312455,
+    "ast_hash": "f1b66cd8d504c544e88b5f6b861778d4",
+    "semantic_hash": ""
+  },
+  "src/components/Racks/RackOverview/InspectorAccordion.tsx": {
+    "mtime": 1795655129.2858152,
+    "seen": 1797154076.89956,
+    "ast_hash": "15edc1978fc507ab0612cd5bd56b2818",
+    "semantic_hash": "15edc1978fc507ab0612cd5bd56b2818"
+  },
+  "src/components/Racks/RackOverview/ItemAssignment.tsx": {
+    "mtime": 1796398577.9465258,
+    "seen": 1797154076.8997064,
+    "ast_hash": "4a8e4aa5fb8eca16bb262cd80618ca20",
+    "semantic_hash": "4a8e4aa5fb8eca16bb262cd80618ca20"
+  },
+  "src/components/Racks/RackOverview/NumericField.tsx": {
+    "mtime": 1795655060.3987453,
+    "seen": 1797154076.899848,
+    "ast_hash": "ef71d6ab8d8706a112fd368db299c8ff",
+    "semantic_hash": "ef71d6ab8d8706a112fd368db299c8ff"
+  },
+  "src/components/Racks/RackOverview/OverviewFloatingCard.tsx": {
+    "mtime": 1795655079.813925,
+    "seen": 1797154076.9013789,
+    "ast_hash": "b1fedfcea8f80e76344377933b7905a0",
+    "semantic_hash": "b1fedfcea8f80e76344377933b7905a0"
+  },
+  "src/components/Racks/RackOverview/OverviewLocationFloater.tsx": {
+    "mtime": 1795655083.6843183,
+    "seen": 1797154076.901588,
+    "ast_hash": "bc357d8adcea6b2164adbb8a9ccc601f",
+    "semantic_hash": "bc357d8adcea6b2164adbb8a9ccc601f"
+  },
+  "src/components/Racks/RackOverview/QuickSlotAssignment.tsx": {
+    "mtime": 1796398768.1479905,
+    "seen": 1797154076.9017653,
+    "ast_hash": "bec70f3dc3208a73b90bc5593e5e9835",
+    "semantic_hash": "bec70f3dc3208a73b90bc5593e5e9835"
+  },
+  "src/components/Racks/RackOverview/ROHeader.tsx": {
+    "mtime": 1796744138.2621777,
+    "seen": 1797154076.9020507,
+    "ast_hash": "961fb53400dbed4326d93227c524348f",
+    "semantic_hash": "961fb53400dbed4326d93227c524348f"
+  },
+  "src/components/Racks/RackOverview/RackConfiguration.tsx": {
+    "mtime": 1796310272.883293,
+    "seen": 1797154076.9022846,
+    "ast_hash": "275f6728f6563db5a72ec690cf02f729",
+    "semantic_hash": "275f6728f6563db5a72ec690cf02f729"
+  },
+  "src/components/Racks/RackOverview/RackOverview.module.css": {
+    "mtime": 1796918501.5619028,
+    "seen": 1797154076.9025035,
+    "ast_hash": "731faff8ea44697e9fae2d40001ca6a0",
+    "semantic_hash": "731faff8ea44697e9fae2d40001ca6a0",
+    "ast_empty": true
+  },
+  "src/components/Racks/RackOverview/RackOverview.tsx": {
+    "mtime": 1797156302.3500655,
+    "seen": 1797156934.2323282,
+    "ast_hash": "9311aa787b74b5333841437ee576a35b",
+    "semantic_hash": ""
+  },
+  "src/components/Racks/RackOverview/RackOverviewToolbar.tsx": {
+    "mtime": 1795655067.149095,
+    "seen": 1797154076.9027205,
+    "ast_hash": "c08ce8e2def3b8f4c2b9544a60ee3e87",
+    "semantic_hash": "c08ce8e2def3b8f4c2b9544a60ee3e87"
+  },
+  "src/components/Racks/RackOverview/RackPreview3D.tsx": {
+    "mtime": 1796309502.421319,
+    "seen": 1797154076.9029405,
+    "ast_hash": "85f775e55a42e94566a4446d21f97071",
+    "semantic_hash": "85f775e55a42e94566a4446d21f97071"
+  },
+  "src/components/Racks/RackOverview/RackViewCube.tsx": {
+    "mtime": 1796398261.6312325,
+    "seen": 1797154076.903155,
+    "ast_hash": "fe49719deb3e94741516f543ada70718",
+    "semantic_hash": "fe49719deb3e94741516f543ada70718"
+  },
+  "src/components/Racks/RackOverview/SceneObjectConfiguration.tsx": {
+    "mtime": 1795655168.1786368,
+    "seen": 1797154076.9033694,
+    "ast_hash": "7305ff6cf2f54593314dca86fd086a57",
+    "semantic_hash": "7305ff6cf2f54593314dca86fd086a57"
+  },
+  "src/components/Racks/RackOverview/ShelfHeightVisualizer.tsx": {
+    "mtime": 1795659276.7404833,
+    "seen": 1797154076.9035811,
+    "ast_hash": "35fdcc49be1bad98240209dbbc5fa731",
+    "semantic_hash": "35fdcc49be1bad98240209dbbc5fa731"
+  },
+  "src/components/Racks/RackOverview/SlotEditor.tsx": {
+    "mtime": 1795655171.7670574,
+    "seen": 1797154076.9037886,
+    "ast_hash": "b9338e9f3a2e6a3201cb52b0e572a713",
+    "semantic_hash": "b9338e9f3a2e6a3201cb52b0e572a713"
+  },
+  "src/components/Racks/RackOverview/constants.ts": {
+    "mtime": 1794986411.848484,
+    "seen": 1797154076.9039388,
+    "ast_hash": "2dbfe31473dbc67f998629e37176e3f4",
+    "semantic_hash": "2dbfe31473dbc67f998629e37176e3f4"
+  },
+  "src/components/Racks/RackOverview/createRackModel.ts": {
+    "mtime": 1796310645.6997497,
+    "seen": 1797154076.904078,
+    "ast_hash": "01a4712f541f28d4f512788a74865198",
+    "semantic_hash": "01a4712f541f28d4f512788a74865198"
+  },
+  "src/components/Racks/RackOverview/gridGeometry.ts": {
+    "mtime": 1795741557.8920255,
+    "seen": 1797154076.90424,
+    "ast_hash": "3a4d03130313f0f0a11d1e31e664929d",
+    "semantic_hash": "3a4d03130313f0f0a11d1e31e664929d"
+  },
+  "src/components/Racks/RackOverview/rackLayoutUtils.ts": {
+    "mtime": 1795135498.4411197,
+    "seen": 1797154076.9044309,
+    "ast_hash": "727a1c4880e48ec11e148c08ed626687",
+    "semantic_hash": "727a1c4880e48ec11e148c08ed626687"
+  },
+  "src/components/Racks/RackOverview/slotColors.ts": {
+    "mtime": 1794271676.3256652,
+    "seen": 1797154076.9045877,
+    "ast_hash": "27dffaf4ae461e952fa3ac483d86d0cd",
+    "semantic_hash": "27dffaf4ae461e952fa3ac483d86d0cd"
+  },
+  "src/components/Racks/RackOverview/slotLabel.ts": {
+    "mtime": 1796310645.5425313,
+    "seen": 1797154076.904729,
+    "ast_hash": "5f66a24e82e44e1c7585b75c058de3ab",
+    "semantic_hash": "5f66a24e82e44e1c7585b75c058de3ab"
+  },
+  "src/components/Racks/RackOverview/trackCameraTap.ts": {
+    "mtime": 1796142737.3491566,
+    "seen": 1797154076.9048984,
+    "ast_hash": "9efbfbe4950ee8e9cc54496a6eb92ebe",
+    "semantic_hash": "9efbfbe4950ee8e9cc54496a6eb92ebe"
+  },
+  "src/components/Racks/RackOverview/useShelfDraftActions.ts": {
+    "mtime": 1795741747.3543093,
+    "seen": 1797154076.9050918,
+    "ast_hash": "3fa9b81dab95f8824ae10f006d238851",
+    "semantic_hash": "3fa9b81dab95f8824ae10f006d238851"
+  },
+  "src/components/Racks/RackOverview/warehouseSceneObjects.ts": {
+    "mtime": 1795503143.1941624,
+    "seen": 1797154076.9052546,
+    "ast_hash": "f80e36e8deb1558b1a3ca14056ace690",
+    "semantic_hash": "f80e36e8deb1558b1a3ca14056ace690"
+  },
+  "src/components/Sidebar/Accounts.module.css": {
+    "mtime": 1796912086.0845084,
+    "seen": 1797154076.9053926,
+    "ast_hash": "3598a378263e85a3f0d17c741c0a9d5f",
+    "semantic_hash": "3598a378263e85a3f0d17c741c0a9d5f",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/Accounts.tsx": {
+    "mtime": 1797156302.3510625,
+    "seen": 1797156934.2342236,
+    "ast_hash": "b0305171bf54b8f73da1870c48b33e4a",
+    "semantic_hash": ""
+  },
+  "src/components/Sidebar/History.module.css": {
+    "mtime": 1796744138.265345,
+    "seen": 1797154076.9055324,
+    "ast_hash": "c0bc0e9f4ce01916c201a53774f54d84",
+    "semantic_hash": "c0bc0e9f4ce01916c201a53774f54d84",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/History.tsx": {
+    "mtime": 1796744138.2663913,
+    "seen": 1797154076.905535,
+    "ast_hash": "bd20d63074f9cb58ab8a6121e459411d",
+    "semantic_hash": "bd20d63074f9cb58ab8a6121e459411d"
+  },
+  "src/components/Sidebar/Home.module.css": {
+    "mtime": 1796912086.0845084,
+    "seen": 1797154076.90567,
+    "ast_hash": "64985f7fb4e610ca5c7a6c4dbedcc1de",
+    "semantic_hash": "64985f7fb4e610ca5c7a6c4dbedcc1de",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/Home.tsx": {
+    "mtime": 1796744138.2674172,
+    "seen": 1797154076.9056728,
+    "ast_hash": "19125ba7b9d022b88c61407cef8180f9",
+    "semantic_hash": "19125ba7b9d022b88c61407cef8180f9"
+  },
+  "src/components/Sidebar/Icon.tsx": {
+    "mtime": 1793835484.6701512,
+    "seen": 1797154076.9058058,
+    "ast_hash": "88934aadb72a62c89b1107738e9606af",
+    "semantic_hash": "88934aadb72a62c89b1107738e9606af"
+  },
+  "src/components/Sidebar/Information.module.css": {
+    "mtime": 1796912086.0850203,
+    "seen": 1797154076.9059432,
+    "ast_hash": "0af1e2ff47dcfdc77978b128fc35225f",
+    "semantic_hash": "0af1e2ff47dcfdc77978b128fc35225f",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/Information.tsx": {
+    "mtime": 1797156443.548808,
+    "seen": 1797156934.2349305,
+    "ast_hash": "67ab5f350c93a882677152fdbe1b6236",
+    "semantic_hash": ""
+  },
+  "src/components/Sidebar/Inventory.module.css": {
+    "mtime": 1796912086.0860462,
+    "seen": 1797154076.9060829,
+    "ast_hash": "735e916bc67a200008a2c33eef99c2ff",
+    "semantic_hash": "735e916bc67a200008a2c33eef99c2ff",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/SectionPage.module.css": {
+    "mtime": 1793835705.8663223,
+    "seen": 1797154076.9060855,
+    "ast_hash": "9288bbcd2204164bee86c2a16c39a5f4",
+    "semantic_hash": "9288bbcd2204164bee86c2a16c39a5f4",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/SectionPage.tsx": {
+    "mtime": 1793812511.147508,
+    "seen": 1797154076.9060874,
+    "ast_hash": "62e3cbf802185bc3740c3a8d21e50af6",
+    "semantic_hash": "62e3cbf802185bc3740c3a8d21e50af6"
+  },
+  "src/components/Sidebar/Settings.module.css": {
+    "mtime": 1796912086.0865583,
+    "seen": 1797154076.906235,
+    "ast_hash": "6a87ab418b959c51943076313813f93b",
+    "semantic_hash": "6a87ab418b959c51943076313813f93b",
+    "ast_empty": true
+  },
+  "src/components/Sidebar/Settings.tsx": {
+    "mtime": 1796912086.0875819,
+    "seen": 1797154076.906239,
+    "ast_hash": "89ff34851a2cd351c8cbb1c1532a2777",
+    "semantic_hash": "89ff34851a2cd351c8cbb1c1532a2777"
+  },
+  "src/components/Sidebar/Sidebar.tsx": {
+    "mtime": 1797155702.2162776,
+    "seen": 1797156934.235516,
+    "ast_hash": "f4360b3bbc99e7692e0cb3a0b57d5972",
+    "semantic_hash": ""
+  },
+  "src/components/Sidebar/sidebar.css": {
+    "mtime": 1796912086.0880928,
+    "seen": 1797154076.9065225,
+    "ast_hash": "d269a8c5caa4f96dc6d9baf8fb31475c",
+    "semantic_hash": "d269a8c5caa4f96dc6d9baf8fb31475c",
+    "ast_empty": true
+  },
+  "src/components/common/ColorPicker.module.css": {
+    "mtime": 1794271676.8946905,
+    "seen": 1797154076.9065263,
+    "ast_hash": "eb9e70cc920d87e5b69cd55129c5b21c",
+    "semantic_hash": "eb9e70cc920d87e5b69cd55129c5b21c",
+    "ast_empty": true
+  },
+  "src/components/common/ColorPicker.tsx": {
+    "mtime": 1794271676.704497,
+    "seen": 1797154076.9065304,
+    "ast_hash": "87c2cbf176c5a41d89a8e341e5e59cd4",
+    "semantic_hash": "87c2cbf176c5a41d89a8e341e5e59cd4"
+  },
+  "src/components/common/DeletionConfirmation.module.css": {
+    "mtime": 1795655202.579899,
+    "seen": 1797154076.906704,
+    "ast_hash": "ceb20b281e998cec441de3a6598099b1",
+    "semantic_hash": "ceb20b281e998cec441de3a6598099b1",
+    "ast_empty": true
+  },
+  "src/components/common/DeletionConfirmation.tsx": {
+    "mtime": 1795655173.486069,
+    "seen": 1797154076.9067066,
+    "ast_hash": "609cbbfe322bf628eab843963608fb59",
+    "semantic_hash": "609cbbfe322bf628eab843963608fb59"
+  },
+  "src/components/common/PageHeading.module.css": {
+    "mtime": 1796912086.0886009,
+    "seen": 1797154076.9068582,
+    "ast_hash": "074bb432ccc25204754b11ad36a7b927",
+    "semantic_hash": "074bb432ccc25204754b11ad36a7b927",
+    "ast_empty": true
+  },
+  "src/components/common/PageHeading.tsx": {
+    "mtime": 1796744138.270483,
+    "seen": 1797154076.9068613,
+    "ast_hash": "16b1c0bf130d19b5fd650c39b43b7bcd",
+    "semantic_hash": "16b1c0bf130d19b5fd650c39b43b7bcd"
+  },
+  "src/data/CatalogContext.tsx": {
+    "mtime": 1794033720.3313253,
+    "seen": 1797154076.9070015,
+    "ast_hash": "38454188d6970fd67d07585fe6103de4",
+    "semantic_hash": "38454188d6970fd67d07585fe6103de4"
+  },
+  "src/data/SlotColorContext.tsx": {
+    "mtime": 1794271809.545691,
+    "seen": 1797154076.90715,
+    "ast_hash": "b265991cd7ed9f32ed10cd435d9d28e0",
+    "semantic_hash": "b265991cd7ed9f32ed10cd435d9d28e0"
+  },
+  "src/data/inventorySettings.ts": {
+    "mtime": 1797155962.1801007,
+    "seen": 1797156934.236566,
+    "ast_hash": "a82ef79294b709743154f72cb5573ce0",
+    "semantic_hash": ""
+  },
+  "src/data/rackStorage.ts": {
+    "mtime": 1797156055.2354076,
+    "seen": 1797156934.2365687,
+    "ast_hash": "a171b22514441ae152e3bbbbea91ed85",
+    "semantic_hash": ""
+  },
+  "src/index.css": {
+    "mtime": 1796744138.270483,
+    "seen": 1797154076.9075599,
+    "ast_hash": "2a44bcb9149122dd9a2997a3832ad0b6",
+    "semantic_hash": "2a44bcb9149122dd9a2997a3832ad0b6",
+    "ast_empty": true
+  },
+  "src/main.tsx": {
+    "mtime": 1796224050.5920365,
+    "seen": 1797154076.9075625,
+    "ast_hash": "7b5508220849012bc6a01815cc1a6314",
+    "semantic_hash": "7b5508220849012bc6a01815cc1a6314"
+  },
+  "supabase/functions/create-account/index.ts": {
+    "mtime": 1797155676.8515658,
+    "seen": 1797156934.2367995,
+    "ast_hash": "61da0229bd731f4c75807363c5a96332",
+    "semantic_hash": ""
+  },
+  "supabase/functions/username-login/index.ts": {
+    "mtime": 1793928770.1337564,
+    "seen": 1797154076.9078324,
+    "ast_hash": "c8c96df453c260c97968ea041fd6f83c",
+    "semantic_hash": "c8c96df453c260c97968ea041fd6f83c"
+  },
+  "tsconfig.app.json": {
+    "mtime": 1793751283.7629313,
+    "seen": 1797154076.9079745,
+    "ast_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a",
+    "semantic_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a"
+  },
+  "tsconfig.json": {
+    "mtime": 1793751283.7689111,
+    "seen": 1797154076.9081047,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "tsconfig.node.json": {
+    "mtime": 1793751283.770905,
+    "seen": 1797154076.9082394,
+    "ast_hash": "f9cb81ddcea69ffdab672fc8c48dca66",
+    "semantic_hash": "f9cb81ddcea69ffdab672fc8c48dca66"
+  },
+  "vite.config.ts": {
+    "mtime": 1793934071.9844873,
+    "seen": 1797154076.9083638,
+    "ast_hash": "2e0db85a0f2a0641e8d363d6f0004314",
+    "semantic_hash": "2e0db85a0f2a0641e8d363d6f0004314"
+  },
+  "e2e/data-safety.spec.ts": {
+    "mtime": 1797156443.6644976,
+    "seen": 1797156934.226366,
+    "ast_hash": "7cad1758b07ff2aa2815f044ec66f8fe",
+    "semantic_hash": ""
+  },
+  "scripts/data-safety.test.mjs": {
+    "mtime": 1797156535.0779934,
+    "seen": 1797156934.2270653,
+    "ast_hash": "a9f9dc552a542db221c9f52b3181c479",
+    "semantic_hash": ""
+  },
+  "scripts/launcher.test.cjs": {
+    "mtime": 1797155919.4941769,
+    "seen": 1797156934.2270675,
+    "ast_hash": "0bf4334347b8c6e8923a8481a54e8137",
+    "semantic_hash": ""
+  },
+  "supabase/functions/manage-account/index.test.ts": {
+    "mtime": 1797156136.5220828,
+    "seen": 1797156934.2368019,
+    "ast_hash": "ec191bed722ccab78e98db3209ac9888",
+    "semantic_hash": ""
+  },
+  "supabase/functions/manage-account/index.ts": {
+    "mtime": 1797155632.4256735,
+    "seen": 1797156934.2368035,
+    "ast_hash": "38c4dc60372ff49bc52baff1c6fdebd8",
+    "semantic_hash": ""
+  },
+  "test-results/.last-run.json": {
+    "mtime": 1797156537.5995307,
+    "seen": 1797156934.2369275,
+    "ast_hash": "f196824657d8858bc7fa44eecbba38b1",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.2046244,
+    "seen": 1797156934.2373805,
+    "ast_hash": "882e8973decf34f8593d05fce8a7836c",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.3182535,
+    "seen": 1797156934.2373827,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.3182535,
+    "seen": 1797156934.2373846,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.3192513,
+    "seen": 1797156934.237386,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.3192513,
+    "seen": 1797156934.2373874,
+    "ast_hash": "7432e0380d662f07eb3c1692cd95ae17",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2056456,
+    "seen": 1797156934.2373893,
+    "ast_hash": "99e155078c3f8308c09a9206fc9a56b3",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.2061572,
+    "seen": 1797156934.2373908,
+    "ast_hash": "32b2ca0c78bb5d48e3ead32410f554f7",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.3302217,
+    "seen": 1797156934.2373924,
+    "ast_hash": "34e56086286c24b90fe804f0a3c9c888",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.3312192,
+    "seen": 1797156934.2373939,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.3312192,
+    "seen": 1797156934.2373958,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.3332138,
+    "seen": 1797156934.2373972,
+    "ast_hash": "771c6052df0e5041bcbd6a1181f9eda8",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.3342113,
+    "seen": 1797156934.2373986,
+    "ast_hash": "99e5c00df0a43cce3a2eb3013edeb876",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.3342113,
+    "seen": 1797156934.2374005,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.3342113,
+    "seen": 1797156934.237402,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.2066698,
+    "seen": 1797156934.2374034,
+    "ast_hash": "88ab749432d9fef5254baa98bb66f433",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.3362057,
+    "seen": 1797156934.2374046,
+    "ast_hash": "f509027720487490ed767573d2cd43c0",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.3362057,
+    "seen": 1797156934.2374065,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.3362057,
+    "seen": 1797156934.237408,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.337203,
+    "seen": 1797156934.2374096,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.3382006,
+    "seen": 1797156934.237411,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.3611386,
+    "seen": 1797156934.2374127,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.3621361,
+    "seen": 1797156934.2374141,
+    "ast_hash": "561e4a168ffd6c5dab2b09176b854418",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.3621361,
+    "seen": 1797156934.2374158,
+    "ast_hash": "469edea2583ed77f238726d484be4031",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.3631337,
+    "seen": 1797156934.2374172,
+    "ast_hash": "516bd548533026c4d5f291f865c1735b",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.3641307,
+    "seen": 1797156934.2374184,
+    "ast_hash": "b8e7a7c21497d09a396b8d477092ce06",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.207181,
+    "seen": 1797156934.23742,
+    "ast_hash": "edccd1e28be2429dd14181ab3989e52d",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.3641307,
+    "seen": 1797156934.2374218,
+    "ast_hash": "f7eb071a270210f0c48582987cdbf7f2",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.3651285,
+    "seen": 1797156934.2374232,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.3651285,
+    "seen": 1797156934.2374246,
+    "ast_hash": "646950d3e34f2a937e0e54694509f03d",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.2076914,
+    "seen": 1797156934.2374263,
+    "ast_hash": "29bbdc0933d037ec06aca966abd4c722",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.3661258,
+    "seen": 1797156934.2374275,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.3671234,
+    "seen": 1797156934.237429,
+    "ast_hash": "773843a43b0d7243c6e55cf0aada4313",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.368121,
+    "seen": 1797156934.2374306,
+    "ast_hash": "7f905d72f0145940e8c3dd774cda1987",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.2087126,
+    "seen": 1797156934.237432,
+    "ast_hash": "7189e229767eea19f0fdb7186d9f4250",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.3691175,
+    "seen": 1797156934.2374337,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.3701153,
+    "seen": 1797156934.237435,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.3701153,
+    "seen": 1797156934.2374368,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.371112,
+    "seen": 1797156934.2374382,
+    "ast_hash": "7b04460e08b843a2fdeedee53723726a",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.371112,
+    "seen": 1797156934.2374396,
+    "ast_hash": "2b0fec227b9d86bf55edf853d980dc94",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.3721097,
+    "seen": 1797156934.2374413,
+    "ast_hash": "b787f037cc5eb2f12fbce98bc1b2a469",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.3741043,
+    "seen": 1797156934.2374427,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.3751013,
+    "seen": 1797156934.2374442,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.3751013,
+    "seen": 1797156934.2374456,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.3780935,
+    "seen": 1797156934.2374473,
+    "ast_hash": "9c03b65fc46e1ede62d081535563cd7f",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.3790908,
+    "seen": 1797156934.2374485,
+    "ast_hash": "95f32647d3d25ab537243933883ad8ec",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.380088,
+    "seen": 1797156934.23745,
+    "ast_hash": "f6d7efe2298287be385b3511c1915eed",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.380088,
+    "seen": 1797156934.2374516,
+    "ast_hash": "022050f8d388ed846ffab412d20db176",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.3810854,
+    "seen": 1797156934.237453,
+    "ast_hash": "5bbcdff8a8f94e99da849e28b151d83a",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.3810854,
+    "seen": 1797156934.2374547,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.3810854,
+    "seen": 1797156934.2374558,
+    "ast_hash": "2c369090432230768f473091fad12327",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.3820827,
+    "seen": 1797156934.2374575,
+    "ast_hash": "4959e1e4376017c2a9235468cd41969e",
+    "semantic_hash": ""
+  },
+  ".agent/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.209218,
+    "seen": 1797156934.2374587,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.217217,
+    "seen": 1797156934.2374601,
+    "ast_hash": "dd4bd64018672c4d743e968c89566f54",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.4378831,
+    "seen": 1797156934.2374618,
+    "ast_hash": "08d014cc7e564078a68ad5e0b31c1a7f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.4378831,
+    "seen": 1797156934.2374632,
+    "ast_hash": "3ddd9497ad357d386a08d27e9e6e3f25",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.4378831,
+    "seen": 1797156934.2374647,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.4388802,
+    "seen": 1797156934.237466,
+    "ast_hash": "09a79cac2d8a26b2ba188ec0da805cf1",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2182152,
+    "seen": 1797156934.2374678,
+    "ast_hash": "09bd1c8556cabc39718c8925bfa32f56",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.2182152,
+    "seen": 1797156934.2374692,
+    "ast_hash": "2b7920a1337c8277ba85d7337b35ad17",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.439878,
+    "seen": 1797156934.2374713,
+    "ast_hash": "4dc058cbd273b89f9bab0437db1205ed",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.4408758,
+    "seen": 1797156934.2374728,
+    "ast_hash": "413da6eb075a6c3ed05de43f760f3be8",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.4408758,
+    "seen": 1797156934.2374742,
+    "ast_hash": "0bf2887698d75473acd5a5b0ccbe1d3e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.4418724,
+    "seen": 1797156934.2374759,
+    "ast_hash": "6805984a39edac8cee39fbcb4e09e947",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.4418724,
+    "seen": 1797156934.237477,
+    "ast_hash": "9bd3c95f5128cb80b2db67cbdb47323e",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.4418724,
+    "seen": 1797156934.237479,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.4428697,
+    "seen": 1797156934.2374804,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.2192113,
+    "seen": 1797156934.2374823,
+    "ast_hash": "649f9a922759db2ba4cad754cd967cff",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.4438667,
+    "seen": 1797156934.2374837,
+    "ast_hash": "480c7e44392d4548a3765535559f0a6f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.4438667,
+    "seen": 1797156934.2374854,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.4448643,
+    "seen": 1797156934.2374868,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.4458623,
+    "seen": 1797156934.2374883,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.4458623,
+    "seen": 1797156934.2374897,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.44686,
+    "seen": 1797156934.2374911,
+    "ast_hash": "4a4fb8494ddda3d2b4687b938209eb32",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.44686,
+    "seen": 1797156934.2374928,
+    "ast_hash": "0b70876ee76768440ff8bbebb56a31cf",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.4478567,
+    "seen": 1797156934.2374942,
+    "ast_hash": "6d968a808ae8fc10c801c2314e9a97bb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.4478567,
+    "seen": 1797156934.237496,
+    "ast_hash": "e85b91c913ed212ee01e52e3d2b83714",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.4488537,
+    "seen": 1797156934.237497,
+    "ast_hash": "88c7e517902f774f1f365d374d517cf4",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.2192113,
+    "seen": 1797156934.2374985,
+    "ast_hash": "8d83972975808cbc356bd5679b962b34",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.4488537,
+    "seen": 1797156934.2375002,
+    "ast_hash": "efe72e76da539b4b323ca25a4feeb679",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.449851,
+    "seen": 1797156934.2375016,
+    "ast_hash": "26bc1661aceef6a0989faa666f705bea",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.449851,
+    "seen": 1797156934.237503,
+    "ast_hash": "22762934fa54da6b3e569bb9bfae1f71",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.2202091,
+    "seen": 1797156934.2375047,
+    "ast_hash": "5935b37632f698b4bcb9e85bc5689da9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.4508486,
+    "seen": 1797156934.2375062,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.4508486,
+    "seen": 1797156934.2375076,
+    "ast_hash": "d4db3672050d72bd68949ef6ca614569",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.4518454,
+    "seen": 1797156934.237509,
+    "ast_hash": "3023258452b4af3343a36cae0ccc5ce6",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.2202091,
+    "seen": 1797156934.2375107,
+    "ast_hash": "73b51e10cc0cc1be35f7228793304f0d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.4528432,
+    "seen": 1797156934.237512,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.4528432,
+    "seen": 1797156934.2375138,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.4538412,
+    "seen": 1797156934.2375152,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.4538412,
+    "seen": 1797156934.2375166,
+    "ast_hash": "ddc8487be8e908403f90c29b21d2570f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.4548378,
+    "seen": 1797156934.237518,
+    "ast_hash": "88140521e35d583d2aa3e2f03859915d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.4548378,
+    "seen": 1797156934.2375195,
+    "ast_hash": "5754310e46877c988f53838d41da1e00",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.4548378,
+    "seen": 1797156934.237521,
+    "ast_hash": "e9a6135477c9e1ea0610ba4b30fcf4b9",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.4558349,
+    "seen": 1797156934.2375224,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.4558349,
+    "seen": 1797156934.237524,
+    "ast_hash": "1f3f0852bbbf56f90dc547d00894dd76",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.4568324,
+    "seen": 1797156934.2375252,
+    "ast_hash": "d295de2156c17ea720a786c595aea666",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.4568324,
+    "seen": 1797156934.237527,
+    "ast_hash": "0bd98578a13ed4c9edb22cd3de4ae5fb",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.4568324,
+    "seen": 1797156934.2375283,
+    "ast_hash": "503ee79d3a9f093fa62b616d40bbc850",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.4578292,
+    "seen": 1797156934.2375295,
+    "ast_hash": "fbedb05ecee2abb30af4c473de67c343",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.4578292,
+    "seen": 1797156934.2375312,
+    "ast_hash": "16cfad4cde91da597491055320b2c3ba",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.458827,
+    "seen": 1797156934.2375326,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.458827,
+    "seen": 1797156934.237534,
+    "ast_hash": "56fb1112804e349382d63cdad619334d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.4598246,
+    "seen": 1797156934.2375355,
+    "ast_hash": "c6d78ae7d1eb9094f0a68b1b333a613d",
+    "semantic_hash": ""
+  },
+  ".agents/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.2212136,
+    "seen": 1797156934.237537,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  ".agents/skills/ponytail/SKILL.md": {
+    "mtime": 1796744138.225198,
+    "seen": 1797156934.2375383,
+    "ast_hash": "1dfb5c89a3089b4ee76f314258b7a2b3",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-asset-producer.md": {
+    "mtime": 1796142500.7671304,
+    "seen": 1797156934.2375398,
+    "ast_hash": "13f4a9c8e49988c43b46ca23d0443be0",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-documenter.md": {
+    "mtime": 1796142500.7671304,
+    "seen": 1797156934.2375417,
+    "ast_hash": "95415c8b2b294899c07315796e326af5",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-finish-reviewer.md": {
+    "mtime": 1796142500.7681274,
+    "seen": 1797156934.237543,
+    "ast_hash": "a5fd4e5c51490b69ef6ac55f46f860af",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-manual-edit-applier.md": {
+    "mtime": 1796142500.7681274,
+    "seen": 1797156934.2375448,
+    "ast_hash": "d30576079af20b96cad7db8d8554e9da",
+    "semantic_hash": ""
+  },
+  ".claude/agents/impeccable-motion-reviewer.md": {
+    "mtime": 1796142500.7691252,
+    "seen": 1797156934.237546,
+    "ast_hash": "9052ec3e0503eb5ddf0915f6a7249f16",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.2261953,
+    "seen": 1797156934.2375476,
+    "ast_hash": "8097c287aa2414d49e1deb247ed34ec7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.396046,
+    "seen": 1797156934.2375488,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.396046,
+    "seen": 1797156934.2375503,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.4020298,
+    "seen": 1797156934.237552,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.403027,
+    "seen": 1797156934.2375534,
+    "ast_hash": "9b5846e6feeacd8b005292b5f9e5c68d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2261953,
+    "seen": 1797156934.237555,
+    "ast_hash": "4d8c3d01b18266410387e01d53675ce1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.2271924,
+    "seen": 1797156934.2375565,
+    "ast_hash": "f5062d40bd6d3f39b97313c4e5bc44c2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.4050221,
+    "seen": 1797156934.2375581,
+    "ast_hash": "4f43781fe23caaadbe46621b84a05fd8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.4060202,
+    "seen": 1797156934.2375596,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.4060202,
+    "seen": 1797156934.2375607,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.4070168,
+    "seen": 1797156934.2375624,
+    "ast_hash": "0cf4ac58975593d69d76e5e5ebe70354",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.4070168,
+    "seen": 1797156934.2375638,
+    "ast_hash": "db017c196d8437b2b1747fa382984415",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.4080145,
+    "seen": 1797156934.2375655,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.4080145,
+    "seen": 1797156934.237567,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.2271924,
+    "seen": 1797156934.2375686,
+    "ast_hash": "7ff7163485919fc4f82946f898f09165",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.4094357,
+    "seen": 1797156934.2375698,
+    "ast_hash": "e61a763739fe9f05cf8fcae5ffce27c1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.4094357,
+    "seen": 1797156934.2375712,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.4104288,
+    "seen": 1797156934.2375727,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.4104288,
+    "seen": 1797156934.237574,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.4114258,
+    "seen": 1797156934.2375758,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.4114258,
+    "seen": 1797156934.2375772,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.4124234,
+    "seen": 1797156934.2375784,
+    "ast_hash": "4b013c7acfcf25518159cb9bf86c554f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.4124234,
+    "seen": 1797156934.2375803,
+    "ast_hash": "bb9176351fe63bd21142c8f91eec2141",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.4124234,
+    "seen": 1797156934.2375817,
+    "ast_hash": "3ad5115938be64a4881f7103c1139968",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.4134204,
+    "seen": 1797156934.2375834,
+    "ast_hash": "374542f288a8fb2a8d7ff8bdda48270c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.22819,
+    "seen": 1797156934.2375848,
+    "ast_hash": "1345afa10b82820a210a4d95e0f4ff65",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.414418,
+    "seen": 1797156934.2375865,
+    "ast_hash": "c3ba8bdaab68474f6de8c1941e299b4b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.414418,
+    "seen": 1797156934.2375877,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.414418,
+    "seen": 1797156934.2375894,
+    "ast_hash": "90d1047a6c37fc1b457957f33241e229",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.22819,
+    "seen": 1797156934.2375908,
+    "ast_hash": "23beaa85141ec3b7abf8c7702daabf16",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.4154155,
+    "seen": 1797156934.2375922,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.4164124,
+    "seen": 1797156934.2375941,
+    "ast_hash": "47a23724d1b8f043665a4e5612d13481",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.4164124,
+    "seen": 1797156934.2375956,
+    "ast_hash": "53f67929f57485cabb684ff12e46881b",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.2291877,
+    "seen": 1797156934.2375972,
+    "ast_hash": "1587eacdd2349fb3e5697f024cee6083",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.41741,
+    "seen": 1797156934.237599,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.41741,
+    "seen": 1797156934.2376006,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.4184072,
+    "seen": 1797156934.237602,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.4184072,
+    "seen": 1797156934.2376034,
+    "ast_hash": "c1864e18f03d9857a871095f0a679a08",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.4194043,
+    "seen": 1797156934.2376049,
+    "ast_hash": "780bf4b83c50731ea43f5bc77bb9f4b5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.4194043,
+    "seen": 1797156934.2376063,
+    "ast_hash": "225f578b5674c51d70f4b84f081c4cf2",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.4194043,
+    "seen": 1797156934.2376077,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.4204018,
+    "seen": 1797156934.2376091,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.4204018,
+    "seen": 1797156934.2376108,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.4213994,
+    "seen": 1797156934.237612,
+    "ast_hash": "0d17a4a6a3de84bf46ba2d3abf45215c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.4213994,
+    "seen": 1797156934.2376137,
+    "ast_hash": "285484b7e3e842214c4c2f3fddff6d84",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.4213994,
+    "seen": 1797156934.237615,
+    "ast_hash": "610eca3866134b3df168fa2968fcbd91",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.422397,
+    "seen": 1797156934.2376163,
+    "ast_hash": "196ae3d6b3c878bf6ed8228aee79e9fa",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.423395,
+    "seen": 1797156934.237618,
+    "ast_hash": "b64946650da7c7136d8932923632ed81",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.423395,
+    "seen": 1797156934.2376194,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.4243908,
+    "seen": 1797156934.237621,
+    "ast_hash": "a21e3d691e6dd5b960e2615e8c186f4f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.4243908,
+    "seen": 1797156934.2376223,
+    "ast_hash": "bb29ce34aec961f5c546c3a741d66fff",
+    "semantic_hash": ""
+  },
+  ".claude/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.230184,
+    "seen": 1797156934.237628,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/impeccable-asset-producer.md": {
+    "mtime": 1796142500.7701223,
+    "seen": 1797156934.2376297,
+    "ast_hash": "b10a22d787f54cdc3e3f13e0023e235a",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/impeccable-documenter.md": {
+    "mtime": 1796142500.7701223,
+    "seen": 1797156934.2376313,
+    "ast_hash": "1540d4b87513f7b2adeb5e191b9791d6",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/impeccable-finish-reviewer.md": {
+    "mtime": 1796142500.77112,
+    "seen": 1797156934.2376328,
+    "ast_hash": "721aac7545d8b5993cdc0942b42f4671",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/impeccable-manual-edit-applier.md": {
+    "mtime": 1796142500.77112,
+    "seen": 1797156934.2376344,
+    "ast_hash": "e1b0ef4b0ab03ab9d4ac56299248d684",
+    "semantic_hash": ""
+  },
+  ".cursor/agents/impeccable-motion-reviewer.md": {
+    "mtime": 1796142500.772117,
+    "seen": 1797156934.2376359,
+    "ast_hash": "534751b31f037dc066b48c5a2341764d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.2341745,
+    "seen": 1797156934.2376373,
+    "ast_hash": "6fa447a34f54dfed6c4cdddbb381b17d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.4688003,
+    "seen": 1797156934.237639,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.4697976,
+    "seen": 1797156934.2376404,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.4697976,
+    "seen": 1797156934.237642,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.4697976,
+    "seen": 1797156934.2376437,
+    "ast_hash": "1f91e155973327300c0e4d2a2484cc14",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2351713,
+    "seen": 1797156934.2376456,
+    "ast_hash": "afb49528a4d163256dde94e06a0f14a6",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.2351713,
+    "seen": 1797156934.237647,
+    "ast_hash": "8bc7c86cc676d0e2ca28a5f989845354",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.4747841,
+    "seen": 1797156934.2376487,
+    "ast_hash": "34e56086286c24b90fe804f0a3c9c888",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.4747841,
+    "seen": 1797156934.2376502,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.4757812,
+    "seen": 1797156934.2376518,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.4757812,
+    "seen": 1797156934.237653,
+    "ast_hash": "22c596990681070ad6898bdf30a39df7",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.4757812,
+    "seen": 1797156934.2376544,
+    "ast_hash": "ffdbc77ec473c42fd51be2ea639e6734",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.4767785,
+    "seen": 1797156934.237656,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.4767785,
+    "seen": 1797156934.2376575,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.2365303,
+    "seen": 1797156934.237659,
+    "ast_hash": "87bebfdb8fb0130ab62817b8128ffb4e",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.4777763,
+    "seen": 1797156934.2376604,
+    "ast_hash": "86b06a152cb5afa4ef6431b3b6d1a78d",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.478773,
+    "seen": 1797156934.2376616,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.478773,
+    "seen": 1797156934.2376633,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.479771,
+    "seen": 1797156934.2376647,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.479771,
+    "seen": 1797156934.2376664,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.4807677,
+    "seen": 1797156934.2376676,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.4807677,
+    "seen": 1797156934.2376692,
+    "ast_hash": "561e4a168ffd6c5dab2b09176b854418",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.4807677,
+    "seen": 1797156934.2376707,
+    "ast_hash": "e9bbc6e3275cb6f7d65e5648d795f9f6",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.481765,
+    "seen": 1797156934.237672,
+    "ast_hash": "516bd548533026c4d5f291f865c1735b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.481765,
+    "seen": 1797156934.2376735,
+    "ast_hash": "b8e7a7c21497d09a396b8d477092ce06",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.2365303,
+    "seen": 1797156934.237675,
+    "ast_hash": "792fc830ac6a63292c70ad9ff00eb0bf",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.4827628,
+    "seen": 1797156934.2376764,
+    "ast_hash": "15435ada31bf105c37968852822e294b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.4827628,
+    "seen": 1797156934.2376778,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.4837599,
+    "seen": 1797156934.2376797,
+    "ast_hash": "cf8af363fb7049766d3678a6ffa95490",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.237524,
+    "seen": 1797156934.237681,
+    "ast_hash": "29bbdc0933d037ec06aca966abd4c722",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.4847574,
+    "seen": 1797156934.2376823,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.4847574,
+    "seen": 1797156934.237684,
+    "ast_hash": "aac573145c4175ad0680643ed3431b20",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.4847574,
+    "seen": 1797156934.2376854,
+    "ast_hash": "531df7e62fef5a338d5e1d1f5c50a076",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.237524,
+    "seen": 1797156934.2376869,
+    "ast_hash": "b26929f7bf56c61bd07b3b0aef25af3a",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.4857547,
+    "seen": 1797156934.2376883,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.4867525,
+    "seen": 1797156934.2376902,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.4867525,
+    "seen": 1797156934.2376919,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.487749,
+    "seen": 1797156934.237693,
+    "ast_hash": "9d800ddc63d30de3b8fb8c6e1960df0c",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.487749,
+    "seen": 1797156934.2376947,
+    "ast_hash": "ebc48f3305ae502dc45be703d9eb4905",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.4984312,
+    "seen": 1797156934.2376962,
+    "ast_hash": "3acf6de2e7dcdd41f45cd347bf624b1b",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.4984312,
+    "seen": 1797156934.2376978,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.499429,
+    "seen": 1797156934.237699,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.499429,
+    "seen": 1797156934.2377007,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.500426,
+    "seen": 1797156934.237702,
+    "ast_hash": "9c03b65fc46e1ede62d081535563cd7f",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.500426,
+    "seen": 1797156934.2377033,
+    "ast_hash": "61723abc9ab6732c634f758c7400db43",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.500426,
+    "seen": 1797156934.237705,
+    "ast_hash": "f6d7efe2298287be385b3511c1915eed",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.5233648,
+    "seen": 1797156934.2377064,
+    "ast_hash": "684a6c1d6553aabbf02ca456570a0362",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.5463035,
+    "seen": 1797156934.2377079,
+    "ast_hash": "1d7279149dc127d148381a0357cbe0a7",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.5692418,
+    "seen": 1797156934.2377093,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.5911834,
+    "seen": 1797156934.237711,
+    "ast_hash": "c61ba28d3ef9ed33955605072fc44944",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.5911834,
+    "seen": 1797156934.2377124,
+    "ast_hash": "a04138d35c4bfddd7474bb516396d6d0",
+    "semantic_hash": ""
+  },
+  ".cursor/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.238521,
+    "seen": 1797156934.2377138,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.2425108,
+    "seen": 1797156934.2377155,
+    "ast_hash": "40ede1fc6c32c2c899c2d8c47b630674",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.6211038,
+    "seen": 1797156934.237717,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.6224592,
+    "seen": 1797156934.2377186,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.6229682,
+    "seen": 1797156934.23772,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.624961,
+    "seen": 1797156934.2377217,
+    "ast_hash": "c9e51c2ffd1fc9dfb444d24e7dd6c4a7",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2425108,
+    "seen": 1797156934.2377229,
+    "ast_hash": "3e513ee4543f4ad84e8267a7c3da9288",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.2435086,
+    "seen": 1797156934.2377243,
+    "ast_hash": "6e0c18fd36acab4be9c2eb720649ffe3",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.625958,
+    "seen": 1797156934.2377257,
+    "ast_hash": "34e56086286c24b90fe804f0a3c9c888",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.626955,
+    "seen": 1797156934.2377272,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.626955,
+    "seen": 1797156934.2377288,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.6279528,
+    "seen": 1797156934.2377303,
+    "ast_hash": "5ac254c6cc27f26edb127c484e307090",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.6279528,
+    "seen": 1797156934.237732,
+    "ast_hash": "e98f9f18e1c83a0beb9fc759a9694bba",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.6279528,
+    "seen": 1797156934.2377334,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.62895,
+    "seen": 1797156934.2377346,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.2435086,
+    "seen": 1797156934.2377362,
+    "ast_hash": "cdafdab3a7510dc2c13ae1b5696a2a28",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.6299472,
+    "seen": 1797156934.2377374,
+    "ast_hash": "2db1ecdab096f289abf9b8a264edb41b",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.630945,
+    "seen": 1797156934.237739,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.630945,
+    "seen": 1797156934.2377405,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.6319418,
+    "seen": 1797156934.2377422,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.6319418,
+    "seen": 1797156934.2377436,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.6319418,
+    "seen": 1797156934.2377448,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.632939,
+    "seen": 1797156934.2377465,
+    "ast_hash": "561e4a168ffd6c5dab2b09176b854418",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.632939,
+    "seen": 1797156934.237748,
+    "ast_hash": "34622cdd212bada21543495d5b02aee7",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.6339364,
+    "seen": 1797156934.2377496,
+    "ast_hash": "516bd548533026c4d5f291f865c1735b",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.6339364,
+    "seen": 1797156934.237751,
+    "ast_hash": "b8e7a7c21497d09a396b8d477092ce06",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.2435086,
+    "seen": 1797156934.237753,
+    "ast_hash": "6a2faad9b47ba857d336072e07b8967c",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.6349337,
+    "seen": 1797156934.2377543,
+    "ast_hash": "dcc7afdaa2e04777812136c2bd0a98fa",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.6349337,
+    "seen": 1797156934.237756,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.6359313,
+    "seen": 1797156934.2377572,
+    "ast_hash": "97716fda0e2fef0c320fe0cab07da3a9",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.2445052,
+    "seen": 1797156934.2377586,
+    "ast_hash": "29bbdc0933d037ec06aca966abd4c722",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.6369286,
+    "seen": 1797156934.2377605,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.6369286,
+    "seen": 1797156934.237762,
+    "ast_hash": "6cc3efe29a3c4ad9fd2fbee766c90b18",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.6379259,
+    "seen": 1797156934.2377634,
+    "ast_hash": "4b32ccd8f50aaef17a3659ece0877ba2",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.2445052,
+    "seen": 1797156934.237765,
+    "ast_hash": "0d4c50835cfd269c5218e8626486f4e7",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.6389232,
+    "seen": 1797156934.2377665,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.6389232,
+    "seen": 1797156934.2377684,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.6389232,
+    "seen": 1797156934.23777,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.6399205,
+    "seen": 1797156934.2377715,
+    "ast_hash": "ae83ea4f89c43182b7b084bfbd8c1ba7",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.6399205,
+    "seen": 1797156934.2377727,
+    "ast_hash": "cb965b970c55c665a6662c2c8b36a60f",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.640918,
+    "seen": 1797156934.2377741,
+    "ast_hash": "3f7bca26acde74c0cfac2d8b537ac72e",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.640918,
+    "seen": 1797156934.2377758,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.6419158,
+    "seen": 1797156934.2377775,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.6478992,
+    "seen": 1797156934.237779,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.6518888,
+    "seen": 1797156934.2377803,
+    "ast_hash": "9c03b65fc46e1ede62d081535563cd7f",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.6768217,
+    "seen": 1797156934.2377818,
+    "ast_hash": "d64627b0695639a75a1aed55b7bfc159",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.6788173,
+    "seen": 1797156934.2377832,
+    "ast_hash": "f6d7efe2298287be385b3511c1915eed",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.6788173,
+    "seen": 1797156934.2377846,
+    "ast_hash": "9073748e963719e6e4e2ba5003c01eda",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.679814,
+    "seen": 1797156934.237786,
+    "ast_hash": "fe1b75120d9acd0cee3f10a22eaa230b",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.679814,
+    "seen": 1797156934.2377875,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.6808116,
+    "seen": 1797156934.237789,
+    "ast_hash": "22796413f587aa3b19e73b4afb27cd3f",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.6808116,
+    "seen": 1797156934.2377903,
+    "ast_hash": "f32c985c56a0331898ce90aab530a89e",
+    "semantic_hash": ""
+  },
+  ".gemini/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.2455025,
+    "seen": 1797156934.237792,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/impeccable.md": {
+    "mtime": 1796142499.0717938,
+    "seen": 1797156934.2377932,
+    "ast_hash": "a10065c2db891d9e52cc2a3500a534f0",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/SKILL.md": {
+    "mtime": 1796744138.249493,
+    "seen": 1797156934.2377949,
+    "ast_hash": "0dcea4c686fb797148f24a18c372367d",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/adapt.md": {
+    "mtime": 1796142500.6947744,
+    "seen": 1797156934.2377963,
+    "ast_hash": "76a596530d5528d55b95382c6a90cc69",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/adapt.native.md": {
+    "mtime": 1796142500.6947744,
+    "seen": 1797156934.237798,
+    "ast_hash": "63b8e2f62a50991cf30b0ce7417ab4ff",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/android.md": {
+    "mtime": 1796142500.6957717,
+    "seen": 1797156934.2377996,
+    "ast_hash": "a35783faf7effd696f24bdaafa6b5531",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/animate.md": {
+    "mtime": 1796142500.6957717,
+    "seen": 1797156934.237801,
+    "ast_hash": "7f32976678438c44f9bd3e5dab809fc7",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/audit.md": {
+    "mtime": 1796744138.2504897,
+    "seen": 1797156934.2378025,
+    "ast_hash": "7a604843eb66229c81ebbfe46e5d0ffe",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/audit.native.md": {
+    "mtime": 1796744138.251487,
+    "seen": 1797156934.237804,
+    "ast_hash": "19950022f768afee9b10752d27a2ee95",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/bolder.md": {
+    "mtime": 1796142500.697766,
+    "seen": 1797156934.2378054,
+    "ast_hash": "e64959283a3023ec391304a3b91d8fd2",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/clarify.md": {
+    "mtime": 1796142500.697766,
+    "seen": 1797156934.2378068,
+    "ast_hash": "3f9b6ded202ec0b912807451daaf1d5c",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/colorize.md": {
+    "mtime": 1796142500.698764,
+    "seen": 1797156934.2378085,
+    "ast_hash": "99e051670d4153052b96ee844008d012",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/component-review.md": {
+    "mtime": 1796142500.698764,
+    "seen": 1797156934.2378097,
+    "ast_hash": "d4da6edf19f0236e34d322667bdec7d4",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/craft-floor.md": {
+    "mtime": 1796142500.6997604,
+    "seen": 1797156934.237811,
+    "ast_hash": "ffc00743b5cb713f5da702b4c929b061",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/craft.md": {
+    "mtime": 1796142500.6997604,
+    "seen": 1797156934.2378128,
+    "ast_hash": "9075911f45c58c15a720f8188b2738f4",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/critique-rubric.md": {
+    "mtime": 1796142500.6997604,
+    "seen": 1797156934.2378142,
+    "ast_hash": "b0c8683cf6a81130c9d578d97d9d67ff",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/critique.md": {
+    "mtime": 1796744138.251487,
+    "seen": 1797156934.2378159,
+    "ast_hash": "d8409a3a1e0ae97ec050f9a11948446e",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/degraded/asset-producer.md": {
+    "mtime": 1796142500.701755,
+    "seen": 1797156934.2378173,
+    "ast_hash": "df58b69dbf86dfbeca085e9a7e40b33a",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/degraded/documenter.md": {
+    "mtime": 1796142500.701755,
+    "seen": 1797156934.2378187,
+    "ast_hash": "bf13f296c12e365c99e1e23198c7d371",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/degraded/finish-reviewer.md": {
+    "mtime": 1796142500.701755,
+    "seen": 1797156934.2378201,
+    "ast_hash": "1823c9e94669b688efe30a917d31f1a4",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/degraded/manual-edit-applier.md": {
+    "mtime": 1796142500.711728,
+    "seen": 1797156934.2378216,
+    "ast_hash": "04cf042caec68c6a2ca0baed6895e072",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/degraded/motion-reviewer.md": {
+    "mtime": 1796142500.711728,
+    "seen": 1797156934.237823,
+    "ast_hash": "7108de46eaf10ff50fb309df92ae274f",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/delight.md": {
+    "mtime": 1796142500.7127256,
+    "seen": 1797156934.2378247,
+    "ast_hash": "e10166bb38cadd52ee69fb78226e1322",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/distill.md": {
+    "mtime": 1796142500.7127256,
+    "seen": 1797156934.2378263,
+    "ast_hash": "3abe6adc51a5fc05e491f1cd564acd33",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/doctor.md": {
+    "mtime": 1796142500.7137227,
+    "seen": 1797156934.237828,
+    "ast_hash": "0363baa382d0930ca62e931400b1c5d5",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/document.md": {
+    "mtime": 1796142500.7137227,
+    "seen": 1797156934.2378294,
+    "ast_hash": "656d44721324c1c2dc9bcd9c0bbd969a",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/extract.md": {
+    "mtime": 1796142500.7137227,
+    "seen": 1797156934.2378309,
+    "ast_hash": "52e9e4479fdd7dacded480910eba7587",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/foundations.md": {
+    "mtime": 1796744138.2524838,
+    "seen": 1797156934.2378325,
+    "ast_hash": "31fa335c0215bb5fece0ddc109666305",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/generate.md": {
+    "mtime": 1796142500.7147202,
+    "seen": 1797156934.2378342,
+    "ast_hash": "53e3c1abc6aefee0a9c50ccc3c608e5f",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/harden.md": {
+    "mtime": 1796142500.7147202,
+    "seen": 1797156934.237836,
+    "ast_hash": "193d7a192ce32912ef265aa7715f73a4",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/hooks.md": {
+    "mtime": 1796142500.7157173,
+    "seen": 1797156934.2378373,
+    "ast_hash": "42cfcc2ae7abffb924222927f4b9d2fb",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/init.md": {
+    "mtime": 1796744138.2529943,
+    "seen": 1797156934.2378392,
+    "ast_hash": "fc21e16d1d8c805244f8343bd4d68bfb",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/ios.md": {
+    "mtime": 1796142500.7167146,
+    "seen": 1797156934.2378404,
+    "ast_hash": "a8f56b5c246ad44e142853ef59a19039",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/layout.md": {
+    "mtime": 1796142500.7167146,
+    "seen": 1797156934.2378418,
+    "ast_hash": "1891f44ad4e91db880c2a4212515d86d",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/live-setup.md": {
+    "mtime": 1796142500.7177129,
+    "seen": 1797156934.2378435,
+    "ast_hash": "1fdb58b7c058deb29df36688ee11ade4",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/live.md": {
+    "mtime": 1796744138.2529943,
+    "seen": 1797156934.237845,
+    "ast_hash": "291c1e1fc83c2d69d09505821627ccdd",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/mode-operate.md": {
+    "mtime": 1796142500.7187097,
+    "seen": 1797156934.2378466,
+    "ast_hash": "bf63bc740b342576279715f35922daad",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/mode-persuade.md": {
+    "mtime": 1796142500.7187097,
+    "seen": 1797156934.2378483,
+    "ast_hash": "9536e656c3fab5a8d85f1dcde6df45aa",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/mode-read.md": {
+    "mtime": 1796142500.719707,
+    "seen": 1797156934.2378497,
+    "ast_hash": "09353e7df8b71096238a1d18c6fbfe44",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/new-work-comp.md": {
+    "mtime": 1796142500.719707,
+    "seen": 1797156934.2378511,
+    "ast_hash": "6490722749524c10c577a2afcf14151b",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/new-work-world.md": {
+    "mtime": 1796142500.719707,
+    "seen": 1797156934.2378526,
+    "ast_hash": "8d60850cb9b65fc05b513ae7867c380d",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/new-work.md": {
+    "mtime": 1796142500.7501757,
+    "seen": 1797156934.2378545,
+    "ast_hash": "dd63f1453cf74de6ab02256dafb1f172",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/onboard.md": {
+    "mtime": 1796142500.7521703,
+    "seen": 1797156934.237856,
+    "ast_hash": "badcc50f59e81322f34e4fe4c79a0cce",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/operate.md": {
+    "mtime": 1796142500.7531674,
+    "seen": 1797156934.2378576,
+    "ast_hash": "53a569b985749058f7b178a32e0a157f",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/optimize.md": {
+    "mtime": 1796142500.7541647,
+    "seen": 1797156934.2378588,
+    "ast_hash": "48dbe58f2cf191c53377c141218d8f83",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/overdrive.md": {
+    "mtime": 1796142500.7551625,
+    "seen": 1797156934.2378604,
+    "ast_hash": "70013131ac91d4201f23016bd39a700c",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/polish.md": {
+    "mtime": 1796142500.7551625,
+    "seen": 1797156934.237862,
+    "ast_hash": "c181c0d2deba6af4899c34b64428af26",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/quieter.md": {
+    "mtime": 1796142500.7551625,
+    "seen": 1797156934.2378638,
+    "ast_hash": "24e0cbea6256e38288df9971c1b81696",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/region-map.md": {
+    "mtime": 1796142500.7561595,
+    "seen": 1797156934.2378652,
+    "ast_hash": "3b6fdb8def369243cd71d6dfe1823b4d",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/routing.md": {
+    "mtime": 1796142500.7561595,
+    "seen": 1797156934.2378666,
+    "ast_hash": "90fe8961c128d69bac1ca2edf5aec5a5",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/shape.md": {
+    "mtime": 1796142500.7571568,
+    "seen": 1797156934.2378683,
+    "ast_hash": "ecf5345d56452d10cd2c9203a7512704",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/typeset.md": {
+    "mtime": 1796142500.7571568,
+    "seen": 1797156934.2378705,
+    "ast_hash": "f1f95939b3c82971e02945a916181cee",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/reference/visualize.md": {
+    "mtime": 1796142500.7581544,
+    "seen": 1797156934.2378716,
+    "ast_hash": "da3d908449554e28abcde66d2edad41f",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/impeccable/scripts/engine-checksums.txt": {
+    "mtime": 1796744138.2539883,
+    "seen": 1797156934.237873,
+    "ast_hash": "be092e17ae8f18bc789e7e2b3484c316",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797156251.708915,
+    "seen": 1797156934.2378747,
+    "ast_hash": "68bbb4bde380b64319b11e162ed3f5e9",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/README.md": {
+    "mtime": 1794367103.8470988,
+    "seen": 1797156934.2378762,
+    "ast_hash": "8982f6e5b869554eb8de6cfb7ef3edee",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/index.html": {
+    "mtime": 1789457676.3167326,
+    "seen": 1797156934.237878,
+    "ast_hash": "5c1a4b46a41fcaae4cbc981c560442fb",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796310827.8345757,
+    "seen": 1797156934.2378793,
+    "ast_hash": "9d2be3000163224757fc1954898e641f",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/Assets/Basic Panel 1.png": {
+    "mtime": 1784615149.8005588,
+    "seen": 1797156934.237881,
+    "ast_hash": "1e5bf57eb8e8471bbdb84eb360aedf4f",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/Assets/launcher-logo.png": {
+    "mtime": 1789439160.7259018,
+    "seen": 1797156934.2378826,
+    "ast_hash": "f4f2ef6c7960ab767bb15a1d56e48605",
+    "semantic_hash": ""
+  },
+  "public/favicon.svg": {
+    "mtime": 1793751283.809852,
+    "seen": 1797156934.237884,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": ""
+  },
+  "public/icons.svg": {
+    "mtime": 1793751283.8213513,
+    "seen": 1797156934.2378857,
+    "ast_hash": "3b4fcfcf393eca4d264dca4a4663bc37",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1796143139.6427057,
+    "seen": 1797156934.2378871,
+    "ast_hash": "331411a21199dcbb3fd3e9dc180ff090",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1796143139.6427057,
+    "seen": 1797156934.2378888,
+    "ast_hash": "c922c31dd0772e0569d6b9982345a3cc",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1796143139.6437032,
+    "seen": 1797156934.2378902,
+    "ast_hash": "331411a21199dcbb3fd3e9dc180ff090",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1796143139.6437032,
+    "seen": 1797156934.237892,
+    "ast_hash": "c988238f35e59dcfa66d0402fcef5454",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1796143139.6447008,
+    "seen": 1797156934.2378936,
+    "ast_hash": "b08cc46c43b78ade95ffa710f2c85ee9",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1796143139.6447008,
+    "seen": 1797156934.2378953,
+    "ast_hash": "c988238f35e59dcfa66d0402fcef5454",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1796143139.6456976,
+    "seen": 1797156934.2378967,
+    "ast_hash": "2bd12d99c8151b74c78129ad7ef78af8",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796143139.6456976,
+    "seen": 1797156934.2378983,
+    "ast_hash": "8c4be6f31e044cc8a1ac39e45d50d9dd",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1796143139.6466954,
+    "seen": 1797156934.2378998,
+    "ast_hash": "2bd12d99c8151b74c78129ad7ef78af8",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1796143139.6476934,
+    "seen": 1797156934.2379014,
+    "ast_hash": "7b9be1ceb98e9e2c1ac1562b705c679e",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796143139.6476934,
+    "seen": 1797156934.237903,
+    "ast_hash": "023cdbfd0bd363e1da6b48eb91d873f2",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1796143139.6476934,
+    "seen": 1797156934.2379045,
+    "ast_hash": "7b9be1ceb98e9e2c1ac1562b705c679e",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1796143139.64869,
+    "seen": 1797156934.2379062,
+    "ast_hash": "f83434b1cfc97752a5182da19b9869c8",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1796143139.6496873,
+    "seen": 1797156934.2379076,
+    "ast_hash": "56c4fd013ccd4ac84787fcba327abc37",
+    "semantic_hash": ""
+  },
+  "src-tauri/gen/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1796143139.6496873,
+    "seen": 1797156934.2379093,
+    "ast_hash": "f83434b1cfc97752a5182da19b9869c8",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/128x128.png": {
+    "mtime": 1794985714.4418347,
+    "seen": 1797156934.2379107,
+    "ast_hash": "5a665aed1c5bf66f8da58fd132984df9",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/128x128@2x.png": {
+    "mtime": 1794985714.4948342,
+    "seen": 1797156934.2379124,
+    "ast_hash": "57ed85feb98d7c0e2c1c952ae855a6d0",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/32x32.png": {
+    "mtime": 1794985714.3938346,
+    "seen": 1797156934.2379136,
+    "ast_hash": "cb7aaef00793d407c54d0b2afb3c8da3",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/64x64.png": {
+    "mtime": 1794985714.4148345,
+    "seen": 1797156934.237915,
+    "ast_hash": "357df252d72d2633da988e93fad9ac63",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square107x107Logo.png": {
+    "mtime": 1794985712.8144908,
+    "seen": 1797156934.237917,
+    "ast_hash": "1d6d96ca12ec0460e86cc712702bbc3f",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square142x142Logo.png": {
+    "mtime": 1794985712.8434875,
+    "seen": 1797156934.2379184,
+    "ast_hash": "58157a6eaf294064561e00fffef35a18",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square150x150Logo.png": {
+    "mtime": 1794985712.8734875,
+    "seen": 1797156934.23792,
+    "ast_hash": "384250923f0051ae8a3c475b1f6ab107",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square284x284Logo.png": {
+    "mtime": 1794985712.9324903,
+    "seen": 1797156934.2379212,
+    "ast_hash": "a6146e666af617e111ce5211367b24d9",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square30x30Logo.png": {
+    "mtime": 1794985712.7264867,
+    "seen": 1797156934.237923,
+    "ast_hash": "c817f6968cb381e5226479318445eecf",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square310x310Logo.png": {
+    "mtime": 1794985712.9984915,
+    "seen": 1797156934.2379253,
+    "ast_hash": "8ec00806f3d0915fa2e3bde26e95bbda",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square44x44Logo.png": {
+    "mtime": 1794985712.747487,
+    "seen": 1797156934.237927,
+    "ast_hash": "7e8c39bafd2af9e113ca50bec3ce55c5",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square71x71Logo.png": {
+    "mtime": 1794985712.7674913,
+    "seen": 1797156934.2379284,
+    "ast_hash": "596dd0a2276eb7268f201f4c1a8b92ac",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/Square89x89Logo.png": {
+    "mtime": 1794985712.789487,
+    "seen": 1797156934.23793,
+    "ast_hash": "3c441f7045656e5d682778a62d060243",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/StoreLogo.png": {
+    "mtime": 1794985712.706488,
+    "seen": 1797156934.2379315,
+    "ast_hash": "b960dafef39e037aff64f6600524b529",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher.png": {
+    "mtime": 1794985716.1798024,
+    "seen": 1797156934.2379332,
+    "ast_hash": "40853799a70318940de3b922b56cfa02",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_foreground.png": {
+    "mtime": 1794985715.8906484,
+    "seen": 1797156934.2379346,
+    "ast_hash": "711fbff02730f177adf92577b24f4281",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-hdpi/ic_launcher_round.png": {
+    "mtime": 1794985716.1578023,
+    "seen": 1797156934.237936,
+    "ast_hash": "6aa94c863427fef2a62aeccca14a54e8",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher.png": {
+    "mtime": 1794985716.221802,
+    "seen": 1797156934.2379375,
+    "ast_hash": "cbe566f84d95910ad500da0baca8d0bd",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_foreground.png": {
+    "mtime": 1794985715.9146483,
+    "seen": 1797156934.237939,
+    "ast_hash": "7e4460e2c843d7667fbcd2bb67dae34b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-mdpi/ic_launcher_round.png": {
+    "mtime": 1794985716.2017994,
+    "seen": 1797156934.2379408,
+    "ast_hash": "b930856b2d84285a32ef19b18a938c90",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher.png": {
+    "mtime": 1794985716.2687993,
+    "seen": 1797156934.237942,
+    "ast_hash": "52cbc24d9b28b06fb33e1da00cc418de",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794985715.9566486,
+    "seen": 1797156934.2379436,
+    "ast_hash": "567a310f9ab048cc194f7c314755bef0",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xhdpi/ic_launcher_round.png": {
+    "mtime": 1794985716.2467992,
+    "seen": 1797156934.237945,
+    "ast_hash": "2af245ba012d75b37201fcb0133b9f6b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher.png": {
+    "mtime": 1794985716.328802,
+    "seen": 1797156934.2379465,
+    "ast_hash": "cf003ad036055d2536c86fa46ee92cfe",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794985716.025799,
+    "seen": 1797156934.2379482,
+    "ast_hash": "b54af57b3d1948f7ee9f341a5d2ac501",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxhdpi/ic_launcher_round.png": {
+    "mtime": 1794985716.2987993,
+    "seen": 1797156934.2379496,
+    "ast_hash": "1a33cd091fca70898e3ce390e4805be3",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher.png": {
+    "mtime": 1794985716.4047997,
+    "seen": 1797156934.2379513,
+    "ast_hash": "07f2a227e4ea9d5a6ff72a28fa9aa60a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+    "mtime": 1794985716.134799,
+    "seen": 1797156934.2379525,
+    "ast_hash": "7446afee02467d973544c595468bd295",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/android/mipmap-xxxhdpi/ic_launcher_round.png": {
+    "mtime": 1794985716.3667996,
+    "seen": 1797156934.2379541,
+    "ast_hash": "ba0914d41b6411c50f8b12e30195e8cf",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/icon.png": {
+    "mtime": 1794985714.6448345,
+    "seen": 1797156934.2379558,
+    "ast_hash": "c13111825d040205829af56005e0769a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@1x.png": {
+    "mtime": 1794985714.6868346,
+    "seen": 1797156934.2379575,
+    "ast_hash": "154cbd4392eb1f293209f8349c73ebce",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@2x-1.png": {
+    "mtime": 1794985714.6658347,
+    "seen": 1797156934.237959,
+    "ast_hash": "6b1e5b5affd1b971d14d97bfd7d24456",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@2x.png": {
+    "mtime": 1794985714.7088351,
+    "seen": 1797156934.23796,
+    "ast_hash": "6b1e5b5affd1b971d14d97bfd7d24456",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-20x20@3x.png": {
+    "mtime": 1794985714.729838,
+    "seen": 1797156934.2379618,
+    "ast_hash": "d71da978aa03513b24993c55c32544d6",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@1x.png": {
+    "mtime": 1794985714.770835,
+    "seen": 1797156934.2379634,
+    "ast_hash": "5358f1b27030751d1997ddc5f5290753",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@2x-1.png": {
+    "mtime": 1794985714.7508352,
+    "seen": 1797156934.237965,
+    "ast_hash": "8eccf62798d917ce7eece49f9d444b6e",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@2x.png": {
+    "mtime": 1794985714.7918382,
+    "seen": 1797156934.2379668,
+    "ast_hash": "8eccf62798d917ce7eece49f9d444b6e",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-29x29@3x.png": {
+    "mtime": 1794985714.8158348,
+    "seen": 1797156934.2379684,
+    "ast_hash": "711138efab29c9e08b8f5bd83b1b6c79",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@1x.png": {
+    "mtime": 1794985714.8578374,
+    "seen": 1797156934.2379699,
+    "ast_hash": "6b1e5b5affd1b971d14d97bfd7d24456",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@2x-1.png": {
+    "mtime": 1794985714.8378346,
+    "seen": 1797156934.2379713,
+    "ast_hash": "76de8d47fe4fa30378eca5b2330aac1a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@2x.png": {
+    "mtime": 1794985714.880835,
+    "seen": 1797156934.237973,
+    "ast_hash": "76de8d47fe4fa30378eca5b2330aac1a",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-40x40@3x.png": {
+    "mtime": 1794985714.906835,
+    "seen": 1797156934.2379746,
+    "ast_hash": "b65dba019ce4cd68d6e8380f21b2462b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-512@2x.png": {
+    "mtime": 1794985715.8566487,
+    "seen": 1797156934.237976,
+    "ast_hash": "48dce2026eb1e504a31913e6bbf140de",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-60x60@2x.png": {
+    "mtime": 1794985714.9338348,
+    "seen": 1797156934.2379775,
+    "ast_hash": "b65dba019ce4cd68d6e8380f21b2462b",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-60x60@3x.png": {
+    "mtime": 1794985714.9718196,
+    "seen": 1797156934.2379792,
+    "ast_hash": "edaedd3e27be593ef40d074208cb7d6c",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-76x76@1x.png": {
+    "mtime": 1794985714.993818,
+    "seen": 1797156934.2379806,
+    "ast_hash": "f33a1c9bf32b0c15b70221598ecc53d8",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-76x76@2x.png": {
+    "mtime": 1794985715.0273712,
+    "seen": 1797156934.2379823,
+    "ast_hash": "7822fadc8188f50b3a23af85cdd29e1d",
+    "semantic_hash": ""
+  },
+  "src-tauri/icons/ios/AppIcon-83.5x83.5@2x.png": {
+    "mtime": 1794985715.0636573,
+    "seen": 1797156934.2379837,
+    "ast_hash": "32718345a87c94411a57cd9b1b322676",
+    "semantic_hash": ""
+  },
+  "src-tauri/warehouse-icon.svg": {
+    "mtime": 1794270600.119584,
+    "seen": 1797156934.2379854,
+    "ast_hash": "c2ee0df628612a18d61ff683462b6d3f",
+    "semantic_hash": ""
+  },
+  "src/assets/Logo-Yellow.png": {
+    "mtime": 1794964597.0829396,
+    "seen": 1797156934.2379873,
+    "ast_hash": "bccc2ca8f32d11d3a2929e39a9f40f33",
+    "semantic_hash": ""
+  },
+  "src/assets/hero.png": {
+    "mtime": 1793751283.7927299,
+    "seen": 1797156934.237989,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": ""
+  },
+  "WarehouseLauncher/package-lock.json": {
+    "mtime": 1796103754.0710557,
+    "seen": 1797154076.9084902,
+    "ast_hash": "5b17b40092a6d3529ab99af0730f22ee",
+    "semantic_hash": "5b17b40092a6d3529ab99af0730f22ee"
+  },
+  "package-lock.json": {
+    "mtime": 1797155759.708984,
+    "seen": 1797156934.2381113,
+    "ast_hash": "d386ed6b6a4f5ae991339f9cb7b06157",
+    "semantic_hash": ""
+  }
+}

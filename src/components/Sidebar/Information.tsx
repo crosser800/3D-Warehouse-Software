@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import styles from "./Information.module.css";
 import { useCatalog, type CatalogDetails, type InventoryItem } from "../../data/CatalogContext";
 import { useDeletionConfirmation } from "../common/DeletionConfirmation";
@@ -7,7 +7,7 @@ import { loadWarehouses } from "../../data/rackStorage";
 import PageHeading from "../common/PageHeading";
 import {
   loadInventoryGlobalSettings, loadItemInventorySetting,
-  saveInventoryGlobalSettings, saveItemInventorySetting, saveWarehouseItemQuantity, type ItemStatus,
+  saveProductInventory, type ItemStatus,
 } from "../../data/inventorySettings";
 import AddDeductInventory from "../Information/AddDeductInventory";
 import InformationImageSection from "../Information/InformationImageSection";
@@ -41,8 +41,10 @@ export default function Information({ initialProductCode, initialVariationGroupI
   const [itemStatus, setItemStatus] = useState<ItemStatus>("New");
   const [newItemDayThreshold, setNewItemDayThreshold] = useState("30");
   const [savedSettings, setSavedSettings] = useState({ lowStockThreshold: "0", badStockQuantity: "0", itemStatus: "New" as ItemStatus, newItemDayThreshold: "30" });
+  const requestRef = useRef({ payload: "", id: "" });
+  const [settingsItem, setSettingsItem] = useState("");
   const [savingSettings, setSavingSettings] = useState(false);
-  const [stockEdits, setStockEdits] = useState<Record<string, string>>({});
+  const [stockEdits, setStockEdits] = useState<Record<string, { value: string; expected: number }>>({});
   const [showInventoryAdjustment, setShowInventoryAdjustment] = useState(false);
   const [inventoryRevision, setInventoryRevision] = useState(0);
 
@@ -53,7 +55,7 @@ export default function Information({ initialProductCode, initialVariationGroupI
       groupId: "", code: "", name: "", category: "", type: "", status: "New", summary: "",
     };
 
-  useEffect(() => {
+  const loadStockEffect = useEffectEvent(() => {
     if (!session?.access_token || !product.code) return;
     let active = true;
     const url = import.meta.env.VITE_HISTORY_SUPABASE_URL as string | undefined;
@@ -78,27 +80,34 @@ export default function Information({ initialProductCode, initialVariationGroupI
       if (active) setStockError(reason instanceof Error ? reason.message : "Could not load warehouse stock.");
     });
     return () => { active = false; };
-  }, [product.code, session?.access_token, inventoryRevision]);
+  });
+  useEffect(() => loadStockEffect(), [product.code, session?.user.id, inventoryRevision]);
 
-  useEffect(() => {
+  const loadSettingsEffect = useEffectEvent(() => {
     if (!session?.access_token || !product.code) return;
+    let active = true;
     Promise.all([
       loadItemInventorySetting(product.code, session.access_token),
       loadInventoryGlobalSettings(session.access_token),
     ]).then(([setting, globalSettings]) => {
+      if (!active) return;
+      setSettingsItem(product.code);
       setLowStockThreshold(String(setting.low_stock_threshold));
       setBadStockQuantity(String(setting.bad_stock_quantity));
       setItemStatus(setting.status);
       setNewItemDayThreshold(String(globalSettings.new_item_day_threshold));
       setSavedSettings({ lowStockThreshold: String(setting.low_stock_threshold), badStockQuantity: String(setting.bad_stock_quantity), itemStatus: setting.status, newItemDayThreshold: String(globalSettings.new_item_day_threshold) });
-    }).catch((reason: unknown) => setStockError(reason instanceof Error ? reason.message : "Could not load inventory settings."));
-  }, [product.code, session?.access_token]);
+    }).catch((reason: unknown) => { if (active) setStockError(reason instanceof Error ? reason.message : "Could not load inventory settings."); });
+    return () => { active = false; };
+  });
+  useEffect(() => loadSettingsEffect(), [product.code, session?.user.id]);
 
   const choose = (groupId: string) => {
+    if (savingSettings) return;
     setSelectedGroupId(groupId); setSelectedWarehouse(""); setImage(null); setQuery("");
   };
   const stockKey = `${product.groupId}:${selectedWarehouse}`;
-  const selectedStock = stockEdits[stockKey] ?? String(productStocks.find((stock) => stock.name === selectedWarehouse)?.count ?? 0);
+  const selectedStock = stockEdits[stockKey]?.value ?? String(productStocks.find((stock) => stock.name === selectedWarehouse)?.count ?? 0);
   const totalWarehouseStock = productStocks.reduce((total, stock) => total + stock.count, 0);
   const upload = (file?: File) => {
     if (!file) return;
@@ -111,28 +120,44 @@ export default function Information({ initialProductCode, initialVariationGroupI
     setImage(null);
   };
   const settingsChanged = lowStockThreshold !== savedSettings.lowStockThreshold || badStockQuantity !== savedSettings.badStockQuantity || itemStatus !== savedSettings.itemStatus || newItemDayThreshold !== savedSettings.newItemDayThreshold;
-  const canSave = Object.keys(stockEdits).length > 0 || settingsChanged;
+  const canSave = settingsItem === product.code && (Boolean(stockEdits[stockKey]) || settingsChanged);
   const saveGeneralStockSettings = async () => {
-    if (!session?.access_token || !product.code) return;
-    setSavingSettings(true); setStockError("");
-    const selectedWarehouseStock = productStocks.find((stock) => stock.name === selectedWarehouse);
+    if (!session?.access_token || !product.code || savingSettings || settingsItem !== product.code) return;
+    const warehouse = productStocks.find((entry) => entry.name === selectedWarehouse);
+    const draft = stockEdits[stockKey];
     const stockValue = Number(selectedStock);
-    const originalStock = selectedWarehouseStock?.count ?? 0;
-    const stockChanged = Boolean(selectedWarehouseStock && Number.isInteger(stockValue) && stockValue >= 0 && stockValue !== originalStock);
-    if (!stockChanged && !settingsChanged) return;
+    const values = [lowStockThreshold, badStockQuantity, newItemDayThreshold];
+    if ((draft && (!draft.value.trim() || !Number.isSafeInteger(stockValue) || stockValue < 0)) ||
+        values.some((value) => !value.trim() || !Number.isSafeInteger(Number(value)) || Number(value) < 0)) {
+      setStockError("Enter nonnegative whole numbers for stock and thresholds.");
+      return;
+    }
+    if (draft && !warehouse) { setStockError("Select a warehouse before saving stock."); return; }
+    const stockChanged = Boolean(draft && stockValue !== draft.expected);
+    if (!stockChanged && !settingsChanged) {
+      setStockEdits((current) => { const next = { ...current }; delete next[stockKey]; return next; });
+      return;
+    }
+    const snapshot = { lowStockThreshold, badStockQuantity, itemStatus, newItemDayThreshold };
+    const payload = {
+      item_code: product.code,
+      settings: { low_stock_threshold: Number(lowStockThreshold), bad_stock_quantity: Number(badStockQuantity), status: itemStatus },
+      global_settings: { new_item_day_threshold: Number(newItemDayThreshold) },
+      expected_settings: { low_stock_threshold: Number(savedSettings.lowStockThreshold), bad_stock_quantity: Number(savedSettings.badStockQuantity), status: savedSettings.itemStatus },
+      expected_global: { new_item_day_threshold: Number(savedSettings.newItemDayThreshold) },
+      stock: stockChanged && warehouse && draft ? { warehouse_id: warehouse.id, quantity: stockValue, expected_quantity: draft.expected } : null,
+    };
+    const serialized = JSON.stringify(payload);
+    if (requestRef.current.payload !== serialized) requestRef.current = { payload: serialized, id: crypto.randomUUID() };
+    setSavingSettings(true); setStockError("");
     try {
-      await Promise.all([
-        saveItemInventorySetting({
-          item_code: product.code,
-          low_stock_threshold: Math.max(0, Math.floor(Number(lowStockThreshold) || 0)),
-          bad_stock_quantity: Math.max(0, Math.floor(Number(badStockQuantity) || 0)),
-          status: itemStatus,
-        }, session.access_token),
-        saveInventoryGlobalSettings({ new_item_day_threshold: Math.max(0, Math.floor(Number(newItemDayThreshold) || 0)) }, session.access_token),
-        ...(stockChanged && selectedWarehouseStock ? [saveWarehouseItemQuantity(selectedWarehouseStock.id, product.code, stockValue, session.access_token)] : []),
-      ]);
-      setStockEdits({});
-      setSavedSettings({ lowStockThreshold, badStockQuantity, itemStatus, newItemDayThreshold });
+      await saveProductInventory({ ...payload, request_id: requestRef.current.id }, session.access_token);
+      setStockEdits((current) => {
+        const next = { ...current };
+        if (next[stockKey] === draft) delete next[stockKey];
+        return next;
+      });
+      setSavedSettings(snapshot);
       setInventoryRevision((revision) => revision + 1);
     } catch (reason) {
       setStockError(reason instanceof Error ? reason.message : "Could not save inventory settings.");
@@ -140,7 +165,7 @@ export default function Information({ initialProductCode, initialVariationGroupI
   };
 
   return (
-    <div className={styles.information}>
+    <div inert={savingSettings} aria-busy={savingSettings} className={styles.information}>
       <PageHeading className={styles.pageHeading} eyebrow="PRODUCT DETAILS" title="Product Information" description="View and manage product details, stock levels, and images." />
       <InformationSearchDetails
         query={query} onQueryChange={setQuery} matches={matches} product={product}
@@ -148,7 +173,7 @@ export default function Information({ initialProductCode, initialVariationGroupI
         productCount={products.length} onChooseProduct={choose} loading={loading} catalogError={error}
         selectedWarehouse={selectedWarehouse} onWarehouseChange={setSelectedWarehouse}
         productStocks={productStocks} selectedStock={selectedStock}
-        onSelectedStockChange={(value) => setStockEdits((current) => ({ ...current, [stockKey]: value }))}
+        onSelectedStockChange={(value) => setStockEdits((current) => ({ ...current, [stockKey]: { value, expected: current[stockKey]?.expected ?? productStocks.find((row) => row.name === selectedWarehouse)?.count ?? 0 } }))}
         lowStockThreshold={lowStockThreshold} onLowStockThresholdChange={setLowStockThreshold}
         badStockQuantity={badStockQuantity} onBadStockQuantityChange={setBadStockQuantity}
         itemStatus={itemStatus} onItemStatusChange={setItemStatus}

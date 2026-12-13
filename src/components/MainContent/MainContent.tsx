@@ -38,6 +38,8 @@ function ActiveSection({
   onRackLayoutDirtyChange: (dirty: boolean) => void;
   onRequestRackTransition: (continueTransition: () => void) => void;
 }) {
+  const { permissions } = useAuth();
+  if (!permissions.includes(active)) return <p role="status">You do not have access to this section. Ask a super admin to update your account access.</p>;
   if (active === "Home") return <Home onSection={onSection} />;
   if (active === "Inventory")
     return <Inventory onProceed={onOpenProductInformation} onOpenRackLocation={onOpenRackLocation} />;
@@ -81,6 +83,7 @@ export default function MainContent({
 }) {
   const { session, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
   const profileRef = useRef<HTMLDivElement>(null);
   const [theme, setTheme] = useState<"light" | "dark">(() =>
     localStorage.getItem("wms-theme") === "dark" ? "dark" : "light",
@@ -132,7 +135,8 @@ export default function MainContent({
               <div className="profile-dropdown">
                 <span>Signed in as</span>
                 <strong>{session?.user.email ?? "Account"}</strong>
-                <button onClick={logout}>Sign out</button>
+                <button onClick={() => { void logout().catch((error: Error) => setLogoutError(error.message)); }}>Sign out</button>
+                {logoutError && <p role="alert">{logoutError}</p>}
               </div>
             )}
           </div>

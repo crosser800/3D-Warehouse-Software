@@ -63,6 +63,7 @@
   gap: 18px;
 }
 .card {
+  min-width: 0;
   padding: 24px;
   border: 1px solid #e8e1cf;
   border-radius: 10px;
@@ -326,7 +327,7 @@ details.card > summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 850px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .syncCard {
     grid-column: auto;
@@ -380,7 +381,7 @@ details.card > summary::-webkit-details-marker { display: none; }
   font-size: 24px;
 }
 :global(:root[data-platform="android"]) .layout {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 @media (min-width: 980px) and (min-height: 580px) {
@@ -390,6 +391,7 @@ details.card > summary::-webkit-details-marker { display: none; }
   }
 }
 :global(:root[data-platform="android"]) .card {
+  min-width: 0;
   padding: 18px;
 }
 :global(:root[data-platform="android"]) .cardTitle {

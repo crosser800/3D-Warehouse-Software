@@ -53,7 +53,9 @@ export default function AddDeductInventory({ items, initialWarehouseName, onClos
   });
   const removeRow = (id: string) => setRows((current) => current.length === 1 ? current : current.filter((row) => row.id !== id));
 
+  const requestRef = useRef({ payload: "", id: "" });
   const submit = async () => {
+    if (saving) return;
     if (!session?.access_token || !warehouseId) return;
     const adjustments = rows.map((row) => ({
       warehouse_id: warehouseId,
@@ -64,10 +66,12 @@ export default function AddDeductInventory({ items, initialWarehouseName, onClos
       setError("Select an item and enter a nonzero whole number for every row.");
       return;
     }
+    const payload = JSON.stringify(adjustments);
+    if (requestRef.current.payload !== payload) requestRef.current = { payload, id: crypto.randomUUID() };
     setSaving(true);
     setError("");
     try {
-      await adjustWarehouseInventory(adjustments, session.access_token);
+      await adjustWarehouseInventory(adjustments, session.access_token, requestRef.current.id);
       window.dispatchEvent(new Event("wms-stock-additions-updated"));
       onSaved();
       onClose();
@@ -77,8 +81,8 @@ export default function AddDeductInventory({ items, initialWarehouseName, onClos
   };
 
   return (
-    <div className={styles.backdrop} role="presentation" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="inventory-adjustment-title">
+    <div className={styles.backdrop} role="presentation" onMouseDown={(event) => !saving && event.target === event.currentTarget && onClose()}>
+      <section className={styles.modal} inert={saving} aria-busy={saving} role="dialog" aria-modal="true" aria-labelledby="inventory-adjustment-title">
         <header>
           <div><span>QUICK INVENTORY UPDATE</span><h2 id="inventory-adjustment-title">Add / Deduct Inventory</h2></div>
           <button type="button" onClick={onClose} aria-label="Close inventory adjustment"><X size={19} /></button>

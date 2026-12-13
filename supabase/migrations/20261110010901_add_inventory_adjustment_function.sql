@@ -1,4 +1,4 @@
-+create or replace function public.adjust_warehouse_inventory(adjustments jsonb)
+create or replace function public.adjust_warehouse_inventory(adjustments jsonb)
 returns void
 language plpgsql
 security invoker

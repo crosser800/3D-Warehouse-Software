@@ -23,6 +23,18 @@ npm run preview
 The Vite `VITE_` values are included in the browser build. The anon/publishable key is public and must be protected by appropriate Supabase Row Level Security policies. Never use a service-role or secret key in `.env.local`.
 
 Warehouse stock counts and rack assignments are still local demo data. The catalog API only reads products, variations, and categories.
+## Data-safety fixes and backend setup
+
+Run `npm run test:safety` for the isolated PostgreSQL and updater regression checks, and `npm run test:e2e` for the browser checks. The PostgreSQL tests replay the full schema and migrations in memory; they do not connect to production. Run `deno test --allow-env supabase/functions/manage-account/index.test.ts` for account-administration authorization checks.
+
+For an existing warehouse database, apply `20261213094921_safe_shared_updates.sql`, then deploy the updated `create-account` and new `manage-account` Edge Functions before shipping this frontend. The new client depends on the transactional RPCs in that migration. Keep JWT verification enabled on both account-administration functions; they also validate the caller against Auth and check the server-side super-admin profile.
+
+For a fresh Supabase database, apply `supabase/baseline.sql` before the ordered migration files. It contains the prerequisite application schema captured without user data; Supabase supplies its own `auth` schema. Never apply the baseline to an existing database. Storage buckets/policies and the separate read-only catalog project are not provisioned by this application baseline.
+
+Layout changes, including rack deletion, are committed by **Save layout**. A conflict rejects the whole save instead of overwriting another user's work. Inventory Save applies the currently selected product/warehouse and keeps drafts for other warehouses. Account passwords are applied separately using **Set password**; account deletion removes the Auth login and preserves historical warehouse records. Workspace section permissions control navigation; database roles and warehouse policies control data access.
+
+Adjustment and save request receipts prevent a network retry from repeating the operation. Retain receipts for at least as long as clients may retry; archive them only under an explicit retention policy. Supabase sign-out revokes refresh access for the current session; already-issued access JWTs remain valid until expiry, so sensitive operations continue to rely on database permissions.
+
 # Windows desktop build
 
 The desktop app uses the same React/Three.js interface and connects to the configured Supabase projects. Install Rust, Microsoft C++ Build Tools, and WebView2 as described in the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Set the four `VITE_` Supabase variables in `.env.local` before building; only use publishable client keys.

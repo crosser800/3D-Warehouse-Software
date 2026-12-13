@@ -1,5 +1,6 @@
 import "./sidebar.css";
 import Icon from "./Icon";
+import { useAuth } from "../../auth/AuthContext";
 import warehouseLogo from "../../assets/Logo-Yellow.png";
 
 const items = [
@@ -37,6 +38,7 @@ export default function Sidebar({
   onToggle: () => void;
   onClose: () => void;
 }) {
+  const { permissions } = useAuth();
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
       <button className="mobile-close-button" onClick={onClose} aria-label="Close navigation">&times;</button>
@@ -54,7 +56,7 @@ export default function Sidebar({
       </button>
       <div className="workspace-label">WORKSPACE</div>
       <nav>
-        {items.map((item) => (
+        {items.filter((item) => permissions.includes(item)).map((item) => (
           <button
             key={item}
             title={collapsed ? item : undefined}

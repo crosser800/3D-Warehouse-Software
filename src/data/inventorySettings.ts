@@ -34,7 +34,8 @@ const recordStockAdditions = (adjustments: InventoryAdjustment[]) => {
   if (!units) return;
   const records = loadRecordedStockAdditions();
   records.push({ at: new Date().toISOString(), units });
-  localStorage.setItem(STOCK_ADDITIONS_KEY, JSON.stringify(records.slice(-5000)));
+  try { localStorage.setItem(STOCK_ADDITIONS_KEY, JSON.stringify(records.slice(-5000))); }
+  catch { /* Local dashboard metrics must not turn a committed adjustment into a failure. */ }
 };
 
 const headers = (token: string, extra?: Record<string, string>) => ({
@@ -119,32 +120,16 @@ export const saveInventoryGlobalSettings = async (
   return (await response.json() as InventoryGlobalSettings[])[0];
 };
 
-export const saveItemInventorySetting = async (
-  setting: ItemInventorySetting,
-  token: string,
-) => {
-  ensureConfigured();
-  const response = await fetch(`${apiUrl}/rest/v1/item_inventory_settings?on_conflict=item_code`, {
-    method: "POST",
-    headers: headers(token, { Prefer: "resolution=merge-duplicates,return=representation" }),
-    body: JSON.stringify({ ...setting, updated_by: userIdFromToken(token), updated_at: new Date().toISOString() }),
-  });
-  if (!response.ok) {
-    const body = await response.json().catch(() => null);
-    throw new Error(body?.message || `Could not save inventory settings (${response.status}).`);
-  }
-  return (await response.json() as ItemInventorySetting[])[0];
-};
-
 export const adjustWarehouseInventory = async (
   adjustments: InventoryAdjustment[],
   token: string,
+  requestId: string,
 ) => {
   ensureConfigured();
-  const response = await fetch(`${apiUrl}/rest/v1/rpc/adjust_warehouse_inventory`, {
+  const response = await fetch(`${apiUrl}/rest/v1/rpc/apply_inventory_adjustments`, {
     method: "POST",
     headers: headers(token),
-    body: JSON.stringify({ adjustments }),
+    body: JSON.stringify({ adjustments, request_id: requestId }),
   });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
@@ -153,23 +138,23 @@ export const adjustWarehouseInventory = async (
   recordStockAdditions(adjustments);
 };
 
-export const saveWarehouseItemQuantity = async (
-  warehouseId: string,
-  itemCode: string,
-  quantity: number,
-  token: string,
-) => {
+export const saveProductInventory = async (payload: {
+  item_code: string;
+  settings: Omit<ItemInventorySetting, "item_code">;
+  global_settings: InventoryGlobalSettings;
+  expected_settings: Omit<ItemInventorySetting, "item_code">;
+  expected_global: InventoryGlobalSettings;
+  stock: { warehouse_id: string; quantity: number; expected_quantity: number } | null;
+  request_id: string;
+}, token: string) => {
   ensureConfigured();
-  const response = await fetch(`${apiUrl}/rest/v1/warehouse_item_quantities?on_conflict=warehouse_id,item_code`, {
-    method: "POST",
-    headers: headers(token, { Prefer: "resolution=merge-duplicates,return=representation" }),
-    body: JSON.stringify({ warehouse_id: warehouseId, item_code: itemCode, quantity }),
+  const response = await fetch(`${apiUrl}/rest/v1/rpc/save_product_inventory`, {
+    method: "POST", headers: headers(token), body: JSON.stringify(payload),
   });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(body?.message || `Could not save warehouse stock (${response.status}).`);
+    throw new Error(body?.message || `Could not save inventory (${response.status}).`);
   }
-  return (await response.json() as { warehouse_id: string; item_code: string; quantity: number }[])[0];
 };
 
 export const loadDashboardInventoryData = async (token: string) => {

@@ -1,5 +1,5 @@
 import { trackCameraTap } from "./trackCameraTap";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { TransformControls } from "three/examples/jsm/controls/TransformControls.js";
@@ -30,13 +30,9 @@ import { useDeletionConfirmation } from "../../common/DeletionConfirmation";
 import { useAuth } from "../../../auth/AuthContext";
 import PageHeading from "../../common/PageHeading";
 import {
-  deleteRackRecords,
-  loadRacks,
-  loadWarehouseSceneObjects,
+  loadWarehouseLayout,
+  saveWarehouseLayout,
   loadWarehouses,
-  saveRackRecord,
-  saveWarehouseSceneObject,
-  deleteWarehouseSceneObjects,
   type RackLocationFocus,
   type WarehouseOption,
 } from "../../../data/rackStorage";
@@ -171,6 +167,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const [layoutSaved, setLayoutSaved] = useState(false);
   const [layoutDirty, setLayoutDirty] = useState(false);
   useEffect(() => onLayoutDirtyChange(layoutDirty), [layoutDirty, onLayoutDirtyChange]);
+  const layoutRevisionRef = useRef<string | null>(null);
+  const layoutRequestRef = useRef({ payload: "", id: "" });
   const [sceneObjects, setSceneObjects] = useState<WarehouseSceneObject[]>([]);
   const [activeSceneObjectId, setActiveSceneObjectId] = useState<string | null>(null);
   const activeSceneObject = sceneObjects.find((object) => object.id === activeSceneObjectId) ?? null;
@@ -386,7 +384,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     return () => { active = false; };
   }, [session?.access_token, focusTarget]);
 
-  useEffect(() => {
+  const loadLayoutEffect = useEffectEvent(() => {
     if (!session?.access_token || !selectedWarehouseId) {
       setCustomRacks([]);
       setSceneObjects([]);
@@ -394,9 +392,11 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     }
     let active = true;
     setCustomRacks([]);
-    Promise.all([loadRacks(session.access_token, selectedWarehouseId), loadWarehouseSceneObjects(session.access_token, selectedWarehouseId)])
-      .then(([racks, objects]) => {
+    layoutRevisionRef.current = null;
+    loadWarehouseLayout(session.access_token, selectedWarehouseId)
+      .then(({ racks, objects, revision }) => {
         if (!active) return;
+        layoutRevisionRef.current = revision;
         setCustomRacks(racks);
         setSceneObjects(objects);
         setLayoutDirty(false);
@@ -406,7 +406,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         if (active) setRackStorageError(error instanceof Error ? error.message : "Could not load racks.");
       });
     return () => { active = false; };
-  }, [session?.access_token, selectedWarehouseId]);
+  });
+  useEffect(() => loadLayoutEffect(), [session?.user.id, selectedWarehouseId]);
 
   const changeWarehouse = (warehouseId: string) => {
     if (warehouseId === selectedWarehouseId) return;
@@ -452,6 +453,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   };
 
   const saveLayout = async () => {
+    if (savingLayout) return;
     if (!session?.access_token || !selectedWarehouseId) return;
     const inspectorDraft = showRackEditor && rackEditorMode === "inspector" && editingRackName && selectedRackNamesRef.current.size <= 1
       ? { ...draftRack, name: draftRack.name.trim(), warehouseId: selectedWarehouseId }
@@ -486,15 +488,17 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       setRackStorageError(`More than one rack is named “${duplicateRack.name}”. Rename the duplicate before saving.`);
       return;
     }
+    if (!layoutRevisionRef.current) { setRackStorageError("Reload the warehouse before saving."); return; }
+    const payload = JSON.stringify([selectedWarehouseId, layoutRevisionRef.current, racks, sceneObjects]);
+    if (layoutRequestRef.current.payload !== payload) layoutRequestRef.current = { payload, id: crypto.randomUUID() };
     setSavingLayout(true);
     setLayoutSaved(false);
     setRackStorageError(null);
     try {
-      const saved = await Promise.all(
-        racks.map((rack) => saveRackRecord(rack, session.access_token)),
-      );
-      const savedSceneObjects = await Promise.all(sceneObjects.map((object) => saveWarehouseSceneObject(object, selectedWarehouseId, session.access_token!)));
-      await deleteWarehouseSceneObjects(selectedWarehouseId, savedSceneObjects.map((object) => object.id), session.access_token);
+      const result = await saveWarehouseLayout(selectedWarehouseId, layoutRevisionRef.current, racks, sceneObjects, layoutRequestRef.current.id, session.access_token);
+      layoutRevisionRef.current = result.revision;
+      const saved = result.racks;
+      const savedSceneObjects = result.objects;
       setSceneObjects(savedSceneObjects);
       const byName = new Map(saved.map((rack) => [rack.name, rack]));
       const savedByOriginalName = new Map([...inspectorConfigs].map(([oldName, config]) => [oldName, byName.get(config.name) ?? config]));
@@ -1705,12 +1709,12 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     const label = racks.length === 1 ? `rack “${racks[0].name}”` : `${racks.length} selected racks`;
     if (!await confirmDelete({
       title: racks.length === 1 ? "Delete rack?" : "Delete selected racks?",
-      message: `Delete ${label}? This will permanently remove ${racks.length === 1 ? "it" : "them"} from the database.`,
+      message: `Delete ${label}? Save the layout to permanently remove ${racks.length === 1 ? "it" : "them"}.`,
       confirmLabel: racks.length === 1 ? "Delete rack" : `Delete ${racks.length} racks`,
     })) return;
     setDeletingRacks(true);
     try {
-      await deleteRackRecords(racks, session.access_token);
+      setLayoutDirty(true);
       recordUndo();
       const deletedNames = new Set(racks.map((rack) => rack.name));
       setCustomRacks((current) => current.filter((rack) => !deletedNames.has(rack.name)));
@@ -1753,7 +1757,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     setLayoutSaved(false);
   };
   return (
-    <div className={`${styles.racksPage} ${overviewFullscreen ? styles.racksPageFullscreen : ""}`}>
+    <div inert={savingLayout} aria-busy={savingLayout} className={`${styles.racksPage} ${overviewFullscreen ? styles.racksPageFullscreen : ""}`}>
       {!overviewFullscreen && <PageHeading eyebrow="LIVE WAREHOUSE MAP" title="Rack overview" description="View and manage warehouse storage layouts." />}
       <section className={styles.viewer}>
         <ROHeader

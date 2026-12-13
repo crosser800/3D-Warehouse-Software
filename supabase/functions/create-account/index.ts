@@ -17,7 +17,8 @@ Deno.serve(async (request) => {
     const authorization = request.headers.get("Authorization");
     if (!authorization?.startsWith("Bearer ")) return reply({ error: "Sign in as a super admin to create accounts." }, 401);
 
-    const { username, displayName, email, password, role, warehouses } = await request.json();
+    const { username, displayName, email, password, role, warehouses, permissions = ["Home"] } = await request.json();
+    if (!Array.isArray(permissions) || permissions.some((p) => !["Home", "Inventory", "Racks", "Information", "History", "Accounts", "Settings"].includes(p))) return reply({ error: "Invalid section permissions." }, 400);
     if (typeof username !== "string" || !/^[a-zA-Z0-9._-]{3,32}$/.test(username.trim()))
       return reply({ error: "Username must be 3–32 characters and use letters, numbers, dots, underscores, or hyphens." }, 400);
     if (typeof displayName !== "string" || !displayName.trim()) return reply({ error: "Display name is required." }, 400);
@@ -77,6 +78,12 @@ Deno.serve(async (request) => {
     });
     const profiles = await profileResponse.json();
     if (!profileResponse.ok) throw new Error(profiles.message ?? "Login created, but its profile could not be saved.");
+    const accessResponse = await fetch(`${supabaseUrl}/rest/v1/rpc/save_account_profile`, {
+      method: "POST", headers: { apikey: anonKey, Authorization: authorization, "Content-Type": "application/json" },
+      body: JSON.stringify({ target: createdUserId, username: username.trim(), display_name: displayName.trim(), account_role: role === "Super Admin" ? "super_admin" : role.toLowerCase(), warehouse_names: warehouseNames, permissions }),
+    });
+    if (!accessResponse.ok) throw new Error("Could not save section permissions. Account creation was rolled back.");
+    profiles[0].permissions = permissions;
     return reply({ profile: profiles[0] });
   } catch (error) {
     if (createdUserId) {

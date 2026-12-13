@@ -69,7 +69,7 @@ async function check() {
   const result = await window.launcher.check();
   if (result.ok) showResult(result);
   else {
-    state = result; ui.status.textContent = 'UPDATE CHECK FAILED'; ui.detail.textContent = result.error;
+    state = result; installedReady = Boolean(result.installed); ui.status.textContent = 'UPDATE CHECK FAILED'; ui.detail.textContent = result.error;
     ui.patchVersion.textContent = 'Release notes unavailable'; ui.patchDescription.textContent = 'Retry the update check to load the latest patch notes.';
     ui.retry.classList.remove('hidden');
     if (result.installed) { ui.action.disabled = false; ui.action.textContent = 'OPEN WAREHOUSE OFFLINE'; }

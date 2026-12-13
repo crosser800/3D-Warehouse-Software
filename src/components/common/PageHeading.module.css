@@ -26,3 +26,14 @@
   color: var(--muted, #aeb5b1);
   font-size: 13px;
 }
+
+:global([data-theme="light"]) .heading {
+  border-color: var(--border);
+  background: linear-gradient(145deg, #fffdf7, #f3f0e7);
+}
+
+@media (orientation: landscape) and (max-width: 950px), (orientation: landscape) and (pointer: coarse) and (max-width: 1400px) {
+  .heading { padding: 6px 10px; border-radius: 8px; margin: 0; }
+  .heading p, .heading span { display: none; }
+  .heading h1 { font-size: 20px; line-height: 1.2; }
+}
