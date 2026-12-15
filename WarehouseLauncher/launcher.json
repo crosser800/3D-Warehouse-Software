@@ -1,0 +1,9 @@
+{
+  "manifestUrl": "https://raw.githubusercontent.com/crosser800/3D-Warehouse-Software/main/latest.json",
+  "installDirectory": "Programs/3D Warehouse",
+  "executableName": "3D-Web-Warehouse.exe",
+  "title": "3D Warehouse",
+  "backgroundImage": "Assets/Basic Panel 1.png",
+  "backgroundVideo": "Assets/launcher-background.mp4",
+  "logoImage": "Assets/launcher-logo.png"
+}

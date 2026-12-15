@@ -1,0 +1,76 @@
+.page {
+  min-height: calc(100vh - 150px);
+  width: 100%;
+  background: #fff;
+  border: 1px solid #e8eeeb;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #fff3c8;
+  color: #8b6810;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+.page h2 {
+  font: 700 20px Manrope;
+  margin: 0 0 8px;
+  color: #294441;
+}
+.page p {
+  max-width: 330px;
+  color: #8b9b98;
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+.page button {
+  border: 0;
+  background: #d7ad35;
+  color: #fff;
+  border-radius: 6px;
+  height: 38px;
+  padding: 0 15px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.icon {
+  background: #f8edc4;
+  color: #8c6b12;
+}
+:global(:root[data-theme="light"]) .page {
+  background: #fff;
+  border-color: #e8e1cf;
+}
+:global(:root[data-theme="light"]) .page h2 {
+  color: #242424;
+}
+:global(:root[data-theme="light"]) .page p {
+  color: #747474;
+}
+:global(:root[data-theme="light"]) .icon {
+  background: #fff3c8;
+  color: #8b6810;
+}
+:global(:root[data-theme="light"]) .page button {
+  background: #d7ad35;
+  color: #242424;
+}
+:global(:root[data-theme="dark"]) .page {
+  background: #242524;
+  border-color: #45443c;
+}
+:global(:root[data-theme="dark"]) .page h2 {
+  color: #f5f5f2;
+}
+:global(:root[data-theme="dark"]) .page p {
+  color: #b7b7b0;
+}

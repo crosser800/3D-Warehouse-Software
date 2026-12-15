@@ -1,0 +1,161 @@
+[
+  {
+    "width": 1440,
+    "section": "Home",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1440,
+    "section": "Inventory",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 3
+  },
+  {
+    "width": 1440,
+    "section": "Information",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1440,
+    "heading": {
+      "color": "rgb(36, 36, 36)",
+      "background": "radial-gradient(at 100% 0%, rgba(215, 173, 53, 0.14), rgba(0, 0, 0, 0) 44%), linear-gradient(145deg, rgb(36, 38, 37) 0%, rgb(28, 30, 30) 72%)"
+    }
+  },
+  {
+    "width": 1440,
+    "section": "Accounts",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1440,
+    "section": "Settings",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1440,
+    "section": "Racks",
+    "scrollWidth": 1440,
+    "viewport": 1440,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1440,
+    "errors": []
+  },
+  {
+    "width": 1024,
+    "section": "Home",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1024,
+    "section": "Inventory",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 3
+  },
+  {
+    "width": 1024,
+    "section": "Information",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1024,
+    "heading": {
+      "color": "rgb(36, 36, 36)",
+      "background": "radial-gradient(at 100% 0%, rgba(215, 173, 53, 0.14), rgba(0, 0, 0, 0) 44%), linear-gradient(145deg, rgb(36, 38, 37) 0%, rgb(28, 30, 30) 72%)"
+    }
+  },
+  {
+    "width": 1024,
+    "section": "Accounts",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1024,
+    "section": "Settings",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1024,
+    "section": "Racks",
+    "scrollWidth": 1024,
+    "viewport": 1024,
+    "unnamedButtons": 1
+  },
+  {
+    "width": 1024,
+    "errors": []
+  },
+  {
+    "width": 393,
+    "section": "Home",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 0
+  },
+  {
+    "width": 393,
+    "section": "Inventory",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 2
+  },
+  {
+    "width": 393,
+    "section": "Information",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 0
+  },
+  {
+    "width": 393,
+    "heading": {
+      "color": "rgb(36, 36, 36)",
+      "background": "radial-gradient(at 100% 0%, rgba(215, 173, 53, 0.14), rgba(0, 0, 0, 0) 44%), linear-gradient(145deg, rgb(36, 38, 37) 0%, rgb(28, 30, 30) 72%)"
+    }
+  },
+  {
+    "width": 393,
+    "section": "Accounts",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 0
+  },
+  {
+    "width": 393,
+    "section": "Settings",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 0
+  },
+  {
+    "width": 393,
+    "section": "Racks",
+    "scrollWidth": 393,
+    "viewport": 393,
+    "unnamedButtons": 0
+  },
+  {
+    "width": 393,
+    "errors": []
+  }
+]

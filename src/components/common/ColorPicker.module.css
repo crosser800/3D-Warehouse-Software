@@ -1,0 +1,10 @@
+.picker { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid #eee8da; }
+.picker:last-child { border-bottom: 0; }
+.picker > span:first-child { display: grid; gap: 3px; }
+.picker strong { font-size: 12px; }
+.picker small { color: #7b8582; font-size: 10px; }
+.control { display: flex; align-items: center; gap: 8px; }
+.control i { width: 28px; height: 28px; border: 1px solid #777; border-radius: 6px; }
+.control input { width: 34px; height: 30px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.control code { min-width: 64px; color: #7b8582; font-size: 10px; }
+:global(:root[data-theme="dark"]) .picker { border-color: #454a48; }
