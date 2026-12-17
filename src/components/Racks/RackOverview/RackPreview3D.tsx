@@ -1,3 +1,4 @@
+import { renderOnDemand } from "./renderOnDemand";
 import { trackCameraTap } from "./trackCameraTap";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -137,18 +138,13 @@ export default function RackPreview3D({
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
+      invalidate();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(host);
-    let frame = 0;
-    const animate = () => {
-      controls.update();
-      renderer.render(scene, camera);
-      frame = requestAnimationFrame(animate);
-    };
-    animate();
+    const { invalidate, dispose } = renderOnDemand(host, controls, renderer, scene, camera);
     return () => {
-      cancelAnimationFrame(frame);
+      dispose();
       observer.disconnect();
       if (!resetRequestedRef.current) {
         cameraStateRef.current = {

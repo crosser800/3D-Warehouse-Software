@@ -28,10 +28,26 @@ if (-not $nsis) { throw 'NSIS is not installed. Install NSIS on the build PC.' }
 
 $bundleDir = Join-Path $projectRoot 'src-tauri/target/release/bundle/nsis'
 New-Item -ItemType Directory -Path $bundleDir -Force | Out-Null
+& "$PSScriptRoot/sign-windows.ps1" -File $binaryPath
 & $nsis 'src-tauri/installer/warehouse.nsi'
 if ($LASTEXITCODE -ne 0) { throw 'NSIS failed to package the installer.' }
 
 $installer = Join-Path $bundleDir "3D-Web-Warehouse_${version}_x64-setup.exe"
+& "$PSScriptRoot/sign-windows.ps1" -File $installer
 $hash = (Get-FileHash -LiteralPath $installer -Algorithm SHA256).Hash
+$fileName = Split-Path $installer -Leaf
+$url = "https://github.com/crosser800/3D-Warehouse-Software/releases/download/v$version/$fileName"
+$notes = 'Updated warehouse interface, draft protection, role controls, stock history retention and on-demand 3D rendering.'
+$cert = (Get-AuthenticodeSignature -LiteralPath $installer).SignerCertificate
+$private = Get-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)"
+$rsa = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($private)
+try {
+    $message = [Text.Encoding]::UTF8.GetBytes((@($version,$url,$hash,$notes) -join "`n"))
+    $signature = $rsa.SignData($message, [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+} finally { $rsa.Dispose() }
+$manifest = [ordered]@{version=$version;installerUrl=$url;sha256=$hash;releaseNotes=$notes;signature=[Convert]::ToBase64String($signature)}
+$outDir = New-Item -ItemType Directory -Force 'release/3D-Web-Warehouse'
+Copy-Item -LiteralPath $installer -Destination $outDir.FullName
+[IO.File]::WriteAllText("$projectRoot/latest.json", ($manifest | ConvertTo-Json) + "`n")
 Write-Host "Installer: $installer"
 Write-Host "SHA-256: $hash"

@@ -8,9 +8,10 @@ const { spawn, execFile } = require('child_process');
 const { promisify } = require('util');
 const { pathToFileURL } = require('url');
 const execFileAsync = promisify(execFile);
+const { verifyRelease } = require('./release.cjs');
 
 let win, manifest;
-const isDev = process.argv.includes('--dev');
+const isDev = !app.isPackaged && process.argv.includes('--dev');
 const root = () => app.isPackaged ? process.resourcesPath : __dirname + '/..';
 const loadConfig = () => JSON.parse(fs.readFileSync(path.join(root(), 'launcher.json'), 'utf8'));
 const settingsFile = () => path.join(app.getPath('userData'), 'launcher-settings.json');
@@ -52,17 +53,19 @@ async function checkUpdate() {
     const c=loadConfig();
     local=installedVersion(c);
     hasInstall=installed(c);
-    manifest=await fetchWithTimeout(c.manifestUrl,{cache:'no-store'},15000);
-    if(!manifest.installerUrl||!/^[a-f\d]{64}$/i.test(manifest.sha256||'')) throw new Error('The update manifest is invalid.');
+    manifest=verifyRelease(await fetchWithTimeout(c.manifestUrl,{cache:'no-store'},15000));
     return {ok:true,installed:installed(c),installedVersion:local,remoteVersion:manifest.version,updateAvailable:!installed(c)||newer(manifest.version,local),releaseNotes:manifest.releaseNotes||''};
   } catch(error) { manifest=null; return {ok:false,installed:hasInstall,installedVersion:local,error:error.message}; }
 }
 
 async function sha256(file) { const hash=crypto.createHash('sha256'), stream=fs.createReadStream(file); for await(const chunk of stream) hash.update(chunk); return hash.digest('hex'); }
-async function installUpdate() {
+async function installUpdate(release = manifest) {
+  const manifest = release;
   if(!manifest) return {ok:false,error:'Check for updates first.'};
   const c=loadConfig(), temp=await fsp.mkdtemp(path.join(os.tmpdir(),'warehouse-update-')),installer=path.join(temp,'3D-Web-Warehouse-setup.exe');
   try {
+    verifyRelease(manifest);
+    if (installed(c) && !newer(manifest.version, installedVersion(c))) throw new Error('No newer Warehouse release available.');
     const response=await fetch(manifest.installerUrl,{signal:AbortSignal.timeout(600000)}); if(!response.ok) throw new Error(`Download failed (${response.status})`);
     const total=Number(response.headers.get('content-length'))||0; let received=0; const output=fs.createWriteStream(installer);
     for await(const chunk of response.body){ if(!output.write(chunk)) await new Promise(r=>output.once('drain',r)); received+=chunk.length; if(total) win.webContents.send('launcher:progress',Math.min(80,Math.round(received*80/total))); }

@@ -27,7 +27,7 @@ android {
     }
     buildTypes {
         getByName("debug") {
-            manifestPlaceholders["usesCleartextTraffic"] = "true"
+            manifestPlaceholders["usesCleartextTraffic"] = (System.getenv("TAURI_DEV_HOST") != null).toString()
             isDebuggable = true
             isJniDebuggable = true
             isMinifyEnabled = false

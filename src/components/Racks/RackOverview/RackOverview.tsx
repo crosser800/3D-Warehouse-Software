@@ -1,3 +1,4 @@
+import { renderOnDemand } from "./renderOnDemand";
 import { trackCameraTap } from "./trackCameraTap";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import * as THREE from "three";
@@ -60,7 +61,10 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   onRequestTransition: (continueTransition: () => void) => void;
 }) {
   const confirmDelete = useDeletionConfirmation();
-  const { session } = useAuth();
+  const { session, canEditLayout } = useAuth();
+  const redraw = useRef<(() => void) | null>(null);
+  // React effects also mutate existing scene objects without rebuilding the scene.
+  useEffect(() => { redraw.current?.(); });
   const { colors: slotColors } = useSlotColors();
   const hostRef = useRef<HTMLDivElement>(null);
   const fpsRef = useRef<HTMLDivElement>(null);
@@ -102,7 +106,12 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const [selectionPoint, setSelectionPoint] = useState<{ x: number; y: number } | null>(null);
   const [itemSearch, setItemSearch] = useState("");
   const [overviewFocus, setOverviewFocus] = useState<ItemCodeMatch | null>(null);
-  const [editMode, setEditMode] = useState(false);
+  const [editing, setEditMode] = useState(false);
+  const [selectedWarehouseId, setSelectedWarehouseId] = useState("");
+  const [layoutLoad, setLayoutLoad] = useState<{ id: string; status: "ready" | "failed" } | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
+  const layoutStatus = layoutLoad?.id === selectedWarehouseId ? layoutLoad.status : "loading";
+  const editMode = canEditLayout && layoutStatus === "ready" && editing;
   const [transformMode, setTransformMode] = useState<"translate" | "rotate">("translate");
   const [selectedRack, setSelectedRack] = useState<string | null>(null);
   const [selectedRackCount, setSelectedRackCount] = useState(0);
@@ -163,13 +172,13 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const rackInspectorTouchedFieldsRef = useRef(new Set<string>());
   const [customRacks, setCustomRacks] = useState<RackConfig[]>([]);
   const [warehouses, setWarehouses] = useState<WarehouseOption[]>([]);
-  const [selectedWarehouseId, setSelectedWarehouseId] = useState("");
   const [rackStorageError, setRackStorageError] = useState<string | null>(null);
   const [rackNameError, setRackNameError] = useState<string | null>(null);
   const [savingLayout, setSavingLayout] = useState(false);
   const [layoutSaved, setLayoutSaved] = useState(false);
   const [layoutDirty, setLayoutDirty] = useState(false);
-  useEffect(() => onLayoutDirtyChange(layoutDirty), [layoutDirty, onLayoutDirtyChange]);
+  const unsaved = layoutDirty || (showRackEditor && rackEditorMode === "modal");
+  useEffect(() => onLayoutDirtyChange(unsaved), [unsaved, onLayoutDirtyChange]);
   const layoutRevisionRef = useRef<string | null>(null);
   const layoutRequestRef = useRef({ payload: "", id: "" });
   const [sceneObjects, setSceneObjects] = useState<WarehouseSceneObject[]>([]);
@@ -390,33 +399,41 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   }, [session?.access_token, focusTarget]);
 
   const loadLayoutEffect = useEffectEvent(() => {
+    setLayoutLoad(null);
+    setEditMode(false);
+    layoutRevisionRef.current = null;
+    setSceneObjects([]);
     if (!session?.access_token || !selectedWarehouseId) {
       setCustomRacks([]);
-      setSceneObjects([]);
       return;
     }
     let active = true;
     setCustomRacks([]);
-    layoutRevisionRef.current = null;
     loadWarehouseLayout(session.access_token, selectedWarehouseId)
       .then(({ racks, objects, revision }) => {
         if (!active) return;
+        if (!revision) throw new Error("Missing warehouse layout revision.");
         layoutRevisionRef.current = revision;
         setCustomRacks(racks);
         setSceneObjects(objects);
         setLayoutDirty(false);
+        setLayoutLoad({ id: selectedWarehouseId, status: "ready" });
         setRackStorageError(null);
       })
       .catch((error: unknown) => {
-        if (active) setRackStorageError(error instanceof Error ? error.message : "Could not load racks.");
+        if (!active) return;
+        setLayoutLoad({ id: selectedWarehouseId, status: "failed" });
+        setRackStorageError(error instanceof Error ? error.message : "Could not load racks.");
       });
     return () => { active = false; };
   });
-  useEffect(() => loadLayoutEffect(), [session?.user.id, selectedWarehouseId]);
+  useEffect(() => loadLayoutEffect(), [session?.user.id, selectedWarehouseId, retryCount]);
 
   const changeWarehouse = (warehouseId: string) => {
     if (warehouseId === selectedWarehouseId) return;
     onRequestTransition(() => {
+      setShowRackEditor(false);
+      setEditingRackName(null);
       setItemSearch("");
       setOverviewFocus(null);
       setSelectedLocation("");
@@ -458,7 +475,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   };
 
   const saveLayout = async () => {
-    if (savingLayout) return;
+    if (!editMode || savingLayout) return;
     if (!session?.access_token || !selectedWarehouseId) return;
     const inspectorDraft = showRackEditor && rackEditorMode === "inspector" && editingRackName && selectedRackNamesRef.current.size <= 1
       ? { ...draftRack, name: draftRack.name.trim(), warehouseId: selectedWarehouseId }
@@ -545,6 +562,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   };
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (!editModeRef.current || document.querySelector('.mobile-navigation-open, [aria-modal="true"]')) return;
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const target = event.target;
       if (target instanceof HTMLElement &&
@@ -962,7 +980,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     }
     cameraRef.current = camera;
     const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(host.clientWidth, host.clientHeight);
+    renderer.setSize(host.clientWidth, host.clientHeight, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     host.appendChild(renderer.domElement);
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -1431,6 +1449,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       onAreaPointerMove(event);
       if (areaDrag?.moved) return;
       const rackUnderPointer = findRack(event);
+      if (hoveredRack !== rackUnderPointer) invalidate();
       if (hoveredRack && hoveredRack !== rackUnderPointer) {
         const outline = hoveredRack.getObjectByName("selectionOutline")!;
         outline.visible = selectedRackNamesRef.current.has(hoveredRack.userData.zone);
@@ -1446,10 +1465,11 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         }
       }
       const slot = findSlot(event);
+      if (hoveredMesh !== (slot ?? null)) invalidate();
       if (hoveredMesh && hoveredMesh !== slot) restoreMesh(hoveredMesh);
       hoveredMesh = slot ?? null;
       if (!slot) {
-        renderer.domElement.style.cursor = findRack(event) ? "pointer" : "grab";
+        renderer.domElement.style.cursor = rackUnderPointer ? "pointer" : "grab";
         setHoveredLocation(null);
         return;
       }
@@ -1470,6 +1490,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       setHoveredLocation(slot.userData.locationCode);
     };
     const onPointerLeave = () => {
+      invalidate();
       if (hoveredMesh) restoreMesh(hoveredMesh);
       if (hoveredRack) {
         const outline = hoveredRack.getObjectByName("selectionOutline")!;
@@ -1576,32 +1597,24 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       if (!host.clientWidth || !host.clientHeight) return;
       camera.aspect = host.clientWidth / host.clientHeight;
       camera.updateProjectionMatrix();
-      renderer.setSize(host.clientWidth, host.clientHeight);
+      renderer.setSize(host.clientWidth, host.clientHeight, false);
+      invalidate();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(host);
-    let animation = 0;
-    let fpsFrames = 0;
-    let fpsStartedAt = performance.now();
-    const render = () => {
-      controls.update();
-      renderer.render(scene, camera);
-      fpsFrames += 1;
-      const now = performance.now();
-      const elapsed = now - fpsStartedAt;
-      if (elapsed >= 500) {
-        if (fpsRef.current) fpsRef.current.textContent = `${Math.round((fpsFrames * 1000) / elapsed)} FPS`;
-        fpsFrames = 0;
-        fpsStartedAt = now;
-      }
-      animation = requestAnimationFrame(render);
-    };
-    render();
+    const { invalidate, dispose } = renderOnDemand(host, controls, renderer, scene, camera, fpsRef);
+    redraw.current = invalidate;
+    transform.addEventListener("change", invalidate);
+    renderer.domElement.addEventListener("click", invalidate);
+    invalidate();
     return () => {
       cameraViewRef.current = {
         position: camera.position.clone(), target: controls.target.clone(), up: camera.up.clone(),
       };
-      cancelAnimationFrame(animation);
+      redraw.current = null;
+      transform.removeEventListener("change", invalidate);
+      renderer.domElement.removeEventListener("click", invalidate);
+      dispose();
       observer.disconnect();
       tap.dispose();
       controls.dispose();
@@ -1744,6 +1757,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     }
   };
   const toggleEditMode = () => {
+    if (!canEditLayout || layoutStatus !== "ready") return;
     setEditMode((current) => !current);
   };
   const assignSceneSlot = (sku: string | null) => {
@@ -1823,6 +1837,12 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       {!overviewFullscreen && <PageHeading eyebrow="LIVE WAREHOUSE MAP" title="Rack overview" description="View and manage warehouse storage layouts." />}
       <section className={styles.viewer}>
         <ROHeader
+          layoutStatus={layoutStatus}
+          onRetry={() => {
+            setRackStorageError(null);
+            setRetryCount(count => count + 1);
+          }}
+          canEditLayout={canEditLayout}
           rackDraftOpen={showRackEditor && rackEditorMode === "modal"}
           editMode={editMode}
           onToggleEdit={toggleEditMode}

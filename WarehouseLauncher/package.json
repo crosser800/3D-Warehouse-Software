@@ -1,6 +1,6 @@
 {
   "name": "warehouse-launcher",
-  "version": "1.1.9",
+  "version": "1.2.0",
   "private": true,
   "description": "2B Warehouse updater and launcher",
   "author": "2B Inventory",
@@ -20,6 +20,7 @@
     "wait-on": "^9.0.1"
   },
   "build": {
+    "afterPack": "./sign-app.cjs",
     "appId": "com.2binventory.warehouselauncher",
     "productName": "3D Warehouse Launcher",
     "directories": {
@@ -41,6 +42,11 @@
       }
     ],
     "win": {
+      "signAndEditExecutable": false,
+      "signtoolOptions": {
+        "sign": "./sign-installer.cjs",
+        "signingHashAlgorithms": ["sha256"]
+      },
       "target": [
         "nsis"
       ],

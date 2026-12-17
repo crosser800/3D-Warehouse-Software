@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSection } from './openSection';
 
 test.beforeEach(async ({ page }) => {
   const id = '10000000-0000-4000-8000-000000000001';
@@ -25,18 +26,105 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-async function openSection(page: import('@playwright/test').Page, name: string) {
-  await page.goto('/');
-  if (page.viewportSize()!.width < 700) await page.getByRole('button',{name:'More',exact:true}).click();
-  if (page.viewportSize()!.width >= 700 && page.viewportSize()!.width <= 900) await page.getByRole('button',{name:'Open navigation',exact:true}).click();
-  await page.locator('.sidebar').getByRole('button',{name,exact:true}).click();
-}
+test('pending and failed layouts prevent editing, retry loads the current warehouse', async ({page}) => {
+  let release!: () => void;
+  const delayed = new Promise<void>(resolve => { release = resolve; });
+  let failed = false;
+  await page.route('**/rpc/load_warehouse_layout', async route => {
+    if (route.request().postDataJSON().target === 'w1') await delayed;
+    else if (!failed) {
+      failed = true;
+      return route.fulfill({status:503,json:{message:'Temporarily unavailable'}});
+    }
+    await route.fulfill({json:{revision:'ready',racks:[],objects:[]}});
+  });
+  await openSection(page,'Racks');
+  await expect(page.getByRole('button',{name:'Loading…'})).toBeDisabled();
+  await expect(page.getByRole('button',{name:/Add object/})).toBeDisabled();
+  await page.getByLabel('Warehouse layout').selectOption('w2');
+  await page.getByRole('button',{name:'Retry',exact:true}).click();
+  await page.getByRole('button',{name:'Edit layout'}).click();
+  await page.getByRole('button',{name:/Add object/}).click();
+  await page.getByRole('menuitem',{name:'Wall'}).click();
+  const late = page.waitForResponse(r=>r.url().endsWith('/rpc/load_warehouse_layout'));
+  release();
+  await late;
+  await expect(page.getByRole('button',{name:'Save layout'})).toBeEnabled();
+  await page.getByRole('button',{name:'Open account menu'}).click();
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await expect(page.getByRole('alertdialog')).toContainText('Unsaved rack changes');
+});
 
+test('viewer can browse but cannot start editing', async ({page}) => {
+  await page.route('**/profiles?*', route => route.fulfill({json:{role:'viewer'}}));
+  await page.route('**/user_permissions?*', route => route.fulfill({json:[{permission_name:'Racks'}]}));
+  await openSection(page,'Racks');
+  await expect(page.getByRole('button',{name:'View only'})).toBeDisabled();
+  await expect(page.getByRole('button',{name:/Add object/})).toBeDisabled();
+  await page.keyboard.press('Control+v');
+  await expect(page.getByRole('button',{name:'Save layout'})).toHaveCount(0);
+});
 
+test('sign out prompts for unsaved edits and cancel keeps the layout', async ({page}) => {
+  await page.setViewportSize({width:1024,height:1366});
+  await openSection(page,'Racks');
+  await page.getByRole('button',{name:'Edit layout'}).click();
+  await page.getByRole('button',{name:/Add object/}).click();
+  await page.getByRole('menuitem',{name:'Wall'}).click();
+  await page.getByRole('button',{name:'Open account menu'}).click();
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await page.getByRole('button',{name:'Stay here'}).click();
+  await expect(page.getByRole('button',{name:'Save layout'})).toBeEnabled();
+  await page.getByRole('button',{name:'Open account menu'}).click();
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await page.getByRole('button',{name:'Discard and continue'}).click();
+  await expect(page.locator('.app-shell')).toHaveCount(0);
+});
 
-test('toolbar fits landscape and uses two rows in portrait; opacity dismisses', async ({page}) => {
+test('idle map stops drawing and resumes after resize', async ({page}) => {
+  await page.addInitScript(() => {
+    const clear = WebGL2RenderingContext.prototype.clear;
+    WebGL2RenderingContext.prototype.clear = function(mask) {
+      const canvas = this.canvas as HTMLCanvasElement;
+      canvas.dataset.draws = String(Number(canvas.dataset.draws || 0) + 1);
+      clear.call(this, mask);
+    };
+  });
+  await page.setViewportSize({width:768,height:1024});
+  await openSection(page,'Racks');
+  const canvas = page.locator('canvas[data-draws]').first();
+  await expect(page.getByText('Idle',{exact:true})).toBeVisible();
+  const before = await canvas.getAttribute('data-draws');
+  await page.waitForTimeout(2000);
+  expect(await canvas.getAttribute('data-draws')).toBe(before);
+  await page.setViewportSize({width:820,height:1100});
+  await expect(canvas).not.toHaveAttribute('data-draws',before!);
+});
+
+test.describe('tablet drawer', () => {
+  test.use({ hasTouch: true, viewport: { width: 1024, height: 768 } });
+  test('close button dismisses navigation', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open navigation' }).tap();
+    const close = page.locator('.sidebar .mobile-close-button');
+    await expect(close).toHaveCSS('border-radius', '50%');
+    await expect(close).toHaveCSS('height', '44px');
+    await expect(close).toHaveCSS('width', '44px');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.locator('.sidebar :focus')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    const trigger = page.getByRole('button',{name:'Open navigation'});
+    await expect(trigger).toBeFocused();
+    await trigger.tap();
+    await close.tap();
+    await expect(page.locator('.mobile-navigation-open')).toHaveCount(0);
+  });
+});
+
+test('toolbar keeps tablets compact and phone buttons usable; opacity dismisses', async ({page}) => {
   test.setTimeout(90000);
-  for (const [width,height] of [[320,740],[412,915],[768,1024],[568,320],[900,540],[1440,850]]) {
+  for (const [width,height] of [[768,1024],[1024,1366],[320,740],[412,915],[600,960],[568,320],[900,540],[1440,850]]) {
     await page.setViewportSize({width,height});
     await openSection(page,'Racks');
     await page.getByRole('button',{name:'Edit layout',exact:true}).click();
@@ -48,9 +136,14 @@ test('toolbar fits landscape and uses two rows in portrait; opacity dismisses', 
       return {buttons:boxes.map(b=>({x:b.x,y:b.y,width:b.width,height:b.height})),transformY:transform.y, transformBottom:transform.bottom, top:bounds.top,bottom:bounds.bottom, overflow:el.scrollWidth>el.clientWidth+1};
     });
     expect(layout.overflow).toBe(false);
-    expect(Math.max(...layout.buttons.map(b=>b.y))-Math.min(...layout.buttons.map(b=>b.y))).toBeLessThan(2);
+    if (width >= 600 || width > height) expect(Math.max(...layout.buttons.map(b=>b.y))-Math.min(...layout.buttons.map(b=>b.y))).toBeLessThan(2);
+    if (height > width) expect(Math.min(...layout.buttons.map(b=>b.width))).toBeGreaterThanOrEqual(36);
     for(const box of layout.buttons) expect(Math.abs(box.width-box.height)).toBeLessThan(1);
-    if(height>width) expect(layout.transformY).toBeGreaterThan(layout.buttons[0].y+layout.buttons[0].height);
+    if(height>width && width<=600) expect(layout.transformY).toBeGreaterThan(layout.buttons[0].y+layout.buttons[0].height);
+    else if (height>width) {
+      expect(layout.transformY).toBeLessThan(layout.buttons[0].y+layout.buttons[0].height);
+      expect(layout.buttons[1].x-layout.buttons[0].x-layout.buttons[0].width).toBeLessThanOrEqual(4);
+    }
     else expect(layout.transformBottom).toBeLessThanOrEqual(layout.bottom);
     const button=page.getByRole('button',{name:'Adjust rack opacity',exact:true});
     await button.scrollIntoViewIfNeeded();
@@ -65,6 +158,6 @@ test('toolbar fits landscape and uses two rows in portrait; opacity dismisses', 
     await expect(slider).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(slider).toBeHidden();
-    await page.screenshot({path:`graphify-out/toolbar-${width}.png`});
+    await page.screenshot({path:test.info().outputPath(`toolbar-${width}.png`)});
   }
 });

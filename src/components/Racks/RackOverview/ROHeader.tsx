@@ -12,6 +12,9 @@ export type ItemCodeMatch = {
   slotLabel: string;
 };
 export default function ROHeader({
+  layoutStatus,
+  onRetry,
+  canEditLayout,
   rackDraftOpen,
   editMode,
   onToggleEdit,
@@ -31,6 +34,9 @@ export default function ROHeader({
   overviewFullscreen,
   onToggleOverviewFullscreen,
 }: {
+  canEditLayout: boolean;
+  layoutStatus: "ready" | "loading" | "failed";
+  onRetry: () => void;
   rackDraftOpen: boolean;
   editMode: boolean;
   onToggleEdit: () => void;
@@ -107,10 +113,11 @@ export default function ROHeader({
           <div className={styles.roActionButtons}>
           <button
             className={`${styles.editButton} ${layoutDirty ? styles.saveLayoutDirty : ""}`}
-            onClick={editMode ? onSaveLayout : onToggleEdit}
-            disabled={rackDraftOpen || (editMode ? !selectedWarehouseId || savingLayout || !layoutDirty : !selectedWarehouseId)}
+            onClick={layoutStatus === "failed" ? onRetry : editMode ? onSaveLayout : onToggleEdit}
+            disabled={layoutStatus !== "failed" && (!canEditLayout || layoutStatus !== "ready" || rackDraftOpen || !selectedWarehouseId || (editMode && (savingLayout || !layoutDirty)))}
           >
-            {editMode ? savingLayout ? "Saving..." : layoutSaved ? "Saved ✓" : "Save layout" : "Edit layout"}
+            {layoutStatus === "failed" ? "Retry" : selectedWarehouseId && layoutStatus === "loading" ? "Loading…" :
+              !canEditLayout ? "View only" : editMode ? savingLayout ? "Saving..." : layoutSaved ? "Saved ✓" : "Save layout" : "Edit layout"}
           </button>
           <div className={styles.addObjectMenu} ref={addMenuRef}>
             <button

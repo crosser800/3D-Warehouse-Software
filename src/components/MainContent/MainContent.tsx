@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Menu } from "lucide-react";
 import styles from "./MainContent.module.css";
 import Icon from "../Sidebar/Icon";
 import Home from "../Sidebar/Home";
 import Inventory from "../Inventory/Inventory";
-import Racks from "../Racks/RackOverview/RackOverview";
 import Information from "../Sidebar/Information";
 import History from "../Sidebar/History";
 import Accounts from "../Sidebar/Accounts";
@@ -12,6 +11,10 @@ import Settings from "../Sidebar/Settings";
 import { useAuth } from "../../auth/AuthContext";
 import type { RackLocationFocus } from "../../data/rackStorage";
 import { SlotColorProvider } from "../../data/SlotColorContext";
+
+const Racks = lazy(() => import("../Racks/RackOverview/RackOverview").catch(() => ({
+  default: () => <p role="alert">Couldn’t load the rack editor. <button onClick={() => window.location.reload()}>Reload app</button></p>,
+})));
 
 function ActiveSection({
   active,
@@ -23,8 +26,8 @@ function ActiveSection({
   rackLocationFocus,
   onOpenRackLocation,
   onClearRackLocation,
-  onRackLayoutDirtyChange,
-  onRequestRackTransition,
+  onSectionDirtyChange,
+  onRequestTransition,
 }: {
   active: string;
   onHome: () => void;
@@ -35,18 +38,23 @@ function ActiveSection({
   rackLocationFocus: RackLocationFocus | null;
   onOpenRackLocation: (target: RackLocationFocus) => void;
   onClearRackLocation: () => void;
-  onRackLayoutDirtyChange: (dirty: boolean) => void;
-  onRequestRackTransition: (continueTransition: () => void) => void;
+  onSectionDirtyChange: (dirty: boolean) => void;
+  onRequestTransition: (continueTransition: () => void) => void;
 }) {
   const { permissions } = useAuth();
   if (!permissions.includes(active)) return <p role="status">You do not have access to this section. Ask a super admin to update your account access.</p>;
   if (active === "Home") return <Home onSection={onSection} />;
   if (active === "Inventory")
     return <Inventory onProceed={onOpenProductInformation} onOpenRackLocation={onOpenRackLocation} />;
-  if (active === "Racks") return <Racks focusTarget={rackLocationFocus} onClearFocus={onClearRackLocation} onLayoutDirtyChange={onRackLayoutDirtyChange} onRequestTransition={onRequestRackTransition} />;
+  if (active === "Racks") return (
+    <Suspense fallback={<p role="status">Loading warehouse map…</p>}>
+      <Racks focusTarget={rackLocationFocus} onClearFocus={onClearRackLocation} onLayoutDirtyChange={onSectionDirtyChange} onRequestTransition={onRequestTransition} />
+    </Suspense>
+  );
   if (active === "Information")
     return (
       <Information
+        onDirtyChange={onSectionDirtyChange}
         initialProductCode={selectedProductCode}
         initialVariationGroupId={selectedVariationGroupId}
       />
@@ -65,9 +73,10 @@ export default function MainContent({
   rackLocationFocus,
   onOpenRackLocation,
   onClearRackLocation,
-  onRackLayoutDirtyChange,
-  onRequestRackTransition,
+  onSectionDirtyChange,
+  onRequestTransition,
   onOpenNavigation,
+  navigationOpen,
 }: {
   active: string;
   onSection: (name: string) => void;
@@ -77,9 +86,10 @@ export default function MainContent({
   rackLocationFocus: RackLocationFocus | null;
   onOpenRackLocation: (target: RackLocationFocus) => void;
   onClearRackLocation: () => void;
-  onRackLayoutDirtyChange: (dirty: boolean) => void;
-  onRequestRackTransition: (continueTransition: () => void) => void;
-  onOpenNavigation: () => void;
+  onSectionDirtyChange: (dirty: boolean) => void;
+  onRequestTransition: (continueTransition: () => void) => void;
+  onOpenNavigation: (button: HTMLElement) => void;
+  navigationOpen: boolean;
 }) {
   const { session, logout } = useAuth();
   const [profileOpen, setProfileOpen] = useState(false);
@@ -107,7 +117,7 @@ export default function MainContent({
   return (
     <main className={`${styles.mainContent} main-content`}>
       <header className="topbar">
-        <button type="button" className="mobile-menu-button" onClick={onOpenNavigation} aria-label="Open navigation">
+        <button type="button" className="mobile-menu-button" onClick={event => onOpenNavigation(event.currentTarget)} aria-expanded={navigationOpen} aria-label="Open navigation">
           <Menu size={22} strokeWidth={2.2} aria-hidden="true" />
         </button>
         <div className="crumb">
@@ -122,10 +132,6 @@ export default function MainContent({
           >
             <Icon name={theme === "light" ? "sun" : "moon"} size={19} />
           </button>
-          <button className="bell">
-            <Icon name="bell" size={17} />
-            <i />
-          </button>
           <div className="top-profile" ref={profileRef}>
             <button className="top-avatar" onClick={() => setProfileOpen((open) => !open)}
               aria-label="Open account menu" aria-expanded={profileOpen}>
@@ -135,7 +141,12 @@ export default function MainContent({
               <div className="profile-dropdown">
                 <span>Signed in as</span>
                 <strong>{session?.user.email ?? "Account"}</strong>
-                <button onClick={() => { void logout().catch((error: Error) => setLogoutError(error.message)); }}>Sign out</button>
+                <button onClick={() => onRequestTransition(() => {
+                  void logout().catch((error: Error) => {
+                    setProfileOpen(true);
+                    setLogoutError(error.message);
+                  });
+                })}>Sign out</button>
                 {logoutError && <p role="alert">{logoutError}</p>}
               </div>
             )}
@@ -153,8 +164,8 @@ export default function MainContent({
           rackLocationFocus={rackLocationFocus}
           onOpenRackLocation={onOpenRackLocation}
           onClearRackLocation={onClearRackLocation}
-          onRackLayoutDirtyChange={onRackLayoutDirtyChange}
-          onRequestRackTransition={onRequestRackTransition}
+          onSectionDirtyChange={onSectionDirtyChange}
+          onRequestTransition={onRequestTransition}
       /></SlotColorProvider>
       </div>
     </main>

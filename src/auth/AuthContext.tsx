@@ -10,6 +10,7 @@ type AuthState = {
   session: Session | null;
   loading: boolean;
   permissions: string[];
+  canEditLayout: boolean;
   login: (username: string, password: string, beforeOpen?: () => Promise<void>) => Promise<void>;
   logout: () => Promise<void>;
 };
@@ -18,7 +19,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(Boolean(client));
   const userId = session?.user.id;
-  const [permissions, setPermissions] = useState<string[]>(["Home"]);
+  const [accessState, setAccessState] = useState<{ id: string; permissions: string[]; canEditLayout: boolean }>();
+  const current = accessState?.id === userId ? accessState : undefined;
+  const permissions = current?.permissions ?? ["Home"];
+  const canEditLayout = current?.canEditLayout ?? false;
   useEffect(() => {
     let active = true;
     if (!client || !userId) return;
@@ -27,16 +31,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       client.from("user_permissions").select("permission_name").eq("user_id", userId),
     ]).then(([profile, access]) => {
       if (!active) return;
-      setPermissions(profile.data?.role === "super_admin"
+      const role = profile.data?.role;
+      const sections = role === "super_admin"
         ? ["Home", "Inventory", "Racks", "Information", "History", "Accounts", "Settings"]
-        : ["Home", ...(access.data?.map((row) => row.permission_name as string) ?? [])]);
+        : ["Home", ...(access.data?.map((row) => row.permission_name as string) ?? [])];
+      setAccessState({ id: userId, permissions: sections,
+        canEditLayout: sections.includes("Racks") && ["super_admin", "admin", "member"].includes(role) });
     });
     return () => { active = false; };
   }, [userId]);
   useEffect(() => {
     if (!client) return;
     const { data: { subscription } } = client.auth.onAuthStateChange((_event, next) => {
-      if (!next) setPermissions(["Home"]);
+      if (!next) setAccessState(undefined);
       setSession(next);
       setLoading(false);
     });
@@ -60,7 +67,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw new Error("Could not sign out securely. Check your connection and try again.");
     setSession(null);
   };
-  return <AuthContext.Provider value={{ session, loading, permissions, login, logout }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ session, loading, permissions, canEditLayout, login, logout }}>{children}</AuthContext.Provider>;
 }
 export function useAuth() {
   const value = useContext(AuthContext);

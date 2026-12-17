@@ -1,7 +1,7 @@
 {
   "name": "3d-web-warehouse",
   "private": true,
-  "version": "1.1.4",
+  "version": "1.1.5",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
@@ -13,6 +13,7 @@
     "android:dev": "tauri android dev",
     "android:build": "tauri android build --apk",
     "android:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
+    "android:release": "powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1 -Release",
     "lint": "eslint .",
     "test:safety": "node scripts/data-safety.test.mjs && node scripts/launcher.test.cjs",
     "test:e2e": "playwright test --workers=1",

@@ -2,7 +2,7 @@ Unicode True
 !include "MUI2.nsh"
 
 !define APP_NAME "2B WMS"
-!define APP_VERSION "1.1.4"
+!define APP_VERSION "1.1.5"
 !define APP_PUBLISHER "2B WMS"
 !define APP_EXE "3D-Web-Warehouse.exe"
 

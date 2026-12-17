@@ -22,7 +22,8 @@ function getProducts(items: readonly InventoryItem[], detailsByGroupId: Record<s
   }));
 }
 
-export default function Information({ initialProductCode, initialVariationGroupId }: {
+export default function Information({ initialProductCode, initialVariationGroupId, onDirtyChange }: {
+  onDirtyChange: (dirty: boolean) => void;
   initialProductCode: string | null;
   initialVariationGroupId: string | null;
 }) {
@@ -104,6 +105,10 @@ export default function Information({ initialProductCode, initialVariationGroupI
 
   const choose = (groupId: string) => {
     if (savingSettings) return;
+    if (groupId !== product.groupId && settingsChanged) {
+      setStockError("Save or revert your settings before switching products.");
+      return;
+    }
     setSelectedGroupId(groupId); setSelectedWarehouse(""); setImage(null); setQuery("");
   };
   const stockKey = `${product.groupId}:${selectedWarehouse}`;
@@ -121,6 +126,10 @@ export default function Information({ initialProductCode, initialVariationGroupI
   };
   const settingsChanged = lowStockThreshold !== savedSettings.lowStockThreshold || badStockQuantity !== savedSettings.badStockQuantity || itemStatus !== savedSettings.itemStatus || newItemDayThreshold !== savedSettings.newItemDayThreshold;
   const canSave = settingsItem === product.code && (Boolean(stockEdits[stockKey]) || settingsChanged);
+  const dirty = settingsChanged || Object.values(stockEdits).some(
+    ({value, expected}) => !value.trim() || Number(value) !== expected,
+  );
+  useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange]);
   const saveGeneralStockSettings = async () => {
     if (!session?.access_token || !product.code || savingSettings || settingsItem !== product.code) return;
     const warehouse = productStocks.find((entry) => entry.name === selectedWarehouse);

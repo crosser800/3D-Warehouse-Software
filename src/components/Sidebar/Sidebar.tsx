@@ -1,4 +1,5 @@
 import "./sidebar.css";
+import { X } from "lucide-react";
 import Icon from "./Icon";
 import { useAuth } from "../../auth/AuthContext";
 import warehouseLogo from "../../assets/Logo-Yellow.png";
@@ -41,9 +42,12 @@ export default function Sidebar({
   const { permissions } = useAuth();
   return (
     <aside className={`sidebar ${collapsed ? "collapsed" : ""}`}>
-      <button className="mobile-close-button" onClick={onClose} aria-label="Close navigation">&times;</button>
+      <button type="button" className="mobile-close-button" onClick={onClose} aria-label="Close navigation">
+        <X size={20} aria-hidden="true" />
+      </button>
       <button
         className="brand"
+        tabIndex={collapsed ? 0 : -1}
         onClick={collapsed ? onToggle : undefined}
         aria-label={collapsed ? "Open sidebar" : "WMS logo"}
         title={collapsed ? "Open sidebar" : undefined}
@@ -60,6 +64,7 @@ export default function Sidebar({
           <button
             key={item}
             title={collapsed ? item : undefined}
+            aria-current={active === item ? "page" : undefined}
             className={active === item ? "active" : ""}
             onClick={() => onSelect(item)}
           >

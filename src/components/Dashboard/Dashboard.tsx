@@ -10,17 +10,20 @@ export default function Dashboard() {
   const productCodes = useMemo(() => [...new Set(groups.flatMap((group) => group.codes))], [groups]);
   const [metrics, setMetrics] = useState<Awaited<ReturnType<typeof loadDashboardInventoryData>> | null>(null);
   const [metricsError, setMetricsError] = useState("");
-  const [additions, setAdditions] = useState<RecordedStockAddition[]>(loadRecordedStockAdditions);
+  const [additions, setAdditions] = useState<RecordedStockAddition[]>([]);
+  const userId = session?.user.id;
 
   useEffect(() => {
-    const refresh = () => setAdditions(loadRecordedStockAdditions());
+    if (!userId || !metrics) return;
+    const refresh = () => setAdditions(loadRecordedStockAdditions(userId, metrics.warehouseIds));
+    refresh();
     window.addEventListener("wms-stock-additions-updated", refresh);
     window.addEventListener("storage", refresh);
     return () => {
       window.removeEventListener("wms-stock-additions-updated", refresh);
       window.removeEventListener("storage", refresh);
     };
-  }, []);
+  }, [userId, metrics]);
 
   useEffect(() => {
     if (!session?.access_token) return;
@@ -112,7 +115,7 @@ export default function Dashboard() {
           </div>)}
         </div>
         {!additions.length && <p className="stock-chart-empty">New additions will appear here after stock is added.</p>}
-        <small className="stock-chart-note">Tracks adjustments made on this device; older changes are not included.</small>
+        <small className="stock-chart-note">Your adjustments on this device for warehouses you can access.</small>
       </section>
     </div>
   );

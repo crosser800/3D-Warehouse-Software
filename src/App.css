@@ -1719,9 +1719,19 @@ nav em {
   .top-actions { gap: 6px; }
   .crumb { font-size: 11px; }
   .page-wrap { padding: 6px max(8px, var(--safe-right)) 8px max(8px, var(--safe-left)); }
-  .app-shell > .sidebar .mobile-close-button { display: block; }
+  .app-shell > .sidebar .mobile-close-button { display: grid; }
 }
 @media (max-width: 900px), (orientation: landscape) and (max-width: 950px), (orientation: landscape) and (pointer: coarse) and (max-width: 1400px) {
+  .app-shell:not(.mobile-navigation-open) > .sidebar {
+    visibility: hidden;
+  }
+  .mobile-navigation-open .navigation-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #10121099;
+  }
   :root[data-edge-to-edge] .app-shell:not(.mobile-navigation-open) > .sidebar {
     transform: translateX(calc(-100% - env(safe-area-inset-left, 0px) - 48px));
     visibility: hidden;

@@ -24,10 +24,65 @@ export default function App() {
     string | null
   >(null);
   const [rackLocationFocus, setRackLocationFocus] = useState<RackLocationFocus | null>(null);
-  const [rackLayoutDirty, setRackLayoutDirty] = useState(false);
-  const [pendingRackTransition, setPendingRackTransition] = useState<(() => void) | null>(null);
-  const rackPromptRef = useRef<HTMLElement>(null);
-  const rackPromptCancelRef = useRef<HTMLButtonElement>(null);
+  const [sectionDirty, setSectionDirty] = useState(false);
+  const [pendingTransition, setPendingTransition] = useState<(() => void) | null>(null);
+  const leavePromptRef = useRef<HTMLElement>(null);
+  const leavePromptCancelRef = useRef<HTMLButtonElement>(null);
+  const [account, setAccount] = useState(session?.user.id);
+  if (account !== session?.user.id) {
+    setAccount(session?.user.id);
+    setActive("Home");
+    setSelectedProductCode(null);
+    setSelectedVariationGroupId(null);
+    setRackLocationFocus(null);
+    setSectionDirty(false);
+    setPendingTransition(null);
+    setMobileNavigationOpen(false);
+  }
+
+  const opener = useRef<HTMLElement | null>(null);
+  const openNavigation = (button: HTMLElement) => {
+    opener.current = button;
+    setMobileNavigationOpen(true);
+  };
+  useEffect(() => {
+    if (!mobileNavigationOpen) return;
+    const drawer = document.querySelector<HTMLElement>(".app-shell > .sidebar");
+    const close = drawer?.querySelector<HTMLButtonElement>(".mobile-close-button");
+    if (!drawer || !close) return;
+    const trigger = opener.current;
+    const background = document.querySelectorAll<HTMLElement>(".app-shell > :is(main,nav)");
+    background.forEach(element => { element.inert = true; });
+    close.focus({ preventScroll: true });
+    const onResize = () => {
+      if (!close.getClientRects().length) setMobileNavigationOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMobileNavigationOpen(false);
+      } else if (event.key === "Tab") {
+        const buttons = [...drawer.querySelectorAll<HTMLButtonElement>("button:enabled")]
+          .filter(button => button.tabIndex >= 0 && button.getClientRects().length);
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === close) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          close.focus();
+        }
+      }
+    };
+    window.addEventListener("resize", onResize);
+    drawer.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      drawer.removeEventListener("keydown", onKey);
+      background.forEach(element => { element.inert = false; });
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [mobileNavigationOpen]);
 
   useEffect(() => {
     const startLoader = () => {
@@ -56,30 +111,31 @@ export default function App() {
     setActive("Racks");
   };
 
-  const requestRackTransition = (continueTransition: () => void) => {
-    if (rackLayoutDirty) setPendingRackTransition(() => continueTransition);
+  const requestTransition = (continueTransition: () => void) => {
+    if (sectionDirty) setPendingTransition(() => continueTransition);
     else continueTransition();
   };
 
   const selectSection = (section: string) => {
     const navigate = () => {
+      if (section !== active) setSectionDirty(false);
       setActive(section);
-      setMobileNavigationOpen(false);
     };
-    if (active === "Racks" && section !== active) requestRackTransition(navigate);
+    setMobileNavigationOpen(false);
+    if (section !== active) requestTransition(navigate);
     else navigate();
   };
 
   useEffect(() => {
-    if (!pendingRackTransition) return;
+    if (!pendingTransition) return;
     const previousFocus = document.activeElement as HTMLElement | null;
-    rackPromptCancelRef.current?.focus();
+    leavePromptCancelRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setPendingRackTransition(null);
+        setPendingTransition(null);
       } else if (event.key === "Tab") {
-        const buttons = rackPromptRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
+        const buttons = leavePromptRef.current?.querySelectorAll<HTMLButtonElement>("button:not(:disabled)");
         if (!buttons?.length) return;
         const first = buttons[0];
         const last = buttons[buttons.length - 1];
@@ -97,12 +153,11 @@ export default function App() {
       window.removeEventListener("keydown", onKeyDown);
       previousFocus?.focus?.();
     };
-  }, [pendingRackTransition]);
+  }, [pendingTransition]);
 
-  const leaveRackWithoutSaving = () => {
-    const continueTransition = pendingRackTransition;
-    setPendingRackTransition(null);
-    setRackLayoutDirty(false);
+  const leaveWithoutSaving = () => {
+    const continueTransition = pendingTransition;
+    setPendingTransition(null);
     continueTransition?.();
   };
 
@@ -110,12 +165,12 @@ export default function App() {
     <div className="app-scroll">
     {!session && !loading && <Login />}
     {session && (
-    <DeletionConfirmationProvider>
+    <DeletionConfirmationProvider key={session.user.id}>
       <CatalogProvider>
       <div
         className={`app-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${mobileNavigationOpen ? "mobile-navigation-open" : ""} ${showLoginIntro ? "app-entering" : ""}`}
       >
-        <button className="navigation-scrim" aria-label="Close navigation" onClick={() => setMobileNavigationOpen(false)} />
+        <div className="navigation-scrim" aria-hidden="true" onClick={() => setMobileNavigationOpen(false)} />
         <Sidebar
           active={active}
           onSelect={selectSection}
@@ -129,7 +184,7 @@ export default function App() {
               <Icon size={22} aria-hidden="true" /><span>{name}</span>
             </button>
           ))}
-          <button onClick={() => setMobileNavigationOpen(true)} aria-expanded={mobileNavigationOpen}><Menu size={22} aria-hidden="true" /><span>More</span></button>
+          <button onClick={event => openNavigation(event.currentTarget)} aria-expanded={mobileNavigationOpen}><Menu size={22} aria-hidden="true" /><span>More</span></button>
         </nav>
         <nav className="tablet-navigation" aria-label="Main destinations">
           {[
@@ -146,27 +201,30 @@ export default function App() {
         <MainContent
           active={active}
           onSection={selectSection}
-          onOpenNavigation={() => setMobileNavigationOpen(true)}
+          onOpenNavigation={openNavigation}
+          navigationOpen={mobileNavigationOpen}
           selectedProductCode={selectedProductCode}
           selectedVariationGroupId={selectedVariationGroupId}
           onOpenProductInformation={openProductInformation}
           rackLocationFocus={rackLocationFocus}
           onOpenRackLocation={openRackLocation}
           onClearRackLocation={() => setRackLocationFocus(null)}
-          onRackLayoutDirtyChange={setRackLayoutDirty}
-          onRequestRackTransition={requestRackTransition}
+          onSectionDirtyChange={setSectionDirty}
+          onRequestTransition={requestTransition}
         />
       </div>
-      {pendingRackTransition && (
+      {pendingTransition && (
         <div className="rack-leave-backdrop" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setPendingRackTransition(null);
+          if (event.target === event.currentTarget) setPendingTransition(null);
         }}>
-          <section ref={rackPromptRef} className="rack-leave-dialog" role="alertdialog" aria-modal="true" aria-labelledby="rack-leave-title" aria-describedby="rack-leave-message">
-            <h2 id="rack-leave-title">Unsaved rack changes</h2>
-            <p id="rack-leave-message">Your rack overview has unsaved changes. Leave without saving and those changes will be discarded.</p>
+          <section ref={leavePromptRef} className="rack-leave-dialog" role="alertdialog" aria-modal="true" aria-labelledby="rack-leave-title" aria-describedby="rack-leave-message">
+            <h2 id="rack-leave-title">{active === "Information" ? "Unsaved inventory changes" : "Unsaved rack changes"}</h2>
+            <p id="rack-leave-message">{active === "Information"
+              ? "Leaving Information will discard unsaved stock quantities and settings across all warehouses."
+              : "Your rack overview has unsaved changes. Leave without saving and those changes will be discarded."}</p>
             <div>
-              <button ref={rackPromptCancelRef} type="button" onClick={() => setPendingRackTransition(null)}>Stay here</button>
-              <button type="button" className="rack-leave-confirm" onClick={leaveRackWithoutSaving}>Discard and continue</button>
+              <button ref={leavePromptCancelRef} type="button" onClick={() => setPendingTransition(null)}>Stay here</button>
+              <button type="button" className="rack-leave-confirm" onClick={leaveWithoutSaving}>Discard and continue</button>
             </div>
           </section>
         </div>

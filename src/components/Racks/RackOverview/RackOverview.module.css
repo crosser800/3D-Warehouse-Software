@@ -2654,24 +2654,38 @@
 }
 .racksPage .overviewToolbar .fpsCounter { flex: 0 0 auto; padding-inline: 3px; font-size: 9px; }
 @media (orientation: portrait) {
-  .racksPage .sceneStage > .overviewToolbar {
-    display: grid;
-    grid-template-columns: repeat(11, minmax(0, 1fr));
-    gap: 4px 2px;
-    align-items: center;
+  .racksPage .sceneStage:not(:has(.configurationPanel)) > .overviewToolbar {
+    --tool-size: clamp(24px, calc(8cqw - 20px), 36px);
   }
-  .racksPage .sceneStage > .overviewToolbar button {
-    justify-self: center;
-    width: 100%;
-    min-width: 0;
-    max-width: 36px;
-    height: auto;
-    min-height: 0;
-    aspect-ratio: 1;
+  @container (width < 650px) {
+    .racksPage .sceneStage > .overviewToolbar {
+      display: grid;
+      grid-template-columns: repeat(11, minmax(0, 40px));
+      justify-content: start;
+      gap: 6px 4px;
+      align-items: center;
+    }
+    .racksPage .sceneStage > .overviewToolbar button {
+      justify-self: center;
+      width: 100%;
+      min-width: 0;
+      max-width: 40px;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1;
+    }
+    .racksPage .overviewToolbar .toolbarTransform { grid-column: 1 / 10; grid-row: 2; width: fit-content; border-left: 0; padding-left: 0; }
+    .racksPage .overviewToolbar .toolbarTransform input { height: 36px; min-height: 36px; width: 38px; font-size: 12px; }
+    .racksPage .overviewToolbar .fpsCounter { grid-column: 10 / -1; grid-row: 2; }
   }
-  .racksPage .overviewToolbar .toolbarTransform { grid-column: 1 / 10; grid-row: 2; width: fit-content; border-left: 0; padding-left: 0; }
-  .racksPage .overviewToolbar .toolbarTransform input { height: 30px; min-height: 30px; width: 32px; }
-  .racksPage .overviewToolbar .fpsCounter { grid-column: 10 / -1; grid-row: 2; }
+  @container (width < 450px) {
+    .racksPage .sceneStage:not(:has(.configurationPanel)) > .overviewToolbar {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .racksPage .overviewToolbar .toolbarTransform { grid-column: 1 / -1; grid-row: 3; }
+    .racksPage .overviewToolbar .fpsCounter { grid-column: 6; grid-row: 2; margin: auto; }
+  }
 }
 
 @media (orientation: landscape) and (max-width: 950px), (orientation: landscape) and (pointer: coarse) and (max-width: 1400px) {

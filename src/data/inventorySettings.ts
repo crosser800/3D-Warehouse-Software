@@ -17,25 +17,90 @@ export type InventoryGlobalSettings = {
 };
 export type WarehouseQuantity = { item_code: string; quantity: number };
 export type InventoryAdjustment = { warehouse_id: string; item_code: string; amount: number };
-export type RecordedStockAddition = { at: string; units: number };
-const STOCK_ADDITIONS_KEY = "wms-stock-additions";
+export type RecordedStockAddition = { at: string; units: number; requestId: string };
+const stockNamespace = "wms-stock-additions-v2";
+const retention = 7 * 86400000;
+const stockKey = (userId: string, warehouseId: string) =>
+  JSON.stringify([stockNamespace, apiUrl, userId, warehouseId]);
+const isStockKey = (key: string) =>
+  key === "wms-stock-additions" || key.startsWith('["' + stockNamespace + '",');
 
-export const loadRecordedStockAdditions = (): RecordedStockAddition[] => {
+const readAdditions = (key: string): RecordedStockAddition[] => {
   try {
-    const rows = JSON.parse(localStorage.getItem(STOCK_ADDITIONS_KEY) || "[]");
-    return Array.isArray(rows) ? rows.filter((row) => Number.isFinite(row?.units) && typeof row?.at === "string") : [];
+    const raw = localStorage.getItem(key);
+    if (!raw) return [];
+    const rows = JSON.parse(raw);
+    const cutoff = Date.now() - retention;
+    const valid = Array.isArray(rows) ? rows.filter(row => Number.isFinite(row?.units) && Date.parse(row.at) > cutoff) : [];
+    if (!valid.length) localStorage.removeItem(key);
+    else if (valid.length !== rows.length) localStorage.setItem(key, JSON.stringify(valid));
+    return valid;
   } catch {
     return [];
   }
 };
 
-const recordStockAdditions = (adjustments: InventoryAdjustment[]) => {
-  const units = adjustments.reduce((total, row) => total + Math.max(0, row.amount), 0);
-  if (!units) return;
-  const records = loadRecordedStockAdditions();
-  records.push({ at: new Date().toISOString(), units });
-  try { localStorage.setItem(STOCK_ADDITIONS_KEY, JSON.stringify(records.slice(-5000))); }
-  catch { /* Local dashboard metrics must not turn a committed adjustment into a failure. */ }
+let expiryTimer: number | undefined;
+let nextExpiry = Infinity;
+
+function scheduleExpiry(at: number) {
+  if (at >= nextExpiry) return;
+  window.clearTimeout(expiryTimer);
+  nextExpiry = at;
+  expiryTimer = window.setTimeout(() => {
+    sweepStockHistory();
+    window.dispatchEvent(new Event("wms-stock-additions-updated"));
+  }, Math.min(retention, Math.max(0, at - Date.now())));
+}
+
+// Include inactive accounts and the legacy device-wide chart, even before login.
+function sweepStockHistory() {
+  window.clearTimeout(expiryTimer);
+  nextExpiry = Infinity;
+  let earliest = Infinity;
+  try {
+    for (const key of Object.keys(localStorage).filter(isStockKey)) {
+      for (const row of readAdditions(key)) {
+        earliest = Math.min(earliest, Date.parse(row.at) + retention);
+      }
+    }
+  } catch { /* Storage may be disabled in the WebView. */ }
+  scheduleExpiry(earliest);
+}
+
+export function startStockRetention() {
+  sweepStockHistory();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) {
+      sweepStockHistory();
+      window.dispatchEvent(new Event("wms-stock-additions-updated"));
+    }
+  });
+  window.addEventListener("storage", event => {
+    if (event.key && isStockKey(event.key)) sweepStockHistory();
+  });
+}
+
+export const loadRecordedStockAdditions = (userId: string, warehouseIds: string[]) =>
+  warehouseIds.flatMap(id => readAdditions(stockKey(userId, id)));
+
+const recordStockAdditions = (adjustments: InventoryAdjustment[], userId: string, requestId: string) => {
+  if (!userId) return;
+  const totals = new Map<string, number>();
+  for (const row of adjustments) {
+    if (row.amount > 0) totals.set(row.warehouse_id, (totals.get(row.warehouse_id) ?? 0) + row.amount);
+  }
+  for (const [id, units] of totals) {
+    const key = stockKey(userId, id);
+    const records = readAdditions(key);
+    if (records.some(record => record.requestId === requestId)) continue;
+    records.push({ at: new Date().toISOString(), units, requestId });
+    try {
+      localStorage.setItem(key, JSON.stringify(records.slice(-5000)));
+      scheduleExpiry(Date.parse(records[records.length - 1].at) + retention);
+    }
+    catch { /* A local metric must never invalidate a committed stock adjustment. */ }
+  }
 };
 
 const headers = (token: string, extra?: Record<string, string>) => ({
@@ -135,7 +200,7 @@ export const adjustWarehouseInventory = async (
     const body = await response.json().catch(() => null);
     throw new Error(body?.message || `Could not adjust inventory (${response.status}).`);
   }
-  recordStockAdditions(adjustments);
+  recordStockAdditions(adjustments, userIdFromToken(token), requestId);
 };
 
 export const saveProductInventory = async (payload: {
@@ -158,11 +223,11 @@ export const saveProductInventory = async (payload: {
 };
 
 export const loadDashboardInventoryData = async (token: string) => {
-  const [warehouseCount, rackCount, quantities, settings] = await Promise.all([
-    tableCount("warehouses", token),
+  const [warehouses, rackCount, quantities, settings] = await Promise.all([
+    fetchAll<{id: string}>("warehouses?select=id&order=id.asc", token),
     tableCount("warehouse_racks", token),
     fetchAll<WarehouseQuantity>("warehouse_item_quantities?select=item_code,quantity", token),
     fetchAll<ItemInventorySetting>("item_inventory_settings?select=item_code,low_stock_threshold,bad_stock_quantity,status", token),
   ]);
-  return { warehouseCount, rackCount, quantities, settings };
+  return { warehouseCount: warehouses.length, warehouseIds: warehouses.map(row => row.id), rackCount, quantities, settings };
 };

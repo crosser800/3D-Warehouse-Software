@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openSection } from './openSection';
 
 test.beforeEach(async ({ page }) => {
   const id = '10000000-0000-4000-8000-000000000001';
@@ -24,11 +25,31 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-async function openSection(page: import('@playwright/test').Page, name: string) {
-  await page.goto('/');
-  if (page.viewportSize()!.width < 700) await page.getByRole('button',{name:'More',exact:true}).click();
-  await page.locator('.sidebar').getByRole('button',{name,exact:true}).click();
-}
+test('inventory guard protects other warehouse drafts and settings on navigation and logout', async ({page}) => {
+  await page.setViewportSize({width:1024,height:1366});
+  await openSection(page,'Information');
+  const stock = page.getByLabel('Stocks',{exact:true});
+  await expect(stock).toHaveValue('10');
+  await stock.fill('77');
+  const warehouse = page.getByRole('combobox',{name:'Warehouse',exact:true});
+  await warehouse.selectOption('Warehouse B');
+  const home = page.locator('.sidebar').getByRole('button',{name:'Home'});
+  await home.click();
+  await page.getByRole('button',{name:'Stay here'}).click();
+  await warehouse.selectOption('Warehouse A');
+  await expect(stock).toHaveValue('77');
+  await stock.fill('10');
+  const threshold = page.getByLabel('Low Stock Threshold');
+  await threshold.fill('19');
+  await page.getByRole('button',{name:'Open account menu'}).click();
+  await page.getByRole('button',{name:'Sign out'}).click();
+  await expect(page.getByRole('alertdialog')).toContainText('Unsaved inventory changes');
+  await page.keyboard.press('Escape');
+  await expect(threshold).toHaveValue('19');
+  await home.click();
+  await page.getByRole('button',{name:'Discard and continue'}).click();
+  await expect(page.locator('.stock-chart-total')).toBeVisible();
+});
 
 test('stock drafts survive saving another warehouse; unchanged values never get stuck', async ({ page }) => {
   await openSection(page,'Information');
@@ -114,14 +135,58 @@ test('local metrics storage failure cannot turn a committed adjustment into fail
     // Exercise the real data helper through Vite, without changing a database.
     const module = await import('/src/data/inventorySettings.ts' as string);
     const original = Storage.prototype.setItem;
+    let attempted = false;
     Storage.prototype.setItem = function(key,value){
-      if(key==='wms-stock-additions')throw new DOMException('Quota exceeded','QuotaExceededError');
+      if(key.includes('wms-stock-additions-v2')){
+        attempted = true;
+        throw new DOMException('Quota exceeded','QuotaExceededError');
+      }
       original.call(this,key,value);
     };
     try {
-      await module.adjustWarehouseInventory([{warehouse_id:'w1',item_code:'SKU',amount:2}],'test-token','test-request');
-      return 'committed';
+      const token = JSON.parse(localStorage.getItem('wms-auth-session')!).access_token;
+      await module.adjustWarehouseInventory([{warehouse_id:'w1',item_code:'SKU',amount:2}],token,'test-request');
+      return attempted ? 'committed' : 'skipped';
     } finally { Storage.prototype.setItem = original; }
   });
   expect(result).toBe('committed');
+});
+
+test('stock history expires from storage on startup, while idle and on resume', async ({page}) => {
+  await page.clock.install();
+  await page.addInitScript(() => {
+    const cutoff = Date.now() - 7 * 86400000;
+    const row = (offset:number) => ({at:new Date(cutoff+offset).toISOString(),units:3});
+    localStorage.setItem('wms-stock-additions',JSON.stringify([row(-1000)]));
+    localStorage.setItem('["wms-stock-additions-v2","project","inactive","w1"]',JSON.stringify([row(-1000),row(60000)]));
+    localStorage.setItem('unrelated','preserve');
+  });
+  await page.goto('/');
+  await page.locator('.app-shell').waitFor();
+  const key = '["wms-stock-additions-v2","project","inactive","w1"]';
+  expect(await page.evaluate(() => localStorage.getItem('wms-stock-additions'))).toBeNull();
+  expect(await page.evaluate(k => JSON.parse(localStorage.getItem(k)!),key)).toHaveLength(1);
+  await page.clock.fastForward(61000);
+  expect(await page.evaluate(k => localStorage.getItem(k),key)).toBeNull();
+  await page.evaluate(k => {
+    localStorage.setItem(k,JSON.stringify([{at:'2020-01-01',units:2}]));
+    document.dispatchEvent(new Event('visibilitychange'));
+  },key);
+  expect(await page.evaluate(k => localStorage.getItem(k),key)).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('unrelated'))).toBe('preserve');
+});
+
+test('stock totals exclude other accounts, inaccessible warehouses, legacy rows and retries', async ({page}) => {
+  await page.route('**/rpc/apply_inventory_adjustments',route=>route.fulfill({status:204,body:''}));
+  await page.goto('/');
+  const totals = await page.evaluate(async () => {
+    const inventory = await import('/src/data/inventorySettings.ts' as string);
+    const session = JSON.parse(localStorage.getItem('wms-auth-session')!);
+    localStorage.setItem('wms-stock-additions', JSON.stringify([{at:new Date().toISOString(),units:999}]));
+    const rows = [{warehouse_id:'w1',item_code:'SKU',amount:2},{warehouse_id:'w2',item_code:'SKU',amount:8}];
+    for (let i=0; i<2; i++) await inventory.adjustWarehouseInventory(rows,session.access_token,'same-request');
+    const read = (id:string, warehouses:string[]) => inventory.loadRecordedStockAdditions(id,warehouses).map((r:{units:number})=>r.units);
+    return [read(session.user.id,['w1']),read(session.user.id,['w2']),read('other',['w1','w2']),read(session.user.id,[])];
+  });
+  expect(totals).toEqual([[2],[8],[],[]]);
 });
