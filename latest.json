@@ -1,6 +1,7 @@
-﻿{
-  "version": "1.1.4",
-  "installerUrl": "https://github.com/crosser800/3D-Warehouse-Software/releases/download/v1.1.4/3D-Web-Warehouse_1.1.4_x64-setup.exe",
-  "sha256": "BC3EB51793EF028BA7CA5FB1977F3CE76060AE3F21E26561F401E8E9A7E110A5",
-  "releaseNotes": "Fixed desktop installation so the Warehouse interface opens without a local development server."
+{
+    "version":  "1.1.5",
+    "installerUrl":  "https://github.com/crosser800/3D-Warehouse-Software/releases/download/v1.1.5/3D-Web-Warehouse_1.1.5_x64-setup.exe",
+    "sha256":  "64B8DA81AE7085E92004893DD1CA763F52FF5BEDED654FC487998181C5CD8B08",
+    "releaseNotes":  "Updated warehouse interface, draft protection, role controls, stock history retention and on-demand 3D rendering.",
+    "signature":  "hq/T3r1b6UMiX//STOlGI0tPfPYDbWG3iedR5VlNrIU/s20kU+YZxJWm3bSHHLJ+KHfe5Ye0jj9kBarjRDcPbzcgcaKEjHgFQ17MOwff5rOY4fm//uO9KYk9HrjI7QDdEGE24+pJgSJ/meAnAKWxutBoHUPGIxtVwEeNEDL94FGrqRUKyPZhvorUiChLlYXwMHIqgWVy0Ws1HUYecn5DiKzgADVPDuvsQI0HQvpjJ4KhKJi0+xGVqzSx19TwwjdgGPCbok26xCfRgI52qEYA95KLNq0zs4OcU8yKEDzvgNC6re54MoztiqiUD7uI3/nIcWxw6IahMO8yNx2hKIfPZ7RCKakXA5mZS6mLQ/oNE2986rB+4g+FSp8wXSU4oVtYO0DMmNE4YNl6R86Q64ZHeFeS6LbcQwTupWieF8PNqDr4aUWCoIF3TsEE+tetyl5aQwr7NA5Biu85GQBxPUvAjeyqTixWmAcapsTVEhzZ0nJ8wwxNLQxxjBrHFJJ7SKfD"
 }
