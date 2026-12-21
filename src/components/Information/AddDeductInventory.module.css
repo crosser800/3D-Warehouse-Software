@@ -19,8 +19,8 @@
 .clearSearch:hover { background: var(--accent-soft); color: var(--accent-strong); }
 .amount { padding: 0 11px; }
 .itemSearch input:focus, .amount:focus { border-color: var(--accent); }
-.results { position: absolute; top: 44px; right: 0; left: 0; z-index: 5; display: grid; padding: 5px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-glass); box-shadow: var(--shadow); backdrop-filter: blur(var(--glass-blur)); }
-.openUp .results { top: auto; bottom: 44px; }
+.row { align-items: start; }
+.results { margin-top: 4px; overflow-wrap: anywhere; display: grid; padding: 5px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-glass); box-shadow: var(--shadow); backdrop-filter: blur(var(--glass-blur)); }
 .results button { display: grid; gap: 2px; padding: 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
 .results button:hover { background: var(--accent-soft); }
 .results b { color: var(--accent); font-size: 11px; }

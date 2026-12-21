@@ -190,3 +190,83 @@ test('stock totals exclude other accounts, inaccessible warehouses, legacy rows 
   });
   expect(totals).toEqual([[2],[8],[],[]]);
 });
+
+async function prepareAdjustment(page: import('@playwright/test').Page) {
+  await openSection(page,'Information');
+  const open = page.getByRole('button',{name:'Add / Deduct Inventory'});
+  await open.click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByPlaceholder('Search item code or name').fill('SKU');
+  await dialog.getByRole('button',{name:/SKU/}).click();
+  await dialog.getByPlaceholder('6 or -6').fill('100');
+  return {open,dialog};
+}
+
+test('inventory retry storage failure stops submission before stock changes', async ({page}) => {
+  let sent = false;
+  await page.route('**/rpc/apply_inventory_adjustments', route => {
+    sent = true;
+    return route.fulfill({status:204,body:''});
+  });
+  const {dialog} = await prepareAdjustment(page);
+  await page.evaluate(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(key,value) {
+      if (key.startsWith('wms-pending-adjustment:')) throw new Error('quota');
+      original.call(this,key,value);
+    };
+  });
+  await dialog.getByText('Apply adjustments').click();
+  await expect(dialog.getByRole('alert')).toContainText('Nothing sent');
+  expect(sent).toBe(false);
+});
+
+test('inventory retry survives reload and uses the original receipt', async ({page}) => {
+  const requests: unknown[] = [];
+  await page.route('**/rpc/apply_inventory_adjustments', route => {
+    requests.push(route.request().postDataJSON());
+    return requests.length === 1 ? route.abort() : route.fulfill({status:204,body:''});
+  });
+  const {open,dialog} = await prepareAdjustment(page);
+  await dialog.getByText('Apply adjustments').click();
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await openSection(page,'Information');
+  await open.click();
+  await expect(dialog).toContainText('+100');
+  await dialog.getByText('Retry adjustment').click();
+  await expect(dialog).toBeHidden();
+  expect(requests).toHaveLength(2);
+  expect(requests[1]).toEqual(requests[0]);
+  await open.click();
+  await expect(dialog.getByText('Apply adjustments')).toBeEnabled();
+});
+
+test('inventory color save cannot overwrite the global threshold', async ({page}) => {
+  await openSection(page,'Settings');
+  const save = page.getByRole('button',{name:'Save colors',exact:true});
+  const write = page.waitForRequest(r => r.url().includes('/inventory_global_settings?') && r.method()==='POST');
+  await save.click();
+  const payload = (await write).postDataJSON();
+  expect(payload).toHaveProperty('empty_slot_color');
+  expect(payload).not.toHaveProperty('new_item_day_threshold');
+});
+
+test('inventory dashboard pages both stock tables in unique key order', async ({page}) => {
+  await page.goto('/');
+  await page.route(/\/(warehouse_item_quantities|item_inventory_settings)\?/, route => {
+    const url = new URL(route.request().url());
+    const offset = Number(url.searchParams.get('offset'));
+    const order = url.pathname.endsWith('quantities') ? 'id.asc' : 'item_code.asc';
+    const size = Math.min(1000,1001-offset);
+    return route.fulfill({json:Array.from({length:size},(_,i)=>({
+      item_code:String(offset+i), bad_stock_quantity:0, quantity:url.searchParams.get('order') === order ? 1 : 0,
+    }))});
+  });
+  const totals = await page.evaluate(async () => {
+    const api = await import('/src/data/inventorySettings.ts' as string);
+    const data = await api.loadDashboardInventoryData('mock');
+    return [data.quantities,data.settings].map(rows => new Set(rows.filter(
+      (r:{quantity:number}) => r.quantity === 1).map((r:{item_code:string})=>r.item_code)).size);
+  });
+  expect(totals).toEqual([1001,1001]);
+});

@@ -8,12 +8,14 @@ import styles from "./RackOverview.module.css";
 
 export default function SceneObjectConfiguration({
   object,
+  assigning,
   onChange,
   onClose,
   selectedSlot,
   onSelectSlot,
 }: {
   object: WarehouseSceneObject;
+  assigning: boolean;
   onChange: (next: WarehouseSceneObject) => void;
   onClose: () => void;
   selectedSlot: string | null;
@@ -80,7 +82,7 @@ export default function SceneObjectConfiguration({
     <section className={styles.sceneObjectConfig} aria-label={`${object.name} configuration`}>
       <header>
         <div>
-          <span>{object.kind.toUpperCase()} CONFIGURATION</span>
+          <span>{assigning ? "ITEM ASSIGNMENT" : `${object.kind.toUpperCase()} CONFIGURATION`}</span>
           <h3>{object.name}</h3>
         </div>
         <button type="button" onClick={onClose} aria-label="Close configuration" title="Close configuration">
@@ -88,7 +90,7 @@ export default function SceneObjectConfiguration({
         </button>
       </header>
       <div className={styles.sceneObjectBody}>
-        <InspectorAccordion title="Dimensions" defaultOpen>
+        <InspectorAccordion title="Dimensions" defaultOpen={!assigning}>
           <div className={styles.propertyGrid}>
             {object.kind === "wall" ? (
               <>

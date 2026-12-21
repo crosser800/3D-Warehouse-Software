@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useAuth } from "../auth/AuthContext";
-import { loadInventoryGlobalSettings, loadSlotColorSettings, saveInventoryGlobalSettings } from "./inventorySettings";
+import { loadSlotColorSettings, saveSlotColorSettings } from "./inventorySettings";
 import { defaultSlotColors, normalizeSlotColors, type SlotColors } from "../components/Racks/RackOverview/slotColors";
 
 type SlotColorState = {
@@ -46,20 +46,19 @@ export function SlotColorProvider({ children }: { children: ReactNode }) {
 
   const saveColors = async (next: SlotColors) => {
     const normalized = normalizeSlotColors(next);
-    setColors(normalized);
-    localStorage.setItem(storageKey, JSON.stringify(normalized));
     if (!session?.access_token) return;
     setSaving(true);
     setError("");
     try {
-      const current = await loadInventoryGlobalSettings(session.access_token);
-      await saveInventoryGlobalSettings({
-        ...current,
+      await saveSlotColorSettings({
         empty_slot_color: normalized.empty,
         occupied_slot_color: normalized.occupied,
         selected_slot_color: normalized.selected,
         search_slot_color: normalized.search,
       }, session.access_token);
+      setColors(normalized);
+      try { localStorage.setItem(storageKey, JSON.stringify(normalized)); }
+      catch { /* The server already saved the colors. */ }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save slot colors.");
       throw reason;

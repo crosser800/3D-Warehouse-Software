@@ -168,8 +168,8 @@ export const loadSlotColorSettings = async (token: string) => {
   return rows[0] ?? {};
 };
 
-export const saveInventoryGlobalSettings = async (
-  settings: InventoryGlobalSettings,
+export const saveSlotColorSettings = async (
+  settings: Required<Omit<InventoryGlobalSettings, "new_item_day_threshold">>,
   token: string,
 ) => {
   ensureConfigured();
@@ -185,6 +185,8 @@ export const saveInventoryGlobalSettings = async (
   return (await response.json() as InventoryGlobalSettings[])[0];
 };
 
+export class RejectedAdjustment extends Error {}
+
 export const adjustWarehouseInventory = async (
   adjustments: InventoryAdjustment[],
   token: string,
@@ -198,6 +200,7 @@ export const adjustWarehouseInventory = async (
   });
   if (!response.ok) {
     const body = await response.json().catch(() => null);
+    if (response.status === 400 && body?.code) throw new RejectedAdjustment(body.message);
     throw new Error(body?.message || `Could not adjust inventory (${response.status}).`);
   }
   recordStockAdditions(adjustments, userIdFromToken(token), requestId);
@@ -226,8 +229,8 @@ export const loadDashboardInventoryData = async (token: string) => {
   const [warehouses, rackCount, quantities, settings] = await Promise.all([
     fetchAll<{id: string}>("warehouses?select=id&order=id.asc", token),
     tableCount("warehouse_racks", token),
-    fetchAll<WarehouseQuantity>("warehouse_item_quantities?select=item_code,quantity", token),
-    fetchAll<ItemInventorySetting>("item_inventory_settings?select=item_code,low_stock_threshold,bad_stock_quantity,status", token),
+    fetchAll<WarehouseQuantity>("warehouse_item_quantities?select=item_code,quantity&order=id.asc", token),
+    fetchAll<ItemInventorySetting>("item_inventory_settings?select=item_code,low_stock_threshold,bad_stock_quantity,status&order=item_code.asc", token),
   ]);
   return { warehouseCount: warehouses.length, warehouseIds: warehouses.map(row => row.id), rackCount, quantities, settings };
 };

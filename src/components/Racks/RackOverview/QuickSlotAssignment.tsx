@@ -1,28 +1,44 @@
-import { useState } from "react";
-import { useCatalog } from "../../../data/CatalogContext";
+import { X } from "lucide-react";
+import { getShelfLocations, getSlotKey, getSlotLabel, type RackConfig } from "./constants";
+import ItemAssignment from "./ItemAssignment";
 import styles from "./RackOverview.module.css";
 
-export default function QuickSlotAssignment({ slotLabel, assignedSku, onAssign, onClose }: {
+export default function QuickSlotAssignment({ rack, slotKey, slotLabel, onSelect, onAssign, onClose }: {
+  rack: RackConfig;
+  slotKey: string | null;
   slotLabel: string;
-  assignedSku: string | null;
+  onSelect: (key: string, label: string) => void;
   onAssign: (sku: string | null) => void;
   onClose: () => void;
 }) {
-  const { items, loading, error } = useCatalog();
-  const [query, setQuery] = useState("");
-  const matches = [...new Map(items.map((item) => [item[0], item])).values()]
-    .filter(([sku, name]) => `${sku} ${name}`.toLowerCase().includes(query.trim().toLowerCase()))
-    .slice(0, 20);
-  return <section className={styles.quickSlotEditor} aria-label={`Edit ${slotLabel}`}>
-    <div className={styles.quickSlotHeading}><strong>{slotLabel}</strong><button type="button" onClick={onClose} aria-label="Close slot editor">×</button></div>
-    <p>Assigned item: <strong>{assignedSku ?? "None"}</strong></p>
-    <label>Replace item<input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search SKU or item name" /></label>
-    <div className={styles.quickSlotResults}>
-      {matches.map(([sku]) => <button type="button" key={sku} onClick={() => onAssign(sku)} aria-pressed={assignedSku === sku}><strong>{sku}</strong></button>)}
-      {loading && <span>Loading items…</span>}
-      {error && <span>{error}</span>}
-      {!loading && !error && matches.length === 0 && <span>No matching items</span>}
-    </div>
-    <button type="button" onClick={() => onAssign(null)} disabled={!assignedSku}>Clear assignment</button>
-  </section>;
+  return (
+    <section className={styles.quickSlotEditor} aria-label={slotKey ? "Slot assignment" : "Choose a slot"}>
+      <header className={styles.editorHeading}>
+        <div>
+          <span>ITEM ASSIGNMENT</span>
+          <h3>{slotKey ? slotLabel : "Choose a slot"}</h3>
+        </div>
+        <button type="button" onClick={onClose} aria-label={slotKey ? "Close slot editor" : "Close slot list"}>
+          <X size={16} aria-hidden="true" />
+        </button>
+      </header>
+      {slotKey ? (
+        <ItemAssignment key={slotKey} locationLabel={slotLabel}
+          assignedSku={rack.assignments[slotKey] ?? null}
+          onAssign={onAssign} onClear={() => onAssign(null)} />
+      ) : (
+        <div className={styles.quickSlotChooser}>
+          {rack.shelves.flatMap(shelf => getShelfLocations(shelf).map(({ side, baseSlot, division }) => {
+            const key = getSlotKey(shelf.id, baseSlot, division, side);
+            const label = getSlotLabel(rack.name, shelf, baseSlot, division, side);
+            return (
+              <button type="button" key={key} onClick={() => onSelect(key, label)}>
+                {label}<span>{rack.assignments[key] ?? "Empty"}</span>
+              </button>
+            );
+          }))}
+        </div>
+      )}
+    </section>
+  );
 }

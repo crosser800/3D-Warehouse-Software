@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from "react";
+import { useEffect, useId, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { ChevronLeft, ChevronRight, LayoutGrid, LocateFixed, X } from "lucide-react";
 import styles from "./RackOverview.module.css";
 import { useDeletionConfirmation } from "../../common/DeletionConfirmation";
@@ -40,22 +40,16 @@ type RackConfigurationProps = {
   mode: "inspector" | "modal";
   collapsed: boolean;
   onCollapsedChange: (collapsed: boolean) => void;
-  width: number;
-  onWidthChange: (width: number) => void;
   validationError?: string | null;
 };
-
-const FOCUSABLE_SELECTOR =
-  'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export default function RackConfiguration({
   editingRackName, selectedRackCount, draftRack, setDraftRack, selectedEditorSlot, setSelectedEditorSlot,
   selectedShelfForSlots, setSelectedShelfForSlots, selectedSide, setSelectedSide,
   onClose, onOpenPreview, onApproachRack, saveRack, updateShelf, addShelf, removeShelf, setShelfDepthSplit,
   addSlotToSelectedShelf, removeSlotFromSelectedShelf, setSlotSplit, selectEditorLocation,
-  compact, mode, collapsed, onCollapsedChange, width, onWidthChange, validationError,
+  compact, mode, collapsed, onCollapsedChange, validationError,
 }: RackConfigurationProps) {
-  const [resizing, setResizing] = useState(false);
   const [hoveredShelfId, setHoveredShelfId] = useState<string | null>(null);
   const confirmDelete = useDeletionConfirmation();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -69,26 +63,13 @@ export default function RackConfiguration({
     if (mode !== "modal") return;
     const previousFocus = document.activeElement as HTMLElement | null;
     const dialog = dialogRef.current;
-    const firstFocusable = dialog?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-    if (!compact) firstFocusable?.focus();
+    if (!compact) dialog?.querySelector<HTMLInputElement>("input")?.focus();
 
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onCloseRef.current();
         return;
-      }
-      if (compact || event.key !== "Tab" || !dialog) return;
-      const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
-      if (!focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
       }
     };
 
@@ -98,17 +79,6 @@ export default function RackConfiguration({
       previousFocus?.focus?.();
     };
   }, [mode, compact]);
-
-  const handleResizeKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? 40 : 16;
-    if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      onWidthChange(Math.min(680, width + step));
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      onWidthChange(Math.max(320, width - step));
-    }
-  };
 
   const editorSlots = draftRack.shelves.flatMap((shelf) =>
     getShelfLocations(shelf).map(({ side, baseSlot, division }) => ({
@@ -159,9 +129,8 @@ export default function RackConfiguration({
       className={
         mode === "modal"
           ? styles.editorBackdrop
-          : `${styles.inspectorBackdrop} ${collapsed ? styles.inspectorCollapsed : ""} ${resizing ? styles.inspectorResizing : ""}`
+          : `${styles.inspectorBackdrop} ${collapsed ? styles.inspectorCollapsed : ""}`
       }
-      style={mode === "inspector" ? { width: collapsed ? 42 : `min(${width}px, calc(100% - 24px))` } : undefined}
     >
       {mode === "inspector" && collapsed ? (
         <button
@@ -175,46 +144,10 @@ export default function RackConfiguration({
         </button>
       ) : (
         <>
-          {!compact && mode === "inspector" && (
-            <div
-              className={styles.inspectorResize}
-              role="separator"
-              aria-orientation="vertical"
-              aria-label="Resize rack inspector"
-              aria-valuemin={320}
-              aria-valuemax={680}
-              aria-valuenow={width}
-              tabIndex={0}
-              onKeyDown={handleResizeKeyDown}
-              onPointerDown={(event) => {
-                event.currentTarget.setPointerCapture(event.pointerId);
-                const panel = event.currentTarget.parentElement;
-                const bounds = panel?.getBoundingClientRect();
-                let nextWidth = width;
-                setResizing(true);
-                const move = (moveEvent: PointerEvent) => {
-                  if (!bounds) return;
-                  nextWidth = Math.max(320, Math.min(680, bounds.right - 12 - moveEvent.clientX));
-                  if (panel) panel.style.width = `${nextWidth}px`;
-                };
-                const stop = () => {
-                  window.removeEventListener("pointermove", move);
-                  window.removeEventListener("pointerup", stop);
-                  window.removeEventListener("pointercancel", stop);
-                  onWidthChange(nextWidth);
-                  setResizing(false);
-                };
-                window.addEventListener("pointermove", move);
-                window.addEventListener("pointerup", stop, { once: true });
-                window.addEventListener("pointercancel", stop, { once: true });
-              }}
-            />
-          )}
           <div
             ref={dialogRef}
             className={styles.rackEditor}
-            role={!compact && mode === "modal" ? "dialog" : "region"}
-            aria-modal={!compact && mode === "modal" ? true : undefined}
+            role="region"
             aria-labelledby={headingId}
           >
             <div className={styles.editorHeading}>
@@ -266,7 +199,6 @@ export default function RackConfiguration({
                 </button>
               )}
             </div>
-            {!compact && preview}
             <div className={styles.editorConfiguration}>
               <InspectorAccordion title="Dimensions & Identity" defaultOpen>
                 <div className={styles.propertyGrid}>
@@ -340,7 +272,7 @@ export default function RackConfiguration({
                 </div>
               </InspectorAccordion>
 
-              {compact && preview && <InspectorAccordion title="Rack preview" defaultOpen={false}>{preview}</InspectorAccordion>}
+              {preview && <InspectorAccordion title="Rack preview" defaultOpen={false}>{preview}</InspectorAccordion>}
               <InspectorAccordion title="Advanced Structure" defaultOpen={mode === "modal"}>
                 <div className={styles.propertyGrid}>
                   <div className={styles.propertyRow}>

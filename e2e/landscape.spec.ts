@@ -1,3 +1,4 @@
+import { openSection } from './openSection';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -24,15 +25,6 @@ test.beforeEach(async ({ page }) => {
     await route.fulfill({ json:data, headers:{'content-range':'0-0/1'} });
   });
 });
-
-async function openSection(page: import('@playwright/test').Page, name: string) {
-  await page.goto('/');
-  await page.getByRole('button',{name:'Open navigation',exact:true}).click();
-  await page.locator('.sidebar').getByRole('button',{name,exact:true}).click();
-}
-
-
-
 
 test('catalog distinguishes pending, failed, loaded and empty counts', async ({page}) => {
   let release!: () => void;
@@ -157,7 +149,7 @@ test('object editors keep a usable canvas across resizing and rotation', async (
     await expect(field).toBeHidden();
     if(name==='Stillage container') await expect(panel).toContainText('Stillage 1-S1');
     await page.getByRole('button',{name:'Expand configuration'}).click();
-    for(const [width,height] of [[844,390],[768,1024]]) {
+    for(const [width,height] of [[844,390],[768,1024],[1440,900]]) {
       await page.setViewportSize({width,height});
       await expect(handle).toBeHidden();
       await expect(field).toBeVisible();
@@ -166,6 +158,26 @@ test('object editors keep a usable canvas across resizing and rotation', async (
       expect(view.width).toBeGreaterThan(200);
       expect(view.x+view.width).toBeLessThanOrEqual((await panel.boundingBox())!.x+1);
       expect(await panel.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+      const edge = panel.getByRole('separator',{name:'Resize configuration panel'});
+      const initial = (await panel.boundingBox())!;
+      const grip = (await edge.boundingBox())!;
+      const x = grip.x + grip.width / 2;
+      const y = grip.y + grip.height / 2;
+      await page.mouse.move(x,y);
+      await page.mouse.down();
+      await page.mouse.move(x-90,y,{steps:3});
+      await page.mouse.up();
+      await expect.poll(async () => (await panel.boundingBox())!.width).toBeGreaterThan(initial.width+60);
+      await expect(field).toHaveValue(changed);
+      if(width===1440) await page.screenshot({path:test.info().outputPath(name+'-desktop.png')});
+      await page.mouse.move(x-90,y);
+      await page.mouse.down();
+      await page.mouse.move(x+120,y,{steps:3});
+      await page.mouse.up();
+      await expect.poll(async () => (await panel.boundingBox())!.width).toBeCloseTo(initial.width,0);
+      await edge.press('End');
+      expect((await canvas.boundingBox())!.width).toBeGreaterThan(200);
+      await edge.press('Home');
       if(width===844) await page.screenshot({path:test.info().outputPath(name+'-landscape.png'),scale:'css'});
     }
     await page.setViewportSize({width:390,height:820});
@@ -202,4 +214,86 @@ test('regular Android workspace keeps the sheet above the navigation bar', async
   await page.getByRole('button',{name:'Maximize configuration'}).tap();
   await expect(panel).toHaveAttribute('data-size','2');
   expect((await page.locator('[class*="canvas"] canvas').first().boundingBox())!.height).toBeGreaterThan(80);
+});
+
+
+test('desktop object editors dock beside the regular canvas', async ({page, hasTouch}) => {
+  test.skip(hasTouch, 'Desktop pointer layout');
+  await page.setViewportSize({width:1280,height:800});
+  await openSection(page,'Racks');
+  await page.getByRole('button',{name:'Edit layout',exact:true}).click();
+  const canvas = page.locator('[class*="canvas"] canvas').first();
+  const original = (await canvas.boundingBox())!;
+  await page.getByRole('button',{name:/Add object/}).click();
+  await page.getByRole('menuitem',{name:'Rack',exact:true}).click();
+  const panel = page.locator('[data-size]');
+  await expect(panel).toBeVisible();
+  const view = (await canvas.boundingBox())!;
+  expect(view.width).toBeGreaterThan(300);
+  expect(view.x + view.width).toBeLessThanOrEqual((await panel.boundingBox())!.x + 1);
+  await page.screenshot({path:test.info().outputPath('regular-desktop.png')});
+  await panel.getByRole('button',{name:'Close rack editor'}).click();
+  await expect(panel).toHaveCount(0);
+  await expect.poll(async () => (await canvas.boundingBox())!.width).toBe(original.width);
+});
+
+test('slot assignment shares the resizable dock and portrait sheet', async ({page}) => {
+  const shelves = Array.from({length:4},(_,i)=>({
+    id:'s'+i,name:'Shelf '+(i+1),height:0.9,slots:3,slotSplits:{},depthSplit:false,backSlots:0,backSlotSplits:{},
+  }));
+  await page.route('**/rpc/load_warehouse_layout', route=>route.fulfill({json:{
+    revision:'test',objects:[],racks:[{
+      id:'r1',warehouse_id:'w1',rack_name:'Rack A',position_x:0,position_y:0,position_z:0,
+      rotation_y:0,length:3,width:1.2,height:3.6,separators:0,configuration:{shelves,assignments:{}},
+    }],
+  }}));
+  await page.setViewportSize({width:1280,height:800});
+  await openSection(page,'Racks');
+  await page.getByRole('button',{name:'Enter full screen overview'}).click();
+  await page.getByRole('button',{name:'Edit layout',exact:true}).click();
+  const canvas = page.locator('[class*="canvas"] canvas').first();
+  await canvas.click();
+  const panel = page.locator('[data-size]');
+  const actions = page.getByRole('group',{name:'Selected rack actions'});
+  await expect(actions).toBeVisible();
+  await expect(panel).toHaveCount(0);
+  const rows = actions.getByRole('button');
+  await expect(rows).toHaveText(['Edit','Duplicate beside','Move','Assign item','Delete']);
+  const boxes = await rows.evaluateAll(buttons => buttons.map(button => button.getBoundingClientRect()));
+  expect(boxes.every((box,i) => !i || box.y >= boxes[i-1].bottom)).toBe(true);
+  await expect(rows.first()).toHaveCSS('border-top-width','0px');
+  await rows.first().hover();
+  await page.screenshot({path:test.info().outputPath('actions.png')});
+  await actions.getByRole('button',{name:'Assign item'}).click();
+  await expect(actions).toBeHidden();
+  await expect(panel.getByRole('region',{name:'Slot assignment'})).toBeVisible();
+  const original = (await panel.boundingBox())!;
+  await panel.getByRole('separator').press('ArrowLeft');
+  expect((await panel.boundingBox())!.width).toBeGreaterThan(original.width);
+  const search = panel.getByPlaceholder('Search code or product name...');
+  await search.fill('SKU');
+  await panel.getByRole('button',{name:/^Assign SKU/}).click();
+  await expect(panel.getByRole('button',{name:/^Assigned SKU/})).toBeVisible();
+  await page.screenshot({path:test.info().outputPath('assignment.png')});
+  await page.setViewportSize({width:390,height:820});
+  await panel.getByRole('button',{name:'Collapse configuration',exact:true}).click();
+  await expect(panel).toContainText('SKU');
+  await panel.getByRole('button',{name:'Expand configuration'}).click();
+  await expect(search).toHaveValue('SKU');
+  await panel.getByRole('button',{name:/Clear item from/}).click();
+  await page.getByRole('button',{name:'Clear assignment',exact:true}).click();
+  await expect(panel).toContainText('No item assigned');
+  await panel.getByRole('button',{name:'Close slot editor'}).click();
+  await expect(panel).toHaveCount(0);
+  await page.setViewportSize({width:1024,height:768});
+  await page.getByRole('button',{name:'Assign item',exact:true}).click();
+  await panel.getByRole('separator').press('ArrowLeft');
+  const expanded = (await panel.boundingBox())!.width;
+  await panel.getByRole('button',{name:/Rack A-Shelf/}).first().click();
+  await expect(search).toBeVisible();
+  expect((await panel.boundingBox())!.width).toBe(expanded);
+  await panel.getByRole('button',{name:'Close slot editor'}).click();
+  await actions.getByRole('button',{name:'Edit',exact:true}).click();
+  await expect(actions).toBeHidden();
+  await expect(panel.getByRole('button',{name:'Close rack inspector'})).toBeVisible();
 });
