@@ -1,4 +1,4 @@
-import { Plus, Trash2, X } from "lucide-react";
+import { LocateFixed, Plus, Trash2, X } from "lucide-react";
 import type { WarehouseSceneObject } from "./warehouseSceneObjects";
 import ItemAssignment from "./ItemAssignment";
 import NumericField from "./NumericField";
@@ -9,6 +9,7 @@ import styles from "./RackOverview.module.css";
 export default function SceneObjectConfiguration({
   object,
   assigning,
+  onApproach,
   onChange,
   onClose,
   selectedSlot,
@@ -16,6 +17,7 @@ export default function SceneObjectConfiguration({
 }: {
   object: WarehouseSceneObject;
   assigning: boolean;
+  onApproach: () => void;
   onChange: (next: WarehouseSceneObject) => void;
   onClose: () => void;
   selectedSlot: string | null;
@@ -85,6 +87,12 @@ export default function SceneObjectConfiguration({
           <span>{assigning ? "ITEM ASSIGNMENT" : `${object.kind.toUpperCase()} CONFIGURATION`}</span>
           <h3>{object.name}</h3>
         </div>
+        {!assigning && (
+          <button type="button" className={styles.openRackPreview} onClick={onApproach}
+            title={`Move camera to ${object.name}`} aria-label={`Approach ${object.kind}`}>
+            <LocateFixed size={16} aria-hidden="true" />
+          </button>
+        )}
         <button type="button" onClick={onClose} aria-label="Close configuration" title="Close configuration">
           <X size={16} aria-hidden="true" />
         </button>

@@ -247,13 +247,15 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         }] : [];
       }).flat())).sort((a, b) => a.itemCode.localeCompare(b.itemCode) || a.slotLabel.localeCompare(b.slotLabel))
     : [];
-  const approachRack = (name: string) => {
+  const approachObject = (name: string, sceneObjectId?: string) => {
     const scene = sceneRef.current;
     const camera = cameraRef.current;
     const controls = controlsRef.current;
-    const rack = scene?.children.find((object) => (object.userData.isRack || object.userData.sceneObject) && object.userData.zone === name);
-    if (!rack || !camera || !controls) return;
-    const bounds = new THREE.Box3().setFromObject(rack);
+    const target = scene?.children.find(({ userData }) => sceneObjectId
+      ? userData.sceneObjectConfig?.id === sceneObjectId
+      : (userData.isRack || userData.sceneObject) && userData.zone === name);
+    if (!target || !camera || !controls) return;
+    const bounds = new THREE.Box3().setFromObject(target);
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
     const direction = camera.position.clone().sub(controls.target).normalize();
@@ -276,7 +278,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const selectItemMatch = (match: ItemCodeMatch) => {
     setItemSearch("");
     setOverviewFocus(match);
-    approachRack(match.rackName);
+    approachObject(match.rackName);
     setSelectedLocation(match.slotLabel);
     setSelectedItemCode(match.itemCode);
   };
@@ -1825,7 +1827,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       compact={compactEditor}
       selectedRackCount={rackEditorMode === "inspector" ? selectedRackCount : 1}
       onOpenPreview={openRackPreview}
-      onApproachRack={() => editingRackName && approachRack(editingRackName)}
+      onApproachRack={() => editingRackName && approachObject(editingRackName)}
       mode={rackEditorMode}
       collapsed={!compactEditor && rackEditorMode === "inspector" && rackInspectorCollapsed}
       onCollapsedChange={setRackInspectorCollapsed}
@@ -1856,6 +1858,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   ) : activeSceneObject && objectEditor ? (
     <SceneObjectConfiguration
       object={activeSceneObject}
+      onApproach={() => approachObject(activeSceneObject.name, activeSceneObject.id)}
       assigning={objectEditor === "assign"}
       onChange={updateSceneObject}
       onClose={() => setObjectEditor(null)}
