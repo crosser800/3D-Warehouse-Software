@@ -1,0 +1,22 @@
+.hint {
+  position: absolute;
+  z-index: var(--z-canvas-ui);
+  inset: auto 12px 12px;
+  margin-inline: auto;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #1c1f1ef5;
+  color: #f1f3ef;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+}
+.hint strong { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .hint { animation: hintAppear 180ms ease-out; }
+}
+@keyframes hintAppear {
+  from { opacity: 0; transform: translateY(4px); }
+}

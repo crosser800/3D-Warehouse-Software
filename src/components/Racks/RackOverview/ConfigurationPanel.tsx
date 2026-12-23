@@ -1,13 +1,38 @@
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffectEvent, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
 import styles from "./RackOverview.module.css";
 
-export default function ConfigurationPanel({ children, summary, onClose, desktopInspector, minimized }: {
+type PanelProps = {
+  selection: string;
   children: ReactNode;
   desktopInspector: boolean;
   minimized: boolean;
   summary: string;
   onClose: () => void;
+};
+
+export default function ConfigurationPanel(props: PanelProps) {
+  const [shown, setShown] = useState(props);
+  const closing = !props.children && Boolean(shown.children);
+  const switching = Boolean(props.children && shown.children && props.selection !== shown.selection);
+  // Keep the outgoing editor mounted only while it fades or slides away.
+  if (!closing && !switching && shown !== props) setShown(props);
+
+  const transition = closing ? "exit" : switching ? "switch" : "open";
+  const finishTransition = useEffectEvent(() => setShown(props));
+  useLayoutEffect(() => {
+    if (transition === "open") return;
+    const duration = transition === "exit" ? 160 : 90;
+    const timer = window.setTimeout(() => finishTransition(),
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : duration);
+    return () => window.clearTimeout(timer);
+  }, [transition]);
+
+  return shown.children ? <Panel {...shown} transition={transition} /> : null;
+}
+
+function Panel({ children, summary, onClose, desktopInspector, minimized, transition }: PanelProps & {
+  transition: "open" | "switch" | "exit";
 }) {
   const [size, setSize] = useState(1);
   const panel = useRef<HTMLDivElement>(null);
@@ -42,7 +67,7 @@ export default function ConfigurationPanel({ children, summary, onClose, desktop
   const resize = (step: number) => setSize(current => Math.max(0, Math.min(2, current + step)));
 
   return (
-    <div ref={panel} className={styles.configurationPanel} data-size={size}>
+    <div ref={panel} className={styles.configurationPanel} data-size={size} data-transition={transition} inert={transition !== "open"}>
       {!minimized && maximum > minimum && (
         <div className={styles.panelResize} role="separator" tabIndex={0}
           aria-label="Resize configuration panel" aria-orientation="vertical"

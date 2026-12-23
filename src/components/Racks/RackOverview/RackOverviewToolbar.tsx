@@ -26,7 +26,7 @@ export default function RackOverviewToolbar({
     <button disabled={!editMode || !redoCount} onClick={onRedo} title="Redo" aria-label="Redo"><Redo2 size={15} aria-hidden="true" /></button>
     <button disabled={!editMode || !selectedRack} className={transformMode === "translate" ? styles.transformModeActive : ""} onClick={() => onTransformMode("translate")} title="Move" aria-label="Move racks"><Move3d size={15} aria-hidden="true" /></button>
     <button disabled={!editMode || !selectedRack} className={transformMode === "rotate" ? styles.transformModeActive : ""} onClick={() => onTransformMode("rotate")} title="Rotate" aria-label="Rotate racks"><RotateCw size={15} aria-hidden="true" /></button>
-    <button disabled={!editMode || !selectedRack} onClick={onEditRack} title="Edit rack" aria-label="Edit rack"><Pencil size={15} aria-hidden="true" /></button>
+    <button className={styles.editRack} disabled={!editMode || !selectedRack} onClick={onEditRack} title="Edit rack" aria-label="Edit rack"><Pencil size={15} aria-hidden="true" /></button>
     <button disabled={!editMode} className={multiSelectMode ? styles.quickToolActive : ""} aria-pressed={multiSelectMode} onClick={onToggleMultiSelect} title="Multi-select (or hold Shift)" aria-label="Toggle multi-selection"><MousePointer2 size={15} aria-hidden="true" /></button>
     <button disabled={!editMode} className={angleLocked ? styles.toolbarActive : ""} aria-pressed={angleLocked} onClick={onToggleAngle} title="Lock camera" aria-label="Lock camera">{angleLocked ? <Lock size={15} aria-hidden="true" /> : <Unlock size={15} aria-hidden="true" />}</button>
     <button disabled={!editMode || !selectedRack} onClick={onCopy} title="Copy" aria-label="Copy racks"><Copy size={15} aria-hidden="true" /></button>

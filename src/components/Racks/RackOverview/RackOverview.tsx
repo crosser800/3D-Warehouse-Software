@@ -28,6 +28,7 @@ import SceneObjectConfiguration from "./SceneObjectConfiguration";
 import { createWarehouseSceneObject, disposeWarehouseSceneObject, type WarehouseSceneObject } from "./warehouseSceneObjects";
 import { ClipboardPaste, Copy, Lock, MousePointer2, Move3d, Redo2, RotateCw, Trash2, Undo2, Unlock } from "lucide-react";
 import RackOverviewToolbar from "./RackOverviewToolbar";
+import RackEditHelper from "./RackEditHelper";
 import RackViewCube from "./RackViewCube";
 import { useDeletionConfirmation } from "../../common/DeletionConfirmation";
 import { useAuth } from "../../../auth/AuthContext";
@@ -102,9 +103,6 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const [selectedLocation, setSelectedLocation] = useState("");
   const [selectedItemCode, setSelectedItemCode] = useState<string | null>(null);
   const [assignment, setAssignment] = useState<{ rack: string; key: string | null; label: string } | null>(null);
-  const [selectionPoint, setSelectionPoint] = useState<{
-    x: number; y: number; slot?: { key: string; label: string };
-  } | null>(null);
   const [objectEditor, setObjectEditor] = useState<"edit" | "assign" | null>(null);
   const [itemSearch, setItemSearch] = useState("");
   const [overviewFocus, setOverviewFocus] = useState<ItemCodeMatch | null>(null);
@@ -186,6 +184,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   const [activeSceneObjectId, setActiveSceneObjectId] = useState<string | null>(null);
   const activeSceneObject = sceneObjects.find((object) => object.id === activeSceneObjectId) ?? null;
   const addSceneObject = (kind: "wall" | "stairs" | "stillage") => {
+    if (showRackEditor && rackEditorMode === "inspector" && !saveRack()) return;
     const index = sceneObjects.filter((object) => object.kind === kind).length + 1;
     const label = kind === "wall" ? "Wall" : kind === "stairs" ? "Stairs" : "Stillage";
     const object: WarehouseSceneObject = { id: crypto.randomUUID(), kind, name: `${label} ${index}`, x: 0, y: 0, z: 0, rotationY: 0, width: kind === "wall" ? 5 : kind === "stairs" ? 2 : 1.2, height: kind === "wall" ? 3 : kind === "stairs" ? 0.18 : 1.5, depth: kind === "wall" ? 0.2 : kind === "stairs" ? 0.3 : 1.2, runGap: 0.28, riseGap: 0.18, steps: 6, stackSlots: 0, assignments: {} };
@@ -194,7 +193,6 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     setShowRackEditor(false);
     setSelectedEditorSlot(null);
     setAssignment(null);
-    setSelectionPoint(null);
     setObjectEditor("edit");
     setActiveSceneObjectId(object.id);
     if (sceneRef.current) {
@@ -558,6 +556,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       setLayoutDirty(false);
       setLayoutSaved(true);
       setAssignment(null);
+      setShowRackEditor(false);
+      setObjectEditor(null);
       setEditMode(false);
       window.setTimeout(() => setLayoutSaved(false), 2500);
     } catch (error) {
@@ -569,7 +569,6 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!editModeRef.current || document.querySelector('.mobile-navigation-open, [aria-modal="true"]')) return;
-      if (event.key === "Escape") setSelectionPoint(null);
       if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
       const target = event.target;
       if (target instanceof HTMLElement &&
@@ -611,14 +610,12 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         selectedRackNamesRef.current = new Set(pasted.map((object) => object.name));
         setSelectedRack(pasted[0].name);
         setSelectedRackCount(pasted.length);
-        setSelectionPoint(null);
         setObjectEditor("edit");
         setActiveSceneObjectId(pasted[0].id);
         setSelectedRackConfig({ name: pasted[0].name, x: pasted[0].x, y: pasted[0].y, z: pasted[0].z, rotationY: pasted[0].rotationY } as RackConfig);
         return;
       }
       if (event.key.toLowerCase() === 'v' && copiedRacksRef.current.length) {
-        setSelectionPoint(null);
         event.preventDefault();
         recordUndo();
         const names = new Set([...customRacks, ...Object.values(rackOverrides)].map((rack) => rack.name));
@@ -676,6 +673,11 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     if (!name) {
       setRackNameError("Rack name is required.");
       return false;
+    }
+    if (rackEditorMode === "inspector" && !inspectorUndoRecordedRef.current &&
+        JSON.stringify(draftRack) === JSON.stringify(rackEditBaselineRef.current)) {
+      setShowRackEditor(false);
+      return true;
     }
     if (!inspectorUndoRecordedRef.current) recordUndo();
     const shelves = draftRack.shelves.map((shelf) => ({
@@ -792,6 +794,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
 
   const openNewRackEditor = () => {
     if (!editModeRef.current) return;
+    if (showRackEditor && rackEditorMode === "inspector" && !saveRack()) return;
     setAssignment(null);
     setRackNameError(null);
     setRackEditorMode("modal");
@@ -804,18 +807,26 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   };
 
   const openSelectedRackEditor = () => {
+    if (showRackEditor) {
+      setRackInspectorCollapsed(false);
+      return;
+    }
     if (!selectedRack || !selectedRackConfig) return;
     setAssignment(null);
     if (activeSceneObjectId) {
       setObjectEditor("edit");
       return;
     }
-    if (!selectedRackConfig.shelves) return;
+    openRackInspector(selectedRackConfig);
+  };
+
+  const openRackInspector = (config: RackConfig) => {
+    if (!config.shelves) return;
     setRackNameError(null);
     setRackEditorMode("inspector");
     setRackInspectorCollapsed(false);
     inspectorUndoRecordedRef.current = false;
-    rackEditBaselineRef.current = structuredClone(selectedRackConfig);
+    rackEditBaselineRef.current = structuredClone(config);
     rackInspectorLiveConfigsRef.current.clear();
     rackInspectorBaseConfigsRef.current.clear();
     rackInspectorTouchedFieldsRef.current.clear();
@@ -826,10 +837,10 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         rackInspectorBaseConfigsRef.current.set(object.userData.zone, config);
       }
     });
-    setEditingRackName(selectedRack);
-    setDraftRack(structuredClone(selectedRackConfig));
+    setEditingRackName(config.name);
+    setDraftRack(structuredClone(config));
     setSelectedEditorSlot(null);
-    setSelectedShelfForSlots(selectedRackConfig.shelves[0]?.id ?? null);
+    setSelectedShelfForSlots(config.shelves[0]?.id ?? null);
     setSelectedSide("front");
     setShowRackEditor(true);
   };
@@ -863,6 +874,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     const scene = sceneRef.current;
     const baseline = rackEditBaselineRef.current;
     if (!scene || !baseline) return;
+    if (!inspectorUndoRecordedRef.current && JSON.stringify(draftRack) === JSON.stringify(baseline)) return;
     const sharedFields = ["length", "width", "height", "separators", "showRoof", "showFloor", "rotationY"] as const;
     sharedFields.forEach((field) => {
       if (draftRack[field] !== baseline[field]) rackInspectorTouchedFieldsRef.current.add(field);
@@ -1303,9 +1315,10 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       const hit = visibleHit ?? intersections.find((item) => item.object.userData.rackPickVolume);
       return hit ? getRackRoot(hit.object) : null;
     };
-    const updateRackSelection = (rack: THREE.Object3D, toggle: boolean) => {
+    const updateRackSelection = (rack: THREE.Object3D, toggle: boolean, slot?: { key: string; label: string }) => {
       const name = rack.userData.zone as string;
       setObjectEditor(null);
+      setSelectedEditorSlot(null);
       setAssignment(null);
       if (rack.userData.sceneObject) {
         if (showRackEditorRef.current) setShowRackEditor(false);
@@ -1323,7 +1336,10 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         setSelectedRack(primaryName);
         setActiveSceneObjectId((primary?.userData.sceneObjectConfig as WarehouseSceneObject | undefined)?.id ?? null);
         setSelectedRackConfig(primary ? { name: primaryName!, x: primary.position.x, y: primary.position.y, z: primary.position.z, rotationY: primary.rotation.y * 180 / Math.PI } as RackConfig : null);
-        if (primary && editModeRef.current) transform.attach(primary);
+        if (primary && editModeRef.current) {
+          setObjectEditor(slot ? "assign" : "edit");
+          transform.attach(primary);
+        }
         else transform.detach();
         transform.enabled = Boolean(primary) && editModeRef.current;
         transform.getHelper().visible = Boolean(primary) && editModeRef.current;
@@ -1352,17 +1368,12 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         const config = { ...structuredClone(primaryRack.userData.rackConfig), x: primaryRack.position.x, y: primaryRack.position.y, z: primaryRack.position.z, rotationY: (primaryRack.rotation.y * 180) / Math.PI } as RackConfig;
         setSelectedRackConfig(config);
         if (editModeRef.current) {
-          setEditingRackName(primaryName);
-          setDraftRack(config);
-          if (showRackEditorRef.current && rackEditorModeRef.current === "inspector") {
-            if (!rackInspectorBaseConfigsRef.current.has(primaryName)) {
-              rackInspectorBaseConfigsRef.current.set(primaryName, structuredClone(config));
-            }
-            rackEditBaselineRef.current = structuredClone(rackInspectorBaseConfigsRef.current.get(primaryName)!);
+          if (slot) {
+            setShowRackEditor(false);
+            setAssignment({ rack: config.name, ...slot });
+          } else {
+            openRackInspector(config);
           }
-          setSelectedEditorSlot(null);
-          setSelectedShelfForSlots(config.shelves[0]?.id ?? null);
-          setSelectedSide("front");
         }
       } else {
         transform.detach();
@@ -1379,10 +1390,13 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     const clearRackSelection = () => {
       selectedRackNamesRef.current.clear();
       selectedRackNameRef.current = null;
-      setSelectionPoint(null);
       setSelectedRackCount(0);
       setSelectedRack(null);
       setSelectedRackConfig(null);
+      setObjectEditor(null);
+      setActiveSceneObjectId(null);
+      setSelectedEditorSlot(null);
+      setShowRackEditor(false);
       transform.detach();
       transform.enabled = false;
       transform.getHelper().visible = false;
@@ -1392,18 +1406,10 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
     };
     const selectRack = (event: { clientX: number; clientY: number }, toggle: boolean, preferredRack?: THREE.Object3D | null, slot?: { key: string; label: string }) => {
       const rack = preferredRack ?? findRack(event as PointerEvent);
-      if (!rack) {
-        if (!toggle) clearRackSelection();
-        return;
-      }
+      if (!rack && toggle) return;
       if (editModeRef.current && !finishInspector()) return false;
-      updateRackSelection(rack, toggle);
-      const bounds = host.parentElement!.getBoundingClientRect();
-      if (editModeRef.current) setSelectionPoint({
-        x: event.clientX - bounds.left + 10,
-        y: event.clientY - bounds.top + 10,
-        slot,
-      });
+      if (rack) updateRackSelection(rack, toggle, slot);
+      else clearRackSelection();
     };
     const selectionBox = document.createElement("div");
     selectionBox.className = styles.selectionBox;
@@ -1571,6 +1577,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
           return;
         }
         if (selectRack(event, false) === false) return;
+        setSelectedLocation("");
+        setSelectedItemCode(null);
         if (selectedMesh) { selectedMesh.userData.selected = false; restoreMesh(selectedMesh); selectedMesh = null; }
         selectedSlotRef.current = null;
         setAssignment(null);
@@ -1779,6 +1787,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       setSelectedRackCount(0);
       setSelectedRack(null);
       setSelectedRackConfig(null);
+      setShowRackEditor(false);
+      setAssignment(null);
       setRackStorageError(null);
     } catch (error) {
       setRackStorageError(error instanceof Error ? error.message : "Could not delete racks.");
@@ -1788,8 +1798,8 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
   };
   const toggleEditMode = () => {
     if (!canEditLayout || layoutStatus !== "ready") return;
+    if (showRackEditor && rackEditorMode === "inspector" && !saveRack()) return;
     setAssignment(null);
-    setSelectionPoint(null);
     setObjectEditor(null);
     setEditMode((current) => !current);
   };
@@ -1823,7 +1833,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       }}
       onAssign={assignSceneSlot} onClose={() => setAssignment(null)} />
   ) : showRackEditor ? (
-    <RackConfiguration
+    <RackConfiguration key={editingRackName}
       compact={compactEditor}
       selectedRackCount={rackEditorMode === "inspector" ? selectedRackCount : 1}
       onOpenPreview={openRackPreview}
@@ -1856,7 +1866,7 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
       selectEditorLocation={selectEditorLocation}
     />
   ) : activeSceneObject && objectEditor ? (
-    <SceneObjectConfiguration
+    <SceneObjectConfiguration key={activeSceneObject.id}
       object={activeSceneObject}
       onApproach={() => approachObject(activeSceneObject.name, activeSceneObject.id)}
       assigning={objectEditor === "assign"}
@@ -1912,32 +1922,9 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
         <div className={styles.sceneStage}>
         <div className={styles.canvas} ref={hostRef}>
           <RackViewCube view={view} onChange={setView} />
+          {slotPanel?.key && <RackEditHelper selection={slotPanel} />}
         </div>
         <RackOverviewToolbar fpsRef={fpsRef} editMode={editMode && !(showRackEditor && rackEditorMode === "modal")} selectedRack={Boolean(selectedRack)} undoCount={undoCount} redoCount={redoCount} onUndo={undo} onRedo={redo} transformMode={transformMode} onTransformMode={setTransformMode} onEditRack={openSelectedRackEditor} multiSelectMode={multiSelectMode || (editMode && shiftMultiSelectHeld)} onToggleMultiSelect={() => setMultiSelectMode((active) => !active)} angleLocked={angleLocked} onToggleAngle={() => setAngleLocked((locked) => !locked)} onCopy={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true }))} onPaste={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true }))} copiedRackCount={copiedRackCount} onDelete={deleteSelectedRacks} opacity={selectionOpacity} onOpacityChange={setSelectionOpacity} rackConfig={selectedRackConfig} onRecordUndo={recordUndo} onTransformChange={updateSelectedTransform} />
-        {editMode && selectedRack && selectionPoint && !editor && (
-          <div className={styles.selectionActions} role="group" aria-label="Selected rack actions"
-            style={{ left: `clamp(8px, ${selectionPoint.x}px, 100% - 208px)`, top: `clamp(8px, ${selectionPoint.y}px, 100% - var(--menu-height) - 8px)` }}>
-            <strong title={selectedRack}>{selectedRackCount > 1 ? `${selectedRackCount} selected` : selectedRack}</strong>
-            <button type="button" onClick={openSelectedRackEditor} disabled={selectedRackCount !== 1}>Edit</button>
-            <button type="button" onClick={() => {
-              setSelectionPoint(null);
-              window.dispatchEvent(new KeyboardEvent("keydown", { key: "c", ctrlKey: true }));
-              window.dispatchEvent(new KeyboardEvent("keydown", { key: "v", ctrlKey: true }));
-            }}>Duplicate beside</button>
-            <button type="button" onClick={() => { setSelectionPoint(null); setTransformMode("translate"); }}>Move</button>
-            {(!activeSceneObject || activeSceneObject.kind === "stillage") && (
-              <button type="button" disabled={selectedRackCount !== 1} onClick={() => {
-                if (activeSceneObject) {
-                  setObjectEditor("assign");
-                } else {
-                  setAssignment({ rack: selectedRack, key: selectionPoint.slot?.key ?? null, label: selectionPoint.slot?.label ?? selectedRack });
-                  setSelectionPoint({ ...selectionPoint, slot: undefined });
-                }
-              }}>Assign item</button>
-            )}
-            <button type="button" onClick={() => void deleteSelectedRacks()} disabled={deletingRacks}>Delete</button>
-          </div>
-        )}
         {overviewFocus && (
           <OverviewLocationFloater
             ref={focusCardRef}
@@ -1995,18 +1982,16 @@ export default function Racks({ focusTarget, onClearFocus, onLayoutDirtyChange, 
             )}
           </div>
         )}
-        {editor && (
-          <ConfigurationPanel
-            key={slotPanel ? `assignment:${slotPanel.rack}` : showRackEditor ? rackEditorMode : activeSceneObject?.id}
-            desktopInspector={desktopInspector}
-            minimized={desktopInspector && rackInspectorCollapsed}
-            summary={summary}
-            onClose={slotPanel ? () => setAssignment(null) : showRackEditor ? closeRackEditor : () => setObjectEditor(null)}
-          >
-            {editor}
-          </ConfigurationPanel>
-        )}
-        {!(editMode && selectionPoint) && !slotPanel && !overviewFocus && !(focusTarget && focusTarget.warehouseId === selectedWarehouseId) && (selectedLocation || hoveredLocation || (selectedRackCount === 1 && selectedRack)) && (
+        <ConfigurationPanel
+          selection={slotPanel ? `slot:${slotPanel.rack}:${slotPanel.key}` : showRackEditor ? `${rackEditorMode}:${editingRackName}` : `${activeSceneObjectId}:${selectedEditorSlot}`}
+          desktopInspector={desktopInspector}
+          minimized={desktopInspector && rackInspectorCollapsed}
+          summary={summary}
+          onClose={slotPanel ? () => setAssignment(null) : showRackEditor ? closeRackEditor : () => setObjectEditor(null)}
+        >
+          {editor}
+        </ConfigurationPanel>
+        {!editor && !overviewFocus && !(focusTarget && focusTarget.warehouseId === selectedWarehouseId) && (selectedLocation || hoveredLocation || (selectedRackCount === 1 && selectedRack)) && (
           <OverviewFloatingCard
             label={selectedLocation || selectedRack ? "ITEM CODE" : "Storage location"}
             value={selectedLocation ? (selectedItemCode || "-") : selectedRack ? "-" : (hoveredLocation ?? "")}
