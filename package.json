@@ -4,6 +4,8 @@
   "version": "1.1.5",
   "type": "module",
   "scripts": {
+    "hooks:install": "node scripts/install-git-hook.mjs",
+    "check:secrets": "node scripts/check-staged-secrets.mjs",
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "tsc -b && vite build",
     "tauri": "tauri",

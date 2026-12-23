@@ -6,10 +6,13 @@ React, TypeScript, Vite, and Three.js frontend with a Supabase REST catalog.
 
 ```sh
 npm install
+npm run hooks:install
 npm run dev
 ```
 
 Open `http://127.0.0.1:5173/`. The app reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from `.env.local`, which is ignored by Git. Copy `.env.example` to create it if needed, then restart Vite after changing it.
+
+Install the Git hook once per clone. Run `npm run check:secrets` to check staged files manually. Keep only placeholders in `.env.example`. Anything in a `VITE_` variable can be read from the packaged app, so keep database passwords and Supabase service keys on the server.
 
 The Inventory sidebar categories come from the active product categories endpoint. Selecting a category filters catalog variations. The app fetches products, variations, categories, and active image records from `product_media` directly from Supabase. Inventory shows one card per **available `variation_group_id`** (3,226 in the current data), collapsing repeated branch rows while keeping distinct groups even when they share an SKU. Catalog cards use variation thumbnails when available, then product images. Information and rack item selection use the same catalog.
 
